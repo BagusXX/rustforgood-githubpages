@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio Bagus Surya Atmaja, Full Stack Developer dari Semarang. Laravel, PHP, JavaScript, dan MySQL.">
+  <title>Bagus Surya Atmaja — Full Stack Developer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#atas">RustForGood</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button id="themeButton" type="button" aria-label="Ganti tema">☾</button>
+  </header>
+
+  <main id="atas">
+    <section class="hero">
+      <p class="kicker">Halo, saya Bagus Surya Atmaja</p>
+      <h1>Full Stack Developer dari Semarang.</h1>
+      <p class="lead">
+        Saya membangun aplikasi web dengan Laravel, PHP, JavaScript, dan MySQL —
+        dari marketplace UMKM sampai sistem monitoring organisasi.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#proyek">Lihat proyek</a>
+        <a class="button" href="https://www.linkedin.com/in/bagus-surya-atmaja/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="proyek" class="section">
+      <p class="kicker">Proyek pilihan</p>
+      <h2>Sistem nyata, bukan sekadar latihan.</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="meta">Full Stack Developer · 2026</p>
+          <h3>Sistem Monitoring &amp; Pelaporan Rapat Organisasi</h3>
+          <p>Sistem web untuk monitoring kegiatan dan laporan organisasi di Jawa Tengah, dengan integrasi data provinsi, kota/kabupaten, dan kecamatan.</p>
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>JavaScript</li><li>MySQL</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="meta">Back End Developer · 2025–2026</p>
+          <h3>Sistem Manajemen Koperasi &amp; Dapur MBG</h3>
+          <p>Sistem operasional koperasi yang terintegrasi dengan dapur MBG: inventaris, distribusi bahan, transaksi, monitoring, dan laporan.</p>
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>REST API</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="meta">Full Stack Developer · 2023</p>
+          <h3>Marketplace UMKM “Lapakemane”</h3>
+          <p>Marketplace digital UMKM Kabupaten Brebes bersama Dinas Koperasi Usaha Mikro dan Perdagangan, termasuk inventaris, pembayaran, dan dashboard analitik.</p>
+          <ul class="tags"><li>Laravel</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="keahlian" class="section split">
+      <div>
+        <p class="kicker">Keahlian</p>
+        <h2>Fokus yang jelas.</h2>
+        <p>Diploma Teknik Informatika dari Politeknik Negeri Semarang. Saya suka sistem yang rapi, database yang masuk akal, dan fitur yang benar-benar dipakai orang.</p>
+      </div>
+      <ul class="skills">
+        <li>Laravel</li>
+        <li>PHP</li>
+        <li>JavaScript</li>
+        <li>MySQL</li>
+        <li>REST API</li>
+        <li>Database Design</li>
+        <li>Git</li>
+      </ul>
+    </section>
+
+    <section class="section tool" aria-labelledby="toolTitle">
+      <p class="kicker">RustForGood tool</p>
+      <h2 id="toolTitle">JSON Formatter</h2>
+      <p>Tempel JSON, lalu rapikan langsung di browser. Data tidak dikirim ke server.</p>
+      <label for="jsonInput">JSON</label>
+      <textarea id="jsonInput" rows="7" spellcheck="false" placeholder='{"nama":"Bagus","kota":"Semarang"}'></textarea>
+      <div class="actions">
+        <button class="button primary" id="formatButton" type="button">Rapikan JSON</button>
+        <button class="button" id="copyButton" type="button">Salin hasil</button>
+      </div>
+      <p id="toolMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="kontak" class="section contact">
+      <p class="kicker">Kontak</p>
+      <h2>Mari bangun sesuatu yang berguna.</h2>
+      <p>Terbuka untuk peluang Full Stack Developer di Semarang, Jakarta, dan remote.</p>
+      <div class="actions">
+        <a class="button primary" href="https://www.linkedin.com/in/bagus-surya-atmaja/" target="_blank" rel="noreferrer">Hubungi via LinkedIn</a>
+        <a class="button" href="https://github.com/BagusXX" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="button" href="https://www.threads.com/@bagusaa__" target="_blank" rel="noreferrer">Threads</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Bagus Surya Atmaja · Semarang, Indonesia</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
