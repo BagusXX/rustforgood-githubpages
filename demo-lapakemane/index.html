@@ -3,591 +3,1244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lapakemane — Demo Interaktif Marketplace UMKM Brebes</title>
-<meta name="description" content="Demo interaktif Lapakemane, marketplace UMKM Brebes. Seluruh produk, penjual, dan transaksi adalah data dummy untuk keperluan portofolio.">
+<title>Lapakemane | Beranda — Demo Statis</title>
+<meta name="description" content="Versi statis interaktif Lapakemane yang dibangun ulang dari struktur aplikasi Laravel aslinya. Seluruh data adalah dummy untuk portofolio.">
 <style>
-  :root{
-    --bg:#fbf7ef; --surface:#ffffff; --ink:#21302a; --muted:#68766f;
-    --green:#14665a; --green-2:#0d4f45; --orange:#f26d3d; --cream:#f3e8d3;
-    --line:#e7ddcb; --radius:18px; --shadow:0 14px 36px rgba(33,48,42,.10);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.55}
-  a{color:inherit}
-  button{font:inherit;cursor:pointer}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:root{--bg:#fbf7ef;--surface:#fff;--ink:#21302a;--muted:#68766f;--green:#14665a;--green2:#0d4f45;
+--orange:#f26d3d;--cream:#f3e8d3;--line:#e7ddcb;--red:#c93b2e;--radius:18px;--shadow:0 14px 36px rgba(33,48,42,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.demo-bar{background:var(--green2);color:#dff2ec;text-align:center;font-size:.88rem;padding:9px 16px}
+.demo-bar b{color:#ffd9a8}.demo-bar a{color:#fff;font-weight:700;text-decoration:underline}
+.topbar{background:#fff;border-bottom:1px solid var(--line);font-size:.87rem;color:var(--muted)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar button{border:none;background:none;color:var(--green);font-weight:800}
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{font-size:1.5rem;font-weight:900;letter-spacing:-.02em}.brand span{color:var(--orange)}
+.brand small{display:block;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.search{flex:1;min-width:250px;display:flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.search select{border:none;border-right:1px solid var(--line);background:var(--cream);padding:0 10px;font:inherit;font-weight:700;max-width:150px}
+.search input{flex:1;border:none;outline:none;padding:11px 15px;font:inherit;min-width:80px}
+.search button{border:none;background:var(--green);color:#fff;font-weight:800;padding:0 20px}
+.icon-actions{display:flex;gap:9px}
+.icon-btn{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:850;color:var(--green2)}
+.icon-btn .count{position:absolute;top:-7px;right:-5px;background:var(--orange);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.76rem;padding:0 5px}
+.menu{border-top:1px solid var(--line)}
+.menu .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.menu button{border:none;background:none;padding:9px 13px;border-radius:999px;font-weight:800;color:var(--green2)}
+.menu button:hover,.menu button.on{background:var(--green);color:#fff}
+main{min-height:70vh}
+.page{padding:34px 0 64px}
+.crumb{color:var(--muted);font-size:.9rem;margin-bottom:16px}.crumb b{color:var(--green)}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2}
+h3{line-height:1.3}.lead{color:var(--muted);max-width:650px;margin-top:13px}
+.eyebrow{display:inline-block;background:var(--cream);color:#8a5a1d;font-weight:850;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:850;border-radius:999px;padding:10px 18px;transition:.15s}
+.btn:hover{background:var(--green);color:#fff;transform:translateY(-1px)}
+.btn.solid{background:var(--orange);border-color:var(--orange);color:#fff}.btn.solid:hover{background:#d95a2c}
+.btn.green{background:var(--green);color:#fff}.btn.small{padding:7px 13px;font-size:.88rem}
+.btn.danger{border-color:var(--red);color:var(--red)}.btn.danger:hover{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
-  .demo-bar{background:var(--green-2);color:#dff2ec;text-align:center;
-    font-size:.88rem;padding:9px 16px}
-  .demo-bar b{color:#ffd9a8}
-  .demo-bar a{color:#fff;font-weight:700}
+/* Beranda */
+.banner{position:relative;border-radius:28px;overflow:hidden;min-height:360px;color:#fff;box-shadow:var(--shadow)}
+.slide{position:absolute;inset:0;padding:52px;display:none;flex-direction:column;justify-content:center}
+.slide.on{display:flex}.slide h1{max-width:620px}.slide p{max-width:540px;color:rgba(255,255,255,.86);margin:14px 0 24px}
+.slide .btn{align-self:flex-start;background:#fff;border-color:#fff;color:var(--green2)}
+.slide .btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.dots{position:absolute;right:26px;bottom:22px;display:flex;gap:8px;z-index:3}
+.dots button{width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0}
+.dots button.on{background:var(--orange);border-color:var(--orange)}
+.cat-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin:22px 0 8px}
+.cat-banner{border-radius:20px;padding:24px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:.18s}
+.cat-banner:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cat-banner span{opacity:.88;font-size:.9rem}.cat-banner b{font-size:1.35rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:38px 0 18px}
+.section-head p{color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:800;color:var(--muted)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
+.grid.list{grid-template-columns:1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.grid.list .card{flex-direction:row}.grid.list .thumb{width:290px;min-height:210px;height:auto;flex:none}
+@media(max-width:640px){.grid.list .card{flex-direction:column}.grid.list .thumb{width:auto;height:170px}.slide{padding:32px 24px}}
+.thumb{height:168px;position:relative;display:grid;place-items:center;color:#fff;cursor:pointer;overflow:hidden}
+.thumb::before,.thumb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.thumb::before{width:190px;height:190px;right:-70px;top:-95px}.thumb::after{width:120px;height:120px;left:-45px;bottom:-68px}
+.mono{font-size:3rem;font-weight:900;text-shadow:0 5px 22px rgba(0,0,0,.25);z-index:1}
+.badge{position:absolute;left:12px;top:12px;z-index:2;background:var(--orange);color:#fff;font-size:.74rem;font-weight:900;border-radius:999px;padding:4px 10px}
+.badge.hot{background:var(--red)}.badge.new{background:var(--green)}
+.wish{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.94);font-size:1.05rem;color:#98a39d}
+.wish.on{color:var(--red)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card h3{font-size:1.03rem;cursor:pointer}.card h3:hover{color:var(--green)}
+.meta{font-size:.85rem;color:var(--muted)}.meta b{color:var(--green2)}
+.rating{color:#d98a16;font-weight:850;font-size:.88rem}
+.summary{color:var(--muted);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:11px}
+.price{font-size:1.12rem;font-weight:900;color:var(--green2)}
+.old-price{font-size:.84rem;color:#a39a8a;text-decoration:line-through;display:block;line-height:1.1}
+.add{border:none;background:var(--orange);color:#fff;font-weight:850;border-radius:999px;padding:9px 14px}.add:hover{background:#d95a2c}
+.featured{margin-top:42px;border-radius:26px;padding:36px;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+@media(max-width:760px){.featured{grid-template-columns:1fr}}
+.featured p{color:rgba(255,255,255,.86);margin:10px 0 20px}
+.featured .big-mono{font-size:6rem;font-weight:900;text-align:center;text-shadow:0 12px 34px rgba(0,0,0,.28)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:42px}
+.service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.service .ic{width:46px;height:46px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:1.35rem;margin-bottom:12px}
+.service p{color:var(--muted);font-size:.92rem;margin-top:5px}
+.newsletter{margin-top:42px;background:var(--green2);color:#eaf6f2;border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media(max-width:760px){.newsletter{grid-template-columns:1fr}}
+.newsletter p{color:#bcdcd3;margin-top:8px}
+.inline-form{display:flex;background:#fff;border-radius:999px;overflow:hidden;padding:4px}
+.inline-form input{flex:1;border:none;outline:none;padding:10px 15px;font:inherit;min-width:60px}
+.inline-form button{border:none;background:var(--orange);color:#fff;font-weight:850;border-radius:999px;padding:10px 19px}
 
-  header{position:sticky;top:0;z-index:30;background:rgba(251,247,239,.94);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
-  .brand{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;text-decoration:none}
-  .brand span{color:var(--orange)}
-  .brand small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.13em;
-    text-transform:uppercase;color:var(--muted)}
-  .search{flex:1;min-width:210px;display:flex;background:var(--surface);
-    border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
-  .search input{flex:1;border:none;outline:none;padding:11px 17px;font:inherit;background:transparent}
-  .search button{border:none;background:var(--green);color:#fff;font-weight:700;padding:0 20px}
-  .nav-actions{display:flex;gap:9px;align-items:center}
-  .btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--green);
-    background:transparent;color:var(--green);font-weight:800;border-radius:999px;
-    padding:10px 17px;text-decoration:none;transition:.15s}
-  .btn:hover{background:var(--green);color:#fff;transform:translateY(-1px)}
-  .btn.solid{background:var(--orange);border-color:var(--orange);color:#fff}
-  .btn.solid:hover{background:#d95a2c}
-  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-  .cart-count{background:#fff;color:var(--orange);border-radius:999px;
-    min-width:23px;height:23px;display:inline-grid;place-items:center;font-size:.82rem;padding:0 6px}
+/* Shop & detail */
+.shop-layout{display:grid;grid-template-columns:255px 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.shop-layout{grid-template-columns:1fr}}
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:21px;position:sticky;top:132px}
+@media(max-width:860px){.filters{position:static}}
+.filters h3{margin:17px 0 9px}.filters h3:first-child{margin-top:0}
+.filter-link{display:block;width:100%;text-align:left;border:none;background:none;padding:6px 8px;border-radius:9px;color:var(--muted);font-weight:700}
+.filter-link:hover,.filter-link.on{background:var(--cream);color:var(--green2)}
+.filter-link.sub{padding-left:22px;font-size:.92rem}
+select,input[type=text],input[type=email],input[type=tel],input[type=number],input[type=password],input[type=file],textarea{
+  font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff;color:var(--ink);width:100%}
+.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:17px}
+.toolbar select{width:auto;border-radius:999px;font-weight:750}
+.view-toggle{display:flex;gap:7px}.view-toggle button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;color:var(--muted)}
+.view-toggle button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:860px){.detail{grid-template-columns:1fr}}
+.gallery-main{height:390px;border-radius:24px;display:grid;place-items:center;color:#fff;font-size:6.5rem;font-weight:900;position:relative;overflow:hidden}
+.gallery-thumbs{display:flex;gap:11px;margin-top:12px}
+.gallery-thumbs button{flex:1;height:76px;border-radius:14px;border:3px solid transparent;color:#fff;font-weight:900;font-size:1.25rem}
+.gallery-thumbs button.on{border-color:var(--orange)}
+.detail-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.size-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.size-btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:800}
+.size-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.qty{display:inline-flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:999px;padding:5px 10px}
+.qty button{width:30px;height:30px;border-radius:50%;border:none;background:var(--cream);font-weight:900}
+.tabs{display:flex;gap:8px;margin:34px 0 0;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-bottom:none;border-radius:14px 14px 0 0;padding:11px 19px;font-weight:850;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--green2);box-shadow:inset 0 3px 0 var(--orange)}
+.tab-panel{background:#fff;border:1px solid var(--line);border-radius:0 18px 18px 18px;padding:26px;color:var(--muted)}
+.review{border-top:1px solid var(--line);padding:15px 0}.review:first-child{border-top:none}
+.form{display:grid;gap:13px;margin-top:16px}
+.form label{font-size:.88rem;font-weight:850;color:var(--green2);display:grid;gap:6px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}@media(max-width:600px){.form .two{grid-template-columns:1fr}}
 
-  .hero{padding:52px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
-  @media(max-width:820px){.hero{grid-template-columns:1fr}}
-  .eyebrow{display:inline-block;background:var(--cream);color:#8a5a1d;font-weight:800;
-    font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
-    padding:6px 12px;border-radius:999px;margin-bottom:15px}
-  h1{font-size:clamp(2.1rem,5vw,3.35rem);line-height:1.1;letter-spacing:-.025em}
-  h1 em{color:var(--green);font-style:normal}
-  .lead{color:var(--muted);font-size:1.05rem;max-width:590px;margin-top:15px}
-  .hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
-  .hero-stats div b{font-size:1.35rem;display:block;color:var(--green-2)}
-  .hero-stats div span{font-size:.86rem;color:var(--muted)}
-  .hero-card{background:linear-gradient(150deg,var(--green),var(--green-2));
-    color:#eaf6f2;border-radius:26px;padding:28px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
-  .hero-card h2{font-size:1.25rem;margin-bottom:8px}
-  .hero-card p{color:#bcdcd3;font-size:.95rem}
-  .hero-card ul{list-style:none;margin-top:16px;display:grid;gap:10px;font-weight:650}
-  .hero-card li::before{content:"✓ ";color:#ffd9a8;font-weight:900}
+/* Tabel, checkout, dashboard */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px}
+.two-col{display:grid;grid-template-columns:1.45fr .85fr;gap:22px;align-items:start}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.mini-thumb{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900}
+.row-flex{display:flex;align-items:center;gap:13px}
+.summary-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;color:var(--muted)}
+.summary-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;color:var(--ink);font-size:1.13rem;font-weight:900}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:900;background:#e4f3ec;color:var(--green)}
+.pill.warn{background:#fff0d9;color:#9a6414}.pill.bad{background:#fde8e4;color:var(--red)}.pill.info{background:#e3edff;color:#315f9e}
+.radio-card{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.radio-card:has(input:checked){border-color:var(--green);background:#f0f7f4}
+.radio-card input{margin-top:4px}.radio-card span{color:var(--muted);font-size:.9rem;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:16px;padding:20px}
+.stat:nth-child(2){border-left-color:#2e9e6b}.stat:nth-child(3){border-left-color:#3b82c4}.stat:nth-child(4){border-left-color:#e3a008}
+.stat span{color:var(--muted);font-size:.86rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.stat b{display:block;font-size:1.65rem;margin-top:4px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.chart{display:flex;align-items:end;gap:12px;height:190px;padding:22px 8px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;background:linear-gradient(180deg,#2dd4bf,var(--green));border-radius:10px 10px 0 0;position:relative;min-height:18px}
+.bar span{position:absolute;left:50%;transform:translateX(-50%);bottom:-27px;font-size:.78rem;color:var(--muted);font-weight:750}
+.timeline{display:grid;gap:0;margin-top:20px}
+.timeline div{position:relative;padding:0 0 24px 34px;color:var(--muted)}
+.timeline div::before{content:"";position:absolute;left:8px;top:5px;width:13px;height:13px;border-radius:50%;background:#cfd8d2}
+.timeline div.done{color:var(--ink)}.timeline div.done::before{background:var(--green)}
+.timeline div::after{content:"";position:absolute;left:14px;top:22px;bottom:0;width:2px;background:var(--line)}
+.timeline div:last-child::after{display:none}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:19px}
+.empty{text-align:center;color:var(--muted);padding:52px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);background:#fff}
+.success-badge{width:80px;height:80px;border-radius:50%;background:#e4f3ec;color:var(--green);display:grid;place-items:center;font-size:2.3rem;font-weight:900;margin-bottom:17px}
 
-  .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;
-    flex-wrap:wrap;padding:18px 0 6px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
-    padding:8px 16px;font-weight:750;color:var(--muted)}
-  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
-  select,input[type=text],input[type=number],textarea{
-    font:inherit;border:1.5px solid var(--line);border-radius:12px;
-    padding:10px 13px;background:var(--surface);color:var(--ink);width:100%}
-  .sort{width:auto;border-radius:999px;font-weight:700}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-    gap:19px;padding:20px 0 58px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;box-shadow:0 6px 20px rgba(33,48,42,.05);
-    transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
-  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .thumb{height:158px;position:relative;display:grid;place-items:center;cursor:pointer;
-    color:rgba(255,255,255,.96);overflow:hidden}
-  .thumb::before,.thumb::after{content:"";position:absolute;border-radius:50%;
-    border:2px solid rgba(255,255,255,.35)}
-  .thumb::before{width:190px;height:190px;right:-70px;top:-90px}
-  .thumb::after{width:120px;height:120px;left:-45px;bottom:-65px}
-  .thumb .mono{font-size:3.1rem;font-weight:900;letter-spacing:-.04em;
-    text-shadow:0 5px 22px rgba(0,0,0,.25);z-index:1}
-  .thumb .cat{position:absolute;left:13px;top:13px;z-index:2;background:rgba(255,255,255,.92);
-    color:var(--green-2);font-size:.74rem;font-weight:850;border-radius:999px;padding:4px 10px}
-  .thumb .stock{position:absolute;right:13px;bottom:12px;z-index:2;color:#fff;
-    font-size:.78rem;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-  .card-body{padding:17px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .card h3{font-size:1.05rem;line-height:1.35;cursor:pointer}
-  .card h3:hover{color:var(--green)}
-  .seller{font-size:.86rem;color:var(--muted)}
-  .seller b{color:var(--green-2)}
-  .rating{color:#d98a16;font-weight:800;font-size:.88rem}
-  .price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
-  .price{font-size:1.13rem;font-weight:900;color:var(--green-2)}
-  .add{border:none;background:var(--orange);color:#fff;font-weight:850;
-    border-radius:999px;padding:9px 15px}
-  .add:hover{background:#d95a2c}
-  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:54px 20px;
-    border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--surface)}
-
-  /* Drawer keranjang */
-  .overlay{position:fixed;inset:0;background:rgba(20,35,30,.52);z-index:40;
-    opacity:0;pointer-events:none;transition:.25s}
-  .overlay.show{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);z-index:50;
-    background:var(--surface);transform:translateX(105%);transition:transform .3s ease;
-    display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.22)}
-  .drawer.show{transform:none}
-  .drawer-head{display:flex;justify-content:space-between;align-items:center;
-    padding:20px;border-bottom:1px solid var(--line)}
-  .icon-btn{border:1px solid var(--line);background:var(--surface);width:37px;height:37px;
-    border-radius:50%;font-size:1.05rem;font-weight:800}
-  .cart-items{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:14px;align-content:start}
-  .cart-item{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;
-    border:1px solid var(--line);border-radius:14px;padding:11px}
-  .cart-thumb{width:54px;height:54px;border-radius:11px;display:grid;place-items:center;
-    color:#fff;font-weight:900}
-  .cart-item h4{font-size:.94rem;line-height:1.3}
-  .cart-item .unit{font-size:.82rem;color:var(--muted)}
-  .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
-  .qty button{width:27px;height:27px;border-radius:50%;border:1.5px solid var(--line);
-    background:var(--surface);font-weight:900}
-  .remove{border:none;background:none;color:#b23b2e;font-weight:800;font-size:.82rem}
-  .drawer-foot{border-top:1px solid var(--line);padding:18px 20px;display:grid;gap:9px}
-  .row{display:flex;justify-content:space-between;color:var(--muted)}
-  .row.total{color:var(--ink);font-size:1.12rem;font-weight:900}
-  .drawer-foot .btn{justify-content:center;padding:13px}
-
-  /* Modal */
-  .modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px}
-  .modal.show{display:grid}
-  .modal-box{position:relative;background:var(--surface);border-radius:24px;
-    width:min(560px,100%);max-height:92vh;overflow:auto;padding:28px;box-shadow:var(--shadow)}
-  .modal-box .icon-btn{position:absolute;right:16px;top:16px}
-  .detail-thumb{height:190px;border-radius:17px;display:grid;place-items:center;
-    color:#fff;font-size:4rem;font-weight:900;margin-bottom:19px;position:relative;overflow:hidden}
-  .form{display:grid;gap:13px;margin-top:17px}
-  .form label{font-size:.88rem;font-weight:800;color:var(--green-2);display:grid;gap:6px}
-  .success{text-align:center;padding:14px 0}
-  .success .badge{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;
-    background:#e4f3ec;color:var(--green);display:grid;place-items:center;
-    font-size:2.2rem;font-weight:900}
-  .order-code{display:inline-block;background:var(--cream);border-radius:10px;
-    padding:8px 15px;font-weight:900;letter-spacing:.05em;margin-top:12px}
-
-  /* Dashboard penjual */
-  .seller-view{display:none;padding:38px 0 64px}
-  .seller-view.show{display:block}
-  .shop-view.hide{display:none}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px;margin:22px 0}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px}
-  .stat span{color:var(--muted);font-size:.88rem;font-weight:700}
-  .stat b{display:block;font-size:1.55rem;color:var(--green-2);margin-top:4px}
-  .panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:820px){.panels{grid-template-columns:1fr}}
-  .panel-card{background:var(--surface);border:1px solid var(--line);
-    border-radius:var(--radius);padding:24px}
-  .panel-card h3{margin-bottom:6px}
-  .panel-card>p{color:var(--muted);font-size:.93rem}
-  .order-list{display:grid;gap:11px;margin-top:16px}
-  .order{border:1px solid var(--line);border-radius:13px;padding:13px 15px}
-  .order b{display:flex;justify-content:space-between;gap:12px}
-  .order span{color:var(--muted);font-size:.88rem}
-  .pill{display:inline-block;background:#e4f3ec;color:var(--green);font-weight:850;
-    font-size:.76rem;border-radius:999px;padding:3px 9px;margin-top:6px}
-
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:80;
-    background:var(--green-2);color:#fff;font-weight:750;border-radius:999px;
-    padding:13px 21px;box-shadow:var(--shadow);transition:transform .3s;max-width:92vw;text-align:center}
-  .toast.show{transform:translate(-50%,0)}
-  footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:.92rem}
-  .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* Modal & toast */
+.overlay{position:fixed;inset:0;background:rgba(20,35,30,.54);z-index:70;display:none;place-items:center;padding:18px}
+.overlay.show{display:grid}
+.modal-box{background:#fff;border-radius:24px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:29px;position:relative}
+.modal-box .x{position:absolute;right:15px;top:15px;width:37px;height:37px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:900}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:90;background:var(--green2);color:#fff;font-weight:750;border-radius:999px;padding:13px 21px;box-shadow:var(--shadow);transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{background:var(--green2);color:#cfe5df;margin-top:10px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:26px;padding:42px 0}
+@media(max-width:820px){.foot{grid-template-columns:1fr 1fr}}
+footer h3{color:#fff;margin-bottom:11px}footer button{display:block;border:none;background:none;color:#cfe5df;padding:4px 0;font-weight:650}
+footer button:hover{color:#fff}.copyright{border-top:1px solid rgba(255,255,255,.16);padding:17px 0;font-size:.88rem}
+@media print{header,.demo-bar,.topbar,footer,.no-print{display:none!important}body{background:#fff}.page{padding:10px 0}}
 </style>
 </head>
 <body>
 
-<div class="demo-bar">
-  <b>Demo interaktif portofolio</b> — semua produk, penjual, harga, dan transaksi di halaman ini adalah data dummy.
-  Bukan sistem produksi. <a href="https://bagusxx.github.io/rustforgood-githubpages/">Kembali ke portofolio</a>
-</div>
+<div class="demo-bar"><b>Demo statis Lapakemane</b> — dibangun ulang dari struktur aplikasi Laravel aslinya (routes, model, dan halaman), seluruh data dummy.
+<a href="https://bagusxx.github.io/rustforgood-githubpages/">Kembali ke portofolio</a></div>
+
+<div class="topbar"><div class="wrap">
+  <span>Marketplace UMKM Brebes · Pengiriman ke seluruh Indonesia (simulasi)</span>
+  <span id="authArea"></span>
+</div></div>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#" id="brandHome">Lapak<span>emane</span><small>UMKM Brebes naik kelas</small></a>
+    <a class="brand" href="#" data-action="nav" data-view="home">Lapak<span>emane</span><small>UMKM Brebes naik kelas</small></a>
     <form class="search" id="searchForm">
-      <input id="searchInput" type="search" placeholder="Cari telur asin, batik, bawang, kopi…" aria-label="Cari produk">
+      <select id="searchCat" aria-label="Kategori pencarian"></select>
+      <input id="searchInput" type="search" placeholder="Cari produk disini!" aria-label="Cari produk">
       <button type="submit">Cari</button>
     </form>
-    <div class="nav-actions">
-      <button class="btn" id="toggleSeller" type="button">Dashboard Penjual</button>
-      <button class="btn solid" id="openCart" type="button">Keranjang <span class="cart-count" id="cartCount">0</span></button>
+    <div class="icon-actions">
+      <button class="icon-btn" data-action="nav" data-view="wishlist" type="button">♥ Wishlist <span class="count" id="wishCount">0</span></button>
+      <button class="icon-btn" data-action="nav" data-view="cart" type="button">Keranjang <span class="count" id="cartCount">0</span></button>
     </div>
   </div>
+  <nav class="menu"><div class="wrap" id="mainMenu"></div></nav>
 </header>
 
-<main class="wrap">
-  <div class="shop-view" id="shopView">
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Marketplace UMKM · Brebes</span>
-        <h1>Produk lokal Brebes, <em>lebih mudah ditemukan</em> dan dibeli online.</h1>
-        <p class="lead">Lapakemane membantu pelaku UMKM memasarkan produknya dalam satu katalog:
-          pembeli mencari dan memesan, penjual mengelola produk dan pesanan dari dashboard.
-          Coba alurnya di demo ini — cari, filter, masukkan keranjang, sampai checkout.</p>
-        <div class="hero-stats">
-          <div><b id="statProducts">8</b><span>produk dummy</span></div>
-          <div><b>6</b><span>penjual dummy</span></div>
-          <div><b>4</b><span>kategori</span></div>
-          <div><b>100%</b><span>data contoh</span></div>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <h2>Yang bisa dicoba di demo ini</h2>
-        <p>Simulasi alur utama marketplace-nya, tanpa backend dan tanpa data asli:</p>
-        <ul>
-          <li>Pencarian, filter kategori, dan urutan harga/rating</li>
-          <li>Detail produk dan keranjang belanja</li>
-          <li>Checkout dummy sampai kode pesanan</li>
-          <li>Dashboard penjual: tambah produk dan lihat pesanan</li>
-        </ul>
-      </aside>
-    </section>
-
-    <div class="toolbar">
-      <div class="chips" id="categoryChips"></div>
-      <select class="sort" id="sortSelect" aria-label="Urutkan produk">
-        <option value="featured">Paling relevan</option>
-        <option value="price-asc">Harga terendah</option>
-        <option value="price-desc">Harga tertinggi</option>
-        <option value="rating">Rating tertinggi</option>
-      </select>
-    </div>
-
-    <section class="grid" id="productGrid" aria-live="polite"></section>
-  </div>
-
-  <section class="seller-view" id="sellerView">
-    <span class="eyebrow">Dashboard Penjual · Demo</span>
-    <h1 style="font-size:clamp(1.9rem,4vw,2.7rem)">Halo, Toko Berkah Brebes</h1>
-    <p class="lead">Di sistem aslinya, penjual mengelola produk dan memantau pesanan dari sini.
-      Tambahkan produk lewat formulir — produknya langsung muncul di katalog demo.</p>
-
-    <div class="stats">
-      <div class="stat"><span>Produk aktif</span><b id="dashProducts">8</b></div>
-      <div class="stat"><span>Pesanan masuk (demo)</span><b id="dashOrders">2</b></div>
-      <div class="stat"><span>Penjualan tercatat (dummy)</span><b id="dashRevenue">Rp0</b></div>
-      <div class="stat"><span>Rating toko</span><b>4,9 / 5</b></div>
-    </div>
-
-    <div class="panels">
-      <div class="panel-card">
-        <h3>Tambah produk</h3>
-        <p>Simulasi CRUD produk penjual. Data hanya hidup di browser ini.</p>
-        <form class="form" id="addProductForm">
-          <label>Nama produk
-            <input type="text" id="newName" required maxlength="70" placeholder="Contoh: Keripik Pisang Cokelat">
-          </label>
-          <label>Kategori
-            <select id="newCategory">
-              <option>Makanan</option><option>Minuman</option>
-              <option>Pertanian</option><option>Kerajinan</option>
-            </select>
-          </label>
-          <label>Harga (Rp)
-            <input type="number" id="newPrice" required min="1000" step="500" placeholder="25000">
-          </label>
-          <label>Stok
-            <input type="number" id="newStock" required min="1" max="999" placeholder="20">
-          </label>
-          <button class="btn solid" type="submit" style="justify-content:center">Simpan &amp; tampilkan di katalog</button>
-        </form>
-      </div>
-
-      <div class="panel-card">
-        <h3>Pesanan terbaru</h3>
-        <p>Pesanan dari checkout demo akan muncul di daftar ini.</p>
-        <div class="order-list" id="orderList"></div>
-      </div>
-    </div>
-  </section>
-</main>
+<main class="wrap" id="app" aria-live="polite"></main>
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Bagus Surya Atmaja — demo portofolio Lapakemane (Full Stack Developer, Sep–Nov 2023).</span>
-    <span>Data dummy · tanpa backend · tanpa transaksi asli</span>
+    <div><h3>Lapakemane</h3><p>Marketplace untuk membantu produk UMKM Brebes ditemukan dan dibeli secara online. Versi ini adalah demo statis untuk portofolio.</p></div>
+    <div><h3>Belanja</h3>
+      <button data-action="nav" data-view="shop">Semua Produk</button>
+      <button data-action="nav" data-view="wishlist">Wishlist</button>
+      <button data-action="nav" data-view="cart">Keranjang</button>
+      <button data-action="nav" data-view="track">Lacak Pesanan</button></div>
+    <div><h3>Informasi</h3>
+      <button data-action="nav" data-view="about">Tentang Kami</button>
+      <button data-action="nav" data-view="blog">Blog</button>
+      <button data-action="nav" data-view="contact">Hubungi Kami</button>
+      <button data-action="nav" data-view="ongkir">Cek Ongkos Kirim</button></div>
+    <div><h3>Akun &amp; Admin</h3>
+      <button data-action="nav" data-view="user">Dashboard Pengguna</button>
+      <button data-action="nav" data-view="admin">Dashboard Admin</button>
+      <button data-action="reset">Reset Data Demo</button></div>
   </div>
+  <div class="wrap copyright">© 2026 Bagus Surya Atmaja — demo portofolio. Aplikasi aslinya Laravel 10 + MySQL; halaman ini HTML/CSS/JS statis dengan data dummy.</div>
 </footer>
 
-<div class="overlay" id="overlay"></div>
-
-<aside class="drawer" id="cartDrawer" aria-label="Keranjang belanja">
-  <div class="drawer-head">
-    <h2>Keranjang</h2>
-    <button class="icon-btn" id="closeCart" type="button" aria-label="Tutup keranjang">×</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="drawer-foot">
-    <div class="row"><span>Subtotal</span><span id="subTotal">Rp0</span></div>
-    <div class="row"><span>Ongkir dummy</span><span id="shipCost">Rp0</span></div>
-    <div class="row total"><span>Total</span><span id="grandTotal">Rp0</span></div>
-    <button class="btn solid" id="checkoutBtn" type="button">Checkout dummy</button>
-    <button class="btn" id="resetDemo" type="button">Reset demo</button>
-  </div>
-</aside>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <button class="icon-btn" id="closeModal" type="button" aria-label="Tutup">×</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
-
+<div class="overlay" id="overlay"><div class="modal-box">
+  <button class="x" data-action="close-modal" type="button" aria-label="Tutup">×</button>
+  <div id="modalContent"></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const rupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
-const seedProducts = [
-  {id:1,name:'Telur Asin Brebes Premium Isi 10',cat:'Makanan',price:52000,stock:34,rating:4.9,sold:812,seller:'Toko Berkah Brebes',area:'Brebes Kota',mono:'TA',hue:28,desc:'Telur asin masir khas Brebes, dikemas aman untuk pengiriman. Contoh produk unggulan UMKM lokal.'},
-  {id:2,name:'Bawang Merah Brebes 1 Kg Pilihan',cat:'Pertanian',price:38500,stock:58,rating:4.8,sold:1204,seller:'Tani Makmur',area:'Wanasari',mono:'BM',hue:348,desc:'Bawang merah segar pilihan petani Brebes, kering dan siap simpan untuk kebutuhan dapur maupun usaha kuliner.'},
-  {id:3,name:'Kerupuk Telur Asin Renyah 250 gr',cat:'Makanan',price:24000,stock:76,rating:4.9,sold:643,seller:'Dapur Laras',area:'Tanjung',mono:'KT',hue:42,desc:'Kerupuk gurih dengan cita rasa telur asin, cocok jadi camilan dan oleh-oleh khas Brebes.'},
-  {id:4,name:'Batik Tulis Motif Pesisir',cat:'Kerajinan',price:285000,stock:9,rating:5.0,sold:97,seller:'Galeri Sekar',area:'Losari',mono:'BT',hue:222,desc:'Kain batik tulis motif pesisir utara Jawa, dikerjakan pengrajin lokal dengan pewarna yang awet.'},
-  {id:5,name:'Kopi Robusta Sangrai 200 gr',cat:'Minuman',price:46000,stock:41,rating:4.7,sold:389,seller:'Kopi Lereng',area:'Sirampog',mono:'KR',hue:24,desc:'Biji kopi robusta sangrai medium, aroma cokelat dan kacang, digiling sesuai pesanan.'},
-  {id:6,name:'Sambal Bawang Kemasan Botol',cat:'Makanan',price:21000,stock:63,rating:4.8,sold:927,seller:'Dapur Laras',area:'Tanjung',mono:'SB',hue:8,desc:'Sambal bawang pedas gurih dalam botol tersegel, praktis untuk stok dapur dan bekal perjalanan.'},
-  {id:7,name:'Gula Aren Cetak Organik 500 gr',cat:'Pertanian',price:33000,stock:47,rating:4.9,sold:518,seller:'Tani Makmur',area:'Bumiayu',mono:'GA',hue:32,desc:'Gula aren cetak dari nira pilihan, manis legit untuk kopi, teh, dan masakan tradisional.'},
-  {id:8,name:'Anyaman Pandan Tas Belanja',cat:'Kerajinan',price:78000,stock:18,rating:4.8,sold:164,seller:'Galeri Sekar',area:'Ketanggungan',mono:'AP',hue:96,desc:'Tas anyaman pandan buatan tangan, ringan dan kuat untuk belanja harian maupun gaya kasual.'},
+/* ===== Data dummy mengikuti model aplikasi asli =====
+   Product: title, slug, summary, description, cat_id, child_cat_id, brand_id,
+   price, discount, stock, size, condition, is_featured, berat, status */
+const categories=[
+  {id:1,title:'Makanan',slug:'makanan',subs:[{id:11,title:'Olahan Telur',slug:'olahan-telur'},{id:12,title:'Sambal & Kerupuk',slug:'sambal-kerupuk'}]},
+  {id:2,title:'Pertanian',slug:'pertanian',subs:[{id:21,title:'Bawang & Bumbu',slug:'bawang-bumbu'},{id:22,title:'Kopi & Gula',slug:'kopi-gula'}]},
+  {id:3,title:'Kerajinan',slug:'kerajinan',subs:[{id:31,title:'Batik',slug:'batik'},{id:32,title:'Anyaman',slug:'anyaman'}]},
+  {id:4,title:'Minuman',slug:'minuman',subs:[{id:41,title:'Kopi',slug:'kopi'}]},
 ];
-let products = structuredClone(seedProducts);
-let cart = new Map();
-let orders = [
-  {code:'LPK-DEMO-001',buyer:'Pembeli Contoh A',items:'Telur Asin Brebes Premium Isi 10 ×2',total:114000,status:'Selesai'},
-  {code:'LPK-DEMO-002',buyer:'Pembeli Contoh B',items:'Bawang Merah Brebes 1 Kg Pilihan ×3',total:125500,status:'Dikirim'},
+const brands=[
+  {id:1,title:'Berkah Brebes',slug:'berkah-brebes'},{id:2,title:'Tani Makmur',slug:'tani-makmur'},
+  {id:3,title:'Dapur Laras',slug:'dapur-laras'},{id:4,title:'Galeri Sekar',slug:'galeri-sekar'},
+  {id:5,title:'Kopi Lereng',slug:'kopi-lereng'}];
+const seedProducts=[
+ {id:1,title:'Telur Asin Brebes Premium Isi 10',slug:'telur-asin-brebes-premium-isi-10',summary:'Telur asin masir khas Brebes, dikemas aman untuk pengiriman.',description:'Telur asin pilihan dengan kuning telur masir dan rasa gurih seimbang. Diproduksi UMKM Brebes dan dikemas satu per satu agar aman dikirim ke luar kota.',cat_id:1,child_cat_id:11,brand_id:1,price:65000,discount:20,stock:34,size:'Isi 6,Isi 10,Isi 20',condition:'hot',is_featured:1,berat:700,rating:4.9,sold:812,hue:28,mono:'TA',status:'active'},
+ {id:2,title:'Bawang Merah Brebes 1 Kg Pilihan',slug:'bawang-merah-brebes-1-kg',summary:'Bawang merah segar pilihan petani Brebes, kering dan siap simpan.',description:'Bawang merah varietas lokal Brebes yang dipanen dan dikeringkan dengan baik. Cocok untuk kebutuhan dapur rumah tangga maupun usaha kuliner.',cat_id:2,child_cat_id:21,brand_id:2,price:44000,discount:12,stock:58,size:'500 gr,1 Kg,5 Kg',condition:'default',is_featured:0,berat:1000,rating:4.8,sold:1204,hue:348,mono:'BM',status:'active'},
+ {id:3,title:'Kerupuk Telur Asin Renyah 250 gr',slug:'kerupuk-telur-asin-renyah',summary:'Kerupuk gurih cita rasa telur asin, oleh-oleh khas Brebes.',description:'Kerupuk renyah dengan bumbu telur asin yang gurih. Dikemas tersegel agar tetap kriuk selama pengiriman.',cat_id:1,child_cat_id:12,brand_id:3,price:30000,discount:20,stock:76,size:'250 gr,500 gr',condition:'new',is_featured:0,berat:300,rating:4.9,sold:643,hue:42,mono:'KT',status:'active'},
+ {id:4,title:'Batik Tulis Motif Pesisir',slug:'batik-tulis-motif-pesisir',summary:'Batik tulis motif pesisir utara Jawa dari pengrajin lokal.',description:'Kain batik tulis dengan motif pesisir yang digambar dan dicanting manual. Setiap lembar memiliki karakter unik hasil karya pengrajin Brebes.',cat_id:3,child_cat_id:31,brand_id:4,price:320000,discount:11,stock:9,size:'2 m,2.5 m',condition:'default',is_featured:1,berat:450,rating:5.0,sold:97,hue:222,mono:'BT',status:'active'},
+ {id:5,title:'Kopi Robusta Sangrai 200 gr',slug:'kopi-robusta-sangrai-200-gr',summary:'Robusta sangrai medium, aroma cokelat dan kacang.',description:'Biji kopi robusta dari lereng selatan Brebes, disangrai medium dan digiling sesuai pesanan untuk menjaga aroma.',cat_id:4,child_cat_id:41,brand_id:5,price:52000,discount:12,stock:41,size:'Biji,Halus,Kasar',condition:'hot',is_featured:0,berat:250,rating:4.7,sold:389,hue:24,mono:'KR',status:'active'},
+ {id:6,title:'Sambal Bawang Kemasan Botol',slug:'sambal-bawang-botol',summary:'Sambal bawang pedas gurih dalam botol tersegel.',description:'Sambal bawang rumahan dengan cabai dan bawang pilihan. Praktis untuk stok dapur, bekal, dan pelengkap lauk.',cat_id:1,child_cat_id:12,brand_id:3,price:25000,discount:16,stock:63,size:'150 ml,250 ml',condition:'new',is_featured:0,berat:320,rating:4.8,sold:927,hue:8,mono:'SB',status:'active'},
+ {id:7,title:'Gula Aren Cetak 500 gr',slug:'gula-aren-cetak-500-gr',summary:'Gula aren cetak dari nira pilihan, manis legit alami.',description:'Gula aren cetak tradisional untuk kopi, teh, kolak, dan masakan. Dibuat dari nira segar tanpa pemanis tambahan.',cat_id:2,child_cat_id:22,brand_id:2,price:38000,discount:13,stock:47,size:'500 gr,1 Kg',condition:'default',is_featured:0,berat:550,rating:4.9,sold:518,hue:32,mono:'GA',status:'active'},
+ {id:8,title:'Tas Anyaman Pandan',slug:'tas-anyaman-pandan',summary:'Tas anyaman pandan buatan tangan, ringan dan kuat.',description:'Anyaman pandan dikerjakan pengrajin lokal dengan finishing rapi. Cocok untuk belanja, piknik, dan gaya kasual.',cat_id:3,child_cat_id:32,brand_id:4,price:92000,discount:15,stock:18,size:'Kecil,Sedang,Besar',condition:'default',is_featured:0,berat:380,rating:4.8,sold:164,hue:96,mono:'AP',status:'active'},
+ {id:9,title:'Telur Asin Bakar Isi 6',slug:'telur-asin-bakar-isi-6',summary:'Varian telur asin bakar dengan aroma smokey ringan.',description:'Telur asin yang dibakar perlahan sehingga aromanya lebih gurih dan teksturnya padat. Kemasan isi enam untuk keluarga kecil.',cat_id:1,child_cat_id:11,brand_id:1,price:42000,discount:10,stock:26,size:'Isi 6,Isi 12',condition:'new',is_featured:0,berat:450,rating:4.8,sold:301,hue:18,mono:'TB',status:'active'},
+ {id:10,title:'Bawang Goreng Renyah 150 gr',slug:'bawang-goreng-renyah',summary:'Bawang goreng renyah tanpa pengawet, taburan favorit.',description:'Irisan bawang merah Brebes digoreng hingga renyah dan ditiriskan minyaknya. Gurih untuk nasi, soto, dan mie.',cat_id:2,child_cat_id:21,brand_id:2,price:34000,discount:15,stock:52,size:'150 gr,300 gr',condition:'hot',is_featured:0,berat:200,rating:4.9,sold:755,hue:36,mono:'BG',status:'active'},
 ];
-let revenue = orders.reduce((s,o)=>s+o.total,0);
-let activeCat = 'Semua', query = '', sortBy = 'featured';
-let orderSeq = 3;
+const banners=[
+ {title:'Produk UMKM Brebes, dari lapak lokal ke rumahmu',text:'Telur asin, bawang merah, batik, kopi, dan kerajinan pilihan dalam satu katalog marketplace.',hue:160},
+ {title:'Belanja sekarang, dukung pengrajin & petani lokal',text:'Setiap pesanan membantu UMKM Brebes memperluas pasar tanpa harus membuka toko sendiri.',hue:24},
+ {title:'Promo kategori pilihan setiap pekan',text:'Diskon produk unggulan, kupon belanja, dan ongkir yang dihitung dari berat paket.',hue:222},
+];
+const seedOrders=[
+ {id:1,order_number:'LPK-2026-0001',first_name:'Pembeli',last_name:'Contoh A',email:'contoh@demo.id',quantity:2,sub_total:104000,delivery_charge:10000,total_amount:114000,status:'delivered',payment_method:'Transfer Bank',payment_status:'paid',items:'Telur Asin Brebes Premium Isi 10 ×2'},
+ {id:2,order_number:'LPK-2026-0002',first_name:'Pembeli',last_name:'Contoh B',email:'contoh@demo.id',quantity:3,sub_total:115500,delivery_charge:10000,total_amount:125500,status:'process',payment_method:'QRIS',payment_status:'paid',items:'Bawang Merah Brebes 1 Kg Pilihan ×3'},
+];
+const couponsSeed=[
+ {id:1,code:'LAPAK10',type:'percent',value:10,status:'active'},
+ {id:2,code:'BREBES20',type:'fixed',value:20000,status:'active'},
+];
+const postsSeed=[
+ {id:1,title:'Kenapa Telur Asin Brebes Begitu Terkenal?',slug:'kenapa-telur-asin-brebes-terkenal',cat:'Kuliner',tag:'telur asin',hue:28,mono:'TA',excerpt:'Sejarah singkat, cara memilih telur asin yang masir, dan tips menyimpannya agar tetap gurih.',body:'Telur asin adalah ikon kuliner Brebes. Kualitasnya ditentukan oleh telur bebek segar, adonan garam dan abu, serta lama pemeraman. Telur yang baik terasa berat, kuningnya masir berminyak, dan tidak berbau amis menyengat. Simpan di tempat sejuk dan habiskan dalam beberapa hari setelah dibuka.',comments:[{name:'Pembaca Contoh',text:'Baru tahu cara memilih yang masir, terima kasih!'}]},
+ {id:2,title:'UMKM Naik Kelas Lewat Katalog Online',slug:'umkm-naik-kelas-katalog-online',cat:'UMKM',tag:'digital',hue:160,mono:'UM',excerpt:'Foto yang jelas, stok yang akurat, dan deskripsi jujur adalah fondasi toko online UMKM.',body:'Marketplace membantu UMKM menjangkau pembeli di luar daerah, tetapi kepercayaan tetap dibangun dari hal sederhana: foto sesuai barang, harga dan stok diperbarui, deskripsi lengkap, serta pengemasan yang aman. Lapakemane dirancang untuk merapikan proses itu dalam satu tempat.',comments:[]},
+ {id:3,title:'Panduan Mengemas Produk Makanan untuk Pengiriman',slug:'panduan-mengemas-produk-makanan',cat:'Tips',tag:'pengiriman',hue:96,mono:'PK',excerpt:'Bubble wrap saja tidak cukup. Ini urutan kemas yang aman untuk produk rapuh dan berminyak.',body:'Mulai dari kemasan primer yang tersegel, tambahkan peredam di semua sisi, lalu gunakan kardus yang ukurannya pas agar barang tidak bergeser. Untuk produk berminyak, lapisi plastik tambahan dan beri label mudah pecah bila perlu.',comments:[{name:'Penjual Contoh',text:'Tips kardus pas ini yang paling terasa bedanya.'}]},
+];
+const provinces=['Aceh','Bali','Banten','DI Yogyakarta','DKI Jakarta','Jawa Barat','Jawa Tengah','Jawa Timur','Kalimantan Barat','Kalimantan Selatan','Kalimantan Tengah','Kalimantan Timur','Kepulauan Riau','Lampung','Nusa Tenggara Barat','Nusa Tenggara Timur','Papua','Riau','Sulawesi Selatan','Sulawesi Utara','Sumatera Barat','Sumatera Selatan','Sumatera Utara'];
 
-const $ = id => document.getElementById(id);
-const grid=$('productGrid'), chipsBox=$('categoryChips');
-const categories=['Semua','Makanan','Minuman','Pertanian','Kerajinan'];
+let products=structuredClone(seedProducts);
+let orders=structuredClone(seedOrders);
+let coupons=structuredClone(couponsSeed);
+let posts=structuredClone(postsSeed);
+let messages=[{id:1,name:'Pengunjung Contoh',email:'halo@demo.id',subject:'Tanya kemitraan UMKM',message:'Bagaimana cara mendaftarkan produk UMKM kami di Lapakemane? (pesan dummy)'}];
+let reviews={
+ 1:[{name:'Pembeli Contoh',rate:5,text:'Masir dan gurih, kemasan aman sampai tujuan.'},{name:'Rina Contoh',rate:5,text:'Sudah pesan dua kali, kualitas konsisten.'}],
+ 4:[{name:'Kolektor Contoh',rate:5,text:'Motifnya halus, warna tidak luntur saat dicuci pertama.'}],
+ 5:[{name:'Penikmat Kopi',rate:4,text:'Aromanya kuat, cocok untuk kopi susu.'}],
+};
+let cart=new Map();           // key: id|size -> {id,size,qty}
+let wishlist=new Set();
+let appliedCoupon=null;
+let user=null;
+let current={view:'home',param:null};
+let shop={cat:'Semua',sub:null,brand:'Semua',query:'',sort:'featured',mode:'grid',maxPrice:350000};
+let detailState={size:null,qty:1,tab:'desc',gallery:0};
+let adminTab='ringkasan', editingId=null, orderSeq=3, slideIdx=0;
 
-function toast(msg){
-  const t=$('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600);
+const $=id=>document.getElementById(id);
+const catById=id=>categories.find(c=>c.id===id);
+const subById=id=>categories.flatMap(c=>c.subs).find(s=>s.id===id);
+const brandById=id=>brands.find(b=>b.id===id);
+const productBySlug=slug=>products.find(p=>p.slug===slug);
+const finalPrice=p=>Math.round(p.price*(1-(p.discount||0)/100));
+const thumb=p=>`background:linear-gradient(145deg,hsl(${p.hue} 62% 46%),hsl(${(p.hue+38)%360} 58% 30%))`;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2700);}
+function stars(r){const f=Math.round(r);return '★'.repeat(f)+'☆'.repeat(5-f);}
+
+function syncHeader(){
+  $('cartCount').textContent=[...cart.values()].reduce((s,i)=>s+i.qty,0);
+  $('wishCount').textContent=wishlist.size;
+  $('authArea').innerHTML=user
+    ? `Halo, <b>${esc(user.name)}</b> · <button data-action="nav" data-view="user">Dashboard</button> · <button data-action="logout">Keluar</button>`
+    : `<button data-action="auth" data-mode="login">Masuk</button> / <button data-action="auth" data-mode="register">Daftar</button>`;
+  const menu=[['home','Beranda'],['shop','Belanja'],['about','Tentang Kami'],['blog','Blog'],['track','Lacak Pesanan'],['contact','Hubungi Kami'],['admin','Admin Demo']];
+  $('mainMenu').innerHTML=menu.map(([v,l])=>
+    `<button data-action="nav" data-view="${v}" class="${current.view===v?'on':''}">${l}</button>`).join('')
+    + categories.map(c=>`<button data-action="shop-cat" data-cat="${esc(c.title)}">${esc(c.title)}</button>`).join('');
 }
-function thumbStyle(p){return `background:linear-gradient(145deg,hsl(${p.hue} 62% 46%),hsl(${(p.hue+38)%360} 58% 30%))`;}
-
-function renderChips(){
-  chipsBox.innerHTML=categories.map(c=>
-    `<button type="button" class="chip ${c===activeCat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+function navigate(view,param=null){
+  current={view,param};
+  if(view==='detail'){const p=productBySlug(param);detailState={size:p?.size?.split(',')[0]||null,qty:1,tab:'desc',gallery:0};}
+  render(); scrollTo({top:0,behavior:'smooth'});
 }
-function visibleProducts(){
-  let list=products.filter(p=>
-    (activeCat==='Semua'||p.cat===activeCat) &&
-    (p.name+' '+p.seller+' '+p.cat+' '+p.area).toLowerCase().includes(query));
-  if(sortBy==='price-asc') list.sort((a,b)=>a.price-b.price);
-  if(sortBy==='price-desc') list.sort((a,b)=>b.price-a.price);
-  if(sortBy==='rating') list.sort((a,b)=>b.rating-a.rating||b.sold-a.sold);
+function render(){
+  syncHeader();
+  const v=current.view;
+  $('app').innerHTML =
+    v==='home'?homeView(): v==='shop'?shopView(): v==='detail'?detailView(current.param):
+    v==='cart'?cartView(): v==='wishlist'?wishlistView(): v==='checkout'?checkoutView():
+    v==='success'?successView(current.param): v==='track'?trackView():
+    v==='blog'?blogView(): v==='blog-detail'?blogDetailView(current.param):
+    v==='about'?aboutView(): v==='contact'?contactView(): v==='ongkir'?ongkirView():
+    v==='user'?userView(): v==='admin'?adminView(): homeView();
+  bindView();
+}
+
+/* ---------- Komponen produk ---------- */
+function productCard(p){
+  const wished=wishlist.has(p.id);
+  const badge=p.discount?`<span class="badge">-${p.discount}%</span>`
+    :p.condition==='hot'?'<span class="badge hot">Hot</span>'
+    :p.condition==='new'?'<span class="badge new">Baru</span>':'';
+  return `<article class="card">
+    <div class="thumb" style="${thumb(p)}" data-action="detail" data-slug="${p.slug}">
+      ${badge}<span class="mono">${esc(p.mono)}</span>
+      <button class="wish ${wished?'on':''}" data-action="wish" data-id="${p.id}" title="Wishlist" aria-label="Wishlist">${wished?'♥':'♡'}</button>
+    </div>
+    <div class="card-body">
+      <p class="meta"><b>${esc(brandById(p.brand_id)?.title||'UMKM')}</b> · ${esc(catById(p.cat_id)?.title||'')}</p>
+      <h3 data-action="detail" data-slug="${p.slug}">${esc(p.title)}</h3>
+      <p class="rating">${stars(p.rating)} ${String(p.rating).replace('.',',')} <span style="color:var(--muted);font-weight:600">· terjual ${p.sold} · stok ${p.stock}</span></p>
+      <p class="summary">${esc(p.summary)}</p>
+      <div class="price-row">
+        <span>${p.discount?`<span class="old-price">${rupiah(p.price)}</span>`:''}<span class="price">${rupiah(finalPrice(p))}</span></span>
+        <button class="add" data-action="add-cart" data-id="${p.id}" ${p.stock<1?'disabled':''}>+ Keranjang</button>
+      </div>
+    </div></article>`;
+}
+function productGrid(list,mode='grid'){
+  return list.length?`<div class="grid ${mode==='list'?'list':''}">${list.map(productCard).join('')}</div>`
+    :`<div class="empty"><h3>Tidak ada produk yang cocok</h3><p>Coba longgarkan filter atau kata kunci pencarian.</p></div>`;
+}
+
+/* ---------- Beranda (frontend/index) ---------- */
+function homeView(){
+  const active=products.filter(p=>p.status==='active');
+  const featured=active.find(p=>p.is_featured)||active[0];
+  const latest=[...active].sort((a,b)=>b.id-a.id).slice(0,6);
+  return `<div class="page">
+  <section class="banner">
+    ${banners.map((b,i)=>`<div class="slide ${i===slideIdx?'on':''}" style="background:linear-gradient(125deg,hsl(${b.hue} 58% 30%),hsl(${(b.hue+45)%360} 62% 18%))">
+      <span class="eyebrow">Lapakemane · Marketplace UMKM Brebes</span>
+      <h1>${esc(b.title)}</h1><p>${esc(b.text)}</p>
+      <button class="btn" data-action="nav" data-view="shop">Belanja sekarang →</button>
+    </div>`).join('')}
+    <div class="dots">${banners.map((_,i)=>`<button data-action="slide" data-i="${i}" class="${i===slideIdx?'on':''}" aria-label="Banner ${i+1}"></button>`).join('')}</div>
+  </section>
+
+  <section class="cat-banners">
+    ${categories.map((c,i)=>`<div class="cat-banner" data-action="shop-cat" data-cat="${esc(c.title)}"
+      style="background:linear-gradient(140deg,hsl(${[28,96,222,24][i]} 58% 42%),hsl(${[66,140,262,58][i]} 55% 26%))">
+      <span>${active.filter(p=>p.cat_id===c.id).length} produk dummy · ${c.subs.map(s=>esc(s.title)).join(' · ')}</span>
+      <b>${esc(c.title)}</b><span>Belanja sekarang →</span></div>`).join('')}
+  </section>
+
+  <div class="section-head"><div><h2>Produk Pilihan</h2><p>Produk aktif dari katalog, sama seperti daftar produk di beranda aslinya.</p></div>
+    <div class="chips">${['Semua',...categories.map(c=>c.title)].map(c=>
+      `<button class="chip ${shop.cat===c?'on':''}" data-action="home-cat" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+  ${productGrid(active.filter(p=>shop.cat==='Semua'||catById(p.cat_id)?.title===shop.cat).slice(0,8))}
+
+  ${featured?`<section class="featured" style="background:linear-gradient(130deg,hsl(${featured.hue} 58% 34%),hsl(${(featured.hue+50)%360} 60% 20%))">
+    <div><span class="eyebrow">Produk Unggulan · diskon ${featured.discount}%</span>
+      <h2>${esc(featured.title)}</h2><p>${esc(featured.summary)}</p>
+      <p style="font-size:1.35rem;font-weight:900;color:#fff">${rupiah(finalPrice(featured))}
+        <span style="font-size:.95rem;text-decoration:line-through;opacity:.75">${rupiah(featured.price)}</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" style="background:#fff;border-color:#fff;color:var(--green2)" data-action="detail" data-slug="${featured.slug}">Lihat Detail</button>
+        <button class="btn solid" data-action="add-cart" data-id="${featured.id}">+ Keranjang</button>
+      </div></div>
+    <div class="big-mono">${esc(featured.mono)}</div>
+  </section>`:''}
+
+  <div class="section-head"><div><h2>Item Terkini</h2><p>Enam produk terbaru yang ditambahkan admin.</p></div>
+    <button class="btn" data-action="nav" data-view="shop">Lihat Semua Produk</button></div>
+  ${productGrid(latest)}
+
+  <section class="services">
+    ${[['⇶','Pengiriman Cepat','Ongkir dihitung dari provinsi tujuan dan berat paket, meniru integrasi RajaOngkir di aplikasi asli.'],
+       ['↩','Pengembalian Gratis','Kebijakan pengembalian untuk barang rusak atau tidak sesuai pesanan.'],
+       ['⬢','Transaksi Aman','Pembayaran transfer bank/QRIS dengan unggah bukti transaksi untuk diverifikasi admin.'],
+       ['Rp','Harga Terbaik','Harga langsung dari UMKM, kupon promo, dan diskon per produk.']]
+      .map(([ic,t,d])=>`<div class="service"><div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
+  </section>
+
+  <section class="newsletter">
+    <div><h2>Newsletter Lapakemane</h2><p>Berlangganan info produk dan promo UMKM. Di aplikasi aslinya memakai Spatie Newsletter; di demo ini hanya simulasi.</p></div>
+    <form class="inline-form" id="newsletterForm"><input type="email" required placeholder="Alamat email contoh" aria-label="Email newsletter"><button type="submit">Berlangganan</button></form>
+  </section>
+  </div>`;
+}
+
+/* ---------- Belanja: grid/list + filter (product-grids, product-lists, filter) ---------- */
+function filteredProducts(){
+  let list=products.filter(p=>p.status==='active');
+  if(shop.cat!=='Semua') list=list.filter(p=>catById(p.cat_id)?.title===shop.cat);
+  if(shop.sub) list=list.filter(p=>p.child_cat_id===shop.sub);
+  if(shop.brand!=='Semua') list=list.filter(p=>brandById(p.brand_id)?.title===shop.brand);
+  if(shop.query) list=list.filter(p=>(p.title+' '+p.summary+' '+(catById(p.cat_id)?.title||'')+' '+(brandById(p.brand_id)?.title||'')).toLowerCase().includes(shop.query));
+  list=list.filter(p=>finalPrice(p)<=shop.maxPrice);
+  if(shop.sort==='price-asc') list.sort((a,b)=>finalPrice(a)-finalPrice(b));
+  if(shop.sort==='price-desc') list.sort((a,b)=>finalPrice(b)-finalPrice(a));
+  if(shop.sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  if(shop.sort==='latest') list.sort((a,b)=>b.id-a.id);
   return list;
 }
-function renderProducts(){
-  const list=visibleProducts();
-  $('statProducts').textContent=products.length;
-  $('dashProducts').textContent=products.length;
-  grid.innerHTML=list.length?list.map(p=>`
-    <article class="card">
-      <div class="thumb" style="${thumbStyle(p)}" data-detail="${p.id}" role="button" aria-label="Detail ${esc(p.name)}">
-        <span class="cat">${esc(p.cat)}</span><span class="mono">${esc(p.mono)}</span>
-        <span class="stock">Stok ${p.stock}</span>
-      </div>
-      <div class="card-body">
-        <h3 data-detail="${p.id}">${esc(p.name)}</h3>
-        <p class="seller"><b>${esc(p.seller)}</b> · ${esc(p.area)}</p>
-        <p class="rating">★ ${String(p.rating).replace('.',',')} <span style="color:var(--muted);font-weight:600">· terjual ${p.sold}</span></p>
-        <div class="price-row">
-          <span class="price">${rupiah(p.price)}</span>
-          <button class="add" type="button" data-add="${p.id}" ${p.stock<1?'disabled':''}>+ Keranjang</button>
-        </div>
-      </div>
-    </article>`).join('')
-  : `<div class="empty"><h3>Produk tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p></div>`;
-}
-function cartCount(){return [...cart.values()].reduce((s,q)=>s+q,0);}
-function cartSubtotal(){
-  return [...cart.entries()].reduce((s,[id,q])=>{
-    const p=products.find(x=>x.id===id); return s+(p?p.price*q:0);
-  },0);
-}
-function renderCart(){
-  $('cartCount').textContent=cartCount();
-  const box=$('cartItems');
-  if(!cart.size){
-    box.innerHTML=`<div class="empty"><h3>Keranjang kosong</h3><p>Tambahkan produk UMKM favoritmu dari katalog.</p></div>`;
-  }else{
-    box.innerHTML=[...cart.entries()].map(([id,q])=>{
-      const p=products.find(x=>x.id===id); if(!p) return '';
-      return `<div class="cart-item">
-        <div class="cart-thumb" style="${thumbStyle(p)}">${esc(p.mono)}</div>
-        <div>
-          <h4>${esc(p.name)}</h4>
-          <p class="unit">${rupiah(p.price)} · ${esc(p.seller)}</p>
-          <div class="qty">
-            <button type="button" data-dec="${p.id}" aria-label="Kurangi">−</button>
-            <b>${q}</b>
-            <button type="button" data-inc="${p.id}" aria-label="Tambah">+</button>
-            <button class="remove" type="button" data-remove="${p.id}">Hapus</button>
+function shopView(){
+  const list=filteredProducts();
+  return `<div class="page">
+  <p class="crumb">Beranda / <b>Belanja</b>${shop.cat!=='Semua'?` / ${esc(shop.cat)}`:''}${shop.sub?` / ${esc(subById(shop.sub)?.title||'')}`:''}</p>
+  <div class="shop-layout">
+    <aside class="filters">
+      <h3>Kategori</h3>
+      <button class="filter-link ${shop.cat==='Semua'?'on':''}" data-action="shop-cat" data-cat="Semua">Semua Kategori</button>
+      ${categories.map(c=>`
+        <button class="filter-link ${shop.cat===c.title&&!shop.sub?'on':''}" data-action="shop-cat" data-cat="${esc(c.title)}">${esc(c.title)}</button>
+        ${c.subs.map(s=>`<button class="filter-link sub ${shop.sub===s.id?'on':''}" data-action="shop-sub" data-cat="${esc(c.title)}" data-sub="${s.id}">${esc(s.title)}</button>`).join('')}`).join('')}
+      <h3>Brand / UMKM</h3>
+      <button class="filter-link ${shop.brand==='Semua'?'on':''}" data-action="shop-brand" data-brand="Semua">Semua Brand</button>
+      ${brands.map(b=>`<button class="filter-link ${shop.brand===b.title?'on':''}" data-action="shop-brand" data-brand="${esc(b.title)}">${esc(b.title)}</button>`).join('')}
+      <h3>Harga Maksimum</h3>
+      <input type="range" id="priceRange" min="20000" max="350000" step="5000" value="${shop.maxPrice}" style="width:100%">
+      <p class="meta">Sampai <b id="priceLabel">${rupiah(shop.maxPrice)}</b></p>
+      <button class="btn small" data-action="reset-filter" style="margin-top:16px">Reset Filter</button>
+    </aside>
+    <section>
+      <div class="toolbar">
+        <p class="meta"><b>${list.length}</b> produk ditemukan${shop.query?` untuk “${esc(shop.query)}”`:''}</p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <div class="view-toggle">
+            <button data-action="shop-mode" data-mode="grid" class="${shop.mode==='grid'?'on':''}">▦ Grid</button>
+            <button data-action="shop-mode" data-mode="list" class="${shop.mode==='list'?'on':''}">☰ List</button>
           </div>
+          <select id="sortSelect" aria-label="Urutkan">
+            ${[['featured','Paling relevan'],['latest','Terbaru'],['price-asc','Harga terendah'],['price-desc','Harga tertinggi'],['rating','Rating tertinggi']]
+              .map(([v,l])=>`<option value="${v}" ${shop.sort===v?'selected':''}>${l}</option>`).join('')}
+          </select>
         </div>
-        <b>${rupiah(p.price*q)}</b>
-      </div>`;
-    }).join('');
-  }
-  const sub=cartSubtotal(), ship=sub?10000:0;
-  $('subTotal').textContent=rupiah(sub);
-  $('shipCost').textContent=rupiah(ship);
-  $('grandTotal').textContent=rupiah(sub+ship);
-  $('checkoutBtn').disabled=!cart.size;
+      </div>
+      ${productGrid(list,shop.mode)}
+    </section>
+  </div></div>`;
 }
-function renderOrders(){
-  $('dashOrders').textContent=orders.length;
-  $('dashRevenue').textContent=rupiah(revenue);
-  $('orderList').innerHTML=orders.slice().reverse().map(o=>`
-    <div class="order">
-      <b><span style="color:var(--ink)">${esc(o.code)}</span><span>${rupiah(o.total)}</span></b>
-      <span>${esc(o.buyer)} · ${esc(o.items)}</span><br>
-      <span class="pill">${esc(o.status)}</span>
-    </div>`).join('');
-}
-function addToCart(id,qty=1){
-  const p=products.find(x=>x.id===id); if(!p) return;
-  const next=Math.min(p.stock,(cart.get(id)||0)+qty);
-  if(next===(cart.get(id)||0)){toast('Stok demo sudah mencapai batas.');return;}
-  cart.set(id,next); renderCart();
-  toast(p.name+' masuk keranjang.');
-}
-function openDrawer(){$('cartDrawer').classList.add('show');$('overlay').classList.add('show');}
-function closeDrawer(){$('cartDrawer').classList.remove('show');$('overlay').classList.remove('show');}
-function openModal(html){$('modalContent').innerHTML=html;$('modal').classList.add('show');$('overlay').classList.add('show');}
-function closeModal(){$('modal').classList.remove('show');if(!$('cartDrawer').classList.contains('show'))$('overlay').classList.remove('show');}
 
-function showDetail(id){
-  const p=products.find(x=>x.id===id); if(!p) return;
-  openModal(`
-    <div class="detail-thumb" style="${thumbStyle(p)}">${esc(p.mono)}</div>
-    <span class="eyebrow">${esc(p.cat)} · ${esc(p.area)}</span>
-    <h2 style="font-size:1.55rem;line-height:1.25">${esc(p.name)}</h2>
-    <p class="seller" style="margin-top:7px">Dijual oleh <b>${esc(p.seller)}</b> ·
-      <span class="rating">★ ${String(p.rating).replace('.',',')}</span> · terjual ${p.sold} · stok ${p.stock}</p>
-    <p style="color:var(--muted);margin-top:13px">${esc(p.desc)}</p>
-    <div class="price-row" style="margin-top:20px">
-      <span class="price" style="font-size:1.45rem">${rupiah(p.price)}</span>
-      <button class="btn solid" type="button" data-add="${p.id}">+ Keranjang</button>
+/* ---------- Detail produk (product_detail) ---------- */
+function detailView(slug){
+  const p=productBySlug(slug);
+  if(!p) return `<div class="page"><div class="empty"><h2>Produk tidak ditemukan</h2><p><button class="btn" data-action="nav" data-view="shop">Kembali belanja</button></p></div></div>`;
+  const sizes=(p.size||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const revs=reviews[p.id]||[];
+  const avg=revs.length?(revs.reduce((s,r)=>s+r.rate,0)/revs.length):p.rating;
+  const related=products.filter(x=>x.cat_id===p.cat_id&&x.id!==p.id&&x.status==='active').slice(0,4);
+  const hues=[p.hue,(p.hue+40)%360,(p.hue+90)%360];
+  return `<div class="page">
+  <p class="crumb">Beranda / ${esc(catById(p.cat_id)?.title||'')} / <b>${esc(p.title)}</b></p>
+  <div class="detail">
+    <div>
+      <div class="gallery-main" style="background:linear-gradient(145deg,hsl(${hues[detailState.gallery]} 62% 46%),hsl(${(hues[detailState.gallery]+38)%360} 58% 30%))">${esc(p.mono)}</div>
+      <div class="gallery-thumbs">${hues.map((h,i)=>
+        `<button data-action="gallery" data-i="${i}" class="${detailState.gallery===i?'on':''}" style="background:linear-gradient(145deg,hsl(${h} 62% 46%),hsl(${(h+38)%360} 58% 30%))">${esc(p.mono)}</button>`).join('')}</div>
+      <p class="meta" style="margin-top:10px">Foto produk asli tersimpan sebagai kolom <code>photo</code> di database; demo statis memakai panel visual pengganti.</p>
     </div>
-    <p style="color:var(--muted);font-size:.86rem;margin-top:14px">
-      Detail produk dummy untuk demo portofolio. Di sistem aslinya data ini berasal dari database Laravel/MySQL.</p>`);
-}
-function showCheckout(){
-  if(!cart.size) return;
-  const sub=cartSubtotal(), total=sub+10000;
-  openModal(`
-    <span class="eyebrow">Checkout Dummy</span>
-    <h2 style="font-size:1.55rem">Selesaikan pesanan contoh</h2>
-    <p style="color:var(--muted);margin-top:8px">Tidak ada pembayaran dan pengiriman asli.
-      Formulir ini hanya mensimulasikan alur checkout marketplace.</p>
-    <form class="form" id="checkoutForm">
-      <label>Nama penerima
-        <input type="text" id="buyerName" required maxlength="60" placeholder="Nama contoh">
-      </label>
-      <label>Alamat pengiriman
-        <textarea id="buyerAddress" required rows="3" maxlength="180" placeholder="Jalan, kecamatan, kabupaten (alamat contoh)"></textarea>
-      </label>
-      <label>Metode pembayaran dummy
-        <select id="payMethod">
-          <option>Transfer bank (simulasi)</option>
-          <option>E-wallet (simulasi)</option>
-          <option>Bayar di tempat (simulasi)</option>
-        </select>
-      </label>
-      <div class="row"><span>Subtotal</span><span>${rupiah(sub)}</span></div>
-      <div class="row"><span>Ongkir dummy</span><span>${rupiah(10000)}</span></div>
-      <div class="row total"><span>Total</span><span>${rupiah(total)}</span></div>
-      <button class="btn solid" type="submit" style="justify-content:center;padding:13px">Buat pesanan dummy</button>
-    </form>`);
-  $('checkoutForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const items=[...cart.entries()].map(([id,q])=>{
-      const p=products.find(x=>x.id===id);
-      if(p) p.stock=Math.max(0,p.stock-q);
-      return p?`${p.name} ×${q}`:'';
-    }).filter(Boolean).join(', ');
-    const code='LPK-DEMO-'+String(orderSeq++).padStart(3,'0');
-    orders.push({code,buyer:$('buyerName').value.trim(),items,total,status:'Baru masuk'});
-    revenue+=total; cart.clear();
-    renderProducts(); renderCart(); renderOrders(); closeDrawer();
-    openModal(`
-      <div class="success">
-        <div class="badge">✓</div>
-        <h2>Pesanan dummy berhasil dibuat</h2>
-        <p style="color:var(--muted);margin-top:9px">Pesanan ini sekarang muncul di Dashboard Penjual.
-          Di aplikasi aslinya, tahap ini tersimpan ke database dan diteruskan ke penjual.</p>
-        <span class="order-code">${code}</span>
-        <p style="margin-top:14px"><b>Total simulasi: ${rupiah(total)}</b></p>
-        <div class="cta" style="justify-content:center;display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
-          <button class="btn solid" type="button" id="seeDashboard">Lihat di Dashboard Penjual</button>
-          <button class="btn" type="button" id="keepShopping">Lanjut belanja</button>
+    <div class="detail-box">
+      <p class="meta"><b>${esc(brandById(p.brand_id)?.title||'')}</b> · ${esc(catById(p.cat_id)?.title||'')}${p.child_cat_id?` / ${esc(subById(p.child_cat_id)?.title||'')}`:''}</p>
+      <h1 style="font-size:2rem;margin-top:6px">${esc(p.title)}</h1>
+      <p class="rating" style="margin-top:9px">${stars(avg)} ${String(avg.toFixed(1)).replace('.',',')} · ${revs.length} review · terjual ${p.sold}</p>
+      <p style="color:var(--muted);margin-top:12px">${esc(p.summary)}</p>
+      <p style="margin-top:18px">${p.discount?`<span class="old-price" style="font-size:1rem">${rupiah(p.price)}</span>`:''}
+        <span class="price" style="font-size:1.8rem">${rupiah(finalPrice(p))}</span>
+        ${p.discount?`<span class="pill warn">Hemat ${p.discount}%</span>`:''}</p>
+      ${sizes.length?`<h3 style="margin-top:20px;font-size:1rem">Pilihan ukuran / varian</h3>
+        <div class="size-row">${sizes.map(s=>`<button class="size-btn ${detailState.size===s?'on':''}" data-action="size" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px">
+        <span class="qty"><button data-action="detail-qty" data-d="-1">−</button><b>${detailState.qty}</b><button data-action="detail-qty" data-d="1">+</button></span>
+        <button class="btn solid" data-action="add-cart-detail" data-id="${p.id}" ${p.stock<1?'disabled':''}>Tambah Keranjang</button>
+        <button class="btn" data-action="wish" data-id="${p.id}">${wishlist.has(p.id)?'♥ Di Wishlist':'♡ Wishlist'}</button>
+      </div>
+      <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:16px" class="meta">
+        <p>Kategori: <b>${esc(catById(p.cat_id)?.title||'-')}</b>${p.child_cat_id?` · Subkategori: <b>${esc(subById(p.child_cat_id)?.title||'-')}</b>`:''}</p>
+        <p>Stok: <b>${p.stock>0?p.stock+' tersedia':'Habis'}</b> · Berat: <b>${p.berat} gram</b> · Kondisi: <b>${esc(p.condition)}</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button data-action="detail-tab" data-tab="desc" class="${detailState.tab==='desc'?'on':''}">Deskripsi</button>
+    <button data-action="detail-tab" data-tab="reviews" class="${detailState.tab==='reviews'?'on':''}">Reviews (${revs.length})</button>
+  </div>
+  <div class="tab-panel">
+    ${detailState.tab==='desc'?`<p>${esc(p.description)}</p>`
+    :`${revs.length?revs.map(r=>`<div class="review"><p class="rating">${stars(r.rate)}</p><b style="color:var(--ink)">${esc(r.name)}</b><p>${esc(r.text)}</p></div>`).join(''):'<p>Belum ada review dummy untuk produk ini.</p>'}
+      <form class="form" id="reviewForm">
+        <h3 style="color:var(--ink)">Tambah Review</h3>
+        <div class="two">
+          <label>Nama<input type="text" id="revName" required maxlength="50" placeholder="Nama contoh"></label>
+          <label>Rating<select id="revRate"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></label>
         </div>
-      </div>`);
-    $('seeDashboard').addEventListener('click',()=>{closeModal();showSeller(true);});
-    $('keepShopping').addEventListener('click',closeModal);
-  });
-}
-function showSeller(on){
-  $('sellerView').classList.toggle('show',on);
-  $('shopView').classList.toggle('hide',on);
-  $('toggleSeller').textContent=on?'Kembali ke Katalog':'Dashboard Penjual';
-  scrollTo({top:0,behavior:'smooth'});
+        <label>Review<textarea id="revText" required rows="3" maxlength="300" placeholder="Tulis pengalamanmu (dummy)"></textarea></label>
+        <button class="btn green" type="submit" style="justify-self:start">Kirim Review</button>
+      </form>`}
+  </div>
+
+  ${related.length?`<div class="section-head"><h2>Produk Terkait</h2></div>${productGrid(related)}`:''}
+  </div>`;
 }
 
-document.addEventListener('click',e=>{
-  const add=e.target.closest('[data-add]');
-  if(add){addToCart(+add.dataset.add);return;}
-  const detail=e.target.closest('[data-detail]');
-  if(detail){showDetail(+detail.dataset.detail);return;}
-  const chip=e.target.closest('[data-cat]');
-  if(chip){activeCat=chip.dataset.cat;renderChips();renderProducts();return;}
-  const inc=e.target.closest('[data-inc]');
-  if(inc){addToCart(+inc.dataset.inc);return;}
-  const dec=e.target.closest('[data-dec]');
-  if(dec){
-    const id=+dec.dataset.dec, q=(cart.get(id)||0)-1;
-    if(q<1) cart.delete(id); else cart.set(id,q);
-    renderCart();return;
+/* ---------- Keranjang & wishlist ---------- */
+function cartItems(){return [...cart.values()].map(i=>({...i,p:products.find(p=>p.id===i.id)})).filter(i=>i.p);}
+function cartSubtotal(){return cartItems().reduce((s,i)=>s+finalPrice(i.p)*i.qty,0);}
+function couponDiscount(sub){
+  if(!appliedCoupon) return 0;
+  return appliedCoupon.type==='percent'?Math.round(sub*appliedCoupon.value/100):Math.min(appliedCoupon.value,sub);
+}
+function cartView(){
+  const items=cartItems(), sub=cartSubtotal(), disc=couponDiscount(sub);
+  return `<div class="page">
+  <p class="crumb">Beranda / <b>Keranjang</b></p><h1>Keranjang Belanja</h1>
+  <div class="two-col" style="margin-top:24px">
+    <div>${items.length?`<div class="table-wrap"><table>
+      <thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody>${items.map(i=>`<tr>
+        <td><div class="row-flex"><div class="mini-thumb" style="${thumb(i.p)}">${esc(i.p.mono)}</div>
+          <div><b>${esc(i.p.title)}</b><br><span class="meta">${esc(i.size||'Standar')} · ${esc(brandById(i.p.brand_id)?.title||'')}</span></div></div></td>
+        <td>${rupiah(finalPrice(i.p))}</td>
+        <td><span class="qty"><button data-action="cart-dec" data-key="${i.id}|${esc(i.size||'')}">−</button><b>${i.qty}</b><button data-action="cart-inc" data-key="${i.id}|${esc(i.size||'')}">+</button></span></td>
+        <td><b>${rupiah(finalPrice(i.p)*i.qty)}</b></td>
+        <td><button class="btn small danger" data-action="cart-remove" data-key="${i.id}|${esc(i.size||'')}">Hapus</button></td>
+      </tr>`).join('')}</tbody></table></div>`
+      :`<div class="empty"><h3>Keranjang kosong</h3><p>Tambahkan produk dari katalog dulu.</p><p style="margin-top:15px"><button class="btn solid" data-action="nav" data-view="shop">Belanja Sekarang</button></p></div>`}
+    </div>
+    <aside class="panel">
+      <h3>Kupon Promo</h3>
+      <p class="meta" style="margin:7px 0 12px">Coba kode dummy <b>LAPAK10</b> (10%) atau <b>BREBES20</b> (potongan Rp20.000), meniru fitur coupon aplikasi asli.</p>
+      <form class="inline-form" id="couponForm" style="border:1.5px solid var(--line)">
+        <input type="text" id="couponCode" placeholder="Kode kupon" value="${appliedCoupon?esc(appliedCoupon.code):''}">
+        <button type="submit">Pakai</button></form>
+      <div style="margin-top:18px">
+        <div class="summary-row"><span>Subtotal</span><span>${rupiah(sub)}</span></div>
+        <div class="summary-row"><span>Diskon kupon</span><span>−${rupiah(disc)}</span></div>
+        <div class="summary-row"><span>Ongkir</span><span>Dihitung saat checkout</span></div>
+        <div class="summary-row total"><span>Total sementara</span><span>${rupiah(sub-disc)}</span></div>
+      </div>
+      <button class="btn solid" data-action="nav" data-view="checkout" ${items.length?'':'disabled'} style="width:100%;padding:13px;margin-top:14px">Lanjut Checkout</button>
+      <button class="btn" data-action="nav" data-view="shop" style="width:100%;margin-top:9px">Lanjut Belanja</button>
+    </aside>
+  </div></div>`;
+}
+function wishlistView(){
+  const list=products.filter(p=>wishlist.has(p.id));
+  return `<div class="page"><p class="crumb">Beranda / <b>Wishlist</b></p><h1>Wishlist Saya</h1>
+  <p class="lead">Produk yang disimpan untuk dibeli nanti, seperti fitur wishlist di aplikasi aslinya.</p>
+  <div style="margin-top:26px">${list.length?productGrid(list)
+    :`<div class="empty"><h3>Wishlist masih kosong</h3><p>Klik ikon hati pada produk untuk menyimpannya di sini.</p>
+      <p style="margin-top:15px"><button class="btn solid" data-action="nav" data-view="shop">Lihat Produk</button></p></div>`}</div></div>`;
+}
+
+/* ---------- Checkout: alamat, ongkir RajaOngkir, kupon, transfer/QRIS, bukti ---------- */
+function shippingCost(province,service){
+  const grams=cartItems().reduce((s,i)=>s+(i.p.berat||500)*i.qty,0);
+  const kg=Math.max(1,Math.ceil(grams/1000));
+  const base=province==='Jawa Tengah'?10000:['Jawa Barat','Jawa Timur','DI Yogyakarta','DKI Jakarta','Banten'].includes(province)?16000:28000;
+  return Math.round(base*kg*(service==='express'?1.8:1));
+}
+function checkoutView(){
+  const items=cartItems();
+  if(!items.length) return `<div class="page"><div class="empty"><h2>Keranjang kosong</h2><p>Checkout membutuhkan minimal satu produk.</p>
+    <p style="margin-top:15px"><button class="btn solid" data-action="nav" data-view="shop">Belanja Sekarang</button></p></div></div>`;
+  const sub=cartSubtotal(), disc=couponDiscount(sub);
+  return `<div class="page">
+  <p class="crumb">Beranda / Keranjang / <b>Checkout</b></p>
+  <h1>Checkout barangmu disini</h1>
+  <form id="checkoutForm"><div class="two-col" style="margin-top:24px">
+    <section class="panel">
+      <h2 style="font-size:1.35rem">Alamat Pengiriman</h2>
+      <div class="form">
+        <div class="two">
+          <label>Nama depan *<input type="text" id="coFirst" required value="${user?esc(user.name.split(' ')[0]):''}"></label>
+          <label>Nama belakang *<input type="text" id="coLast" required value="${user?esc(user.name.split(' ').slice(1).join(' ')||'Demo'):''}"></label>
+        </div>
+        <div class="two">
+          <label>Email *<input type="email" id="coEmail" required value="${user?esc(user.email):''}" placeholder="contoh@demo.id"></label>
+          <label>Telepon *<input type="tel" id="coPhone" required placeholder="08xxxxxxxxxx (dummy)"></label>
+        </div>
+        <div class="two">
+          <label>Provinsi *<select id="coProvince">${provinces.map(p=>`<option ${p==='Jawa Tengah'?'selected':''}>${p}</option>`).join('')}</select></label>
+          <label>Kota / Kabupaten *<input type="text" id="coCity" required value="Brebes"></label>
+        </div>
+        <label>Alamat lengkap *<textarea id="coAddress" required rows="3" placeholder="Jalan, RT/RW, kecamatan (alamat contoh)"></textarea></label>
+        <div class="two">
+          <label>Kode pos<input type="text" id="coPost" placeholder="52211"></label>
+          <label>Layanan pengiriman
+            <select id="coService"><option value="regular">Reguler (simulasi RajaOngkir)</option><option value="express">Express (simulasi)</option></select></label>
+        </div>
+      </div>
+      <h2 style="font-size:1.35rem;margin-top:30px">Metode Pembayaran</h2>
+      <div class="form">
+        <label class="radio-card"><input type="radio" name="pay" value="Transfer Bank" checked>
+          <span style="color:var(--ink)"><b>Transfer Bank</b><span>Instruksi dummy ditampilkan setelah pesanan dibuat. Nomor rekening asli sengaja tidak ditampilkan di demo.</span></span></label>
+        <label class="radio-card"><input type="radio" name="pay" value="QRIS">
+          <span style="color:var(--ink)"><b>QRIS</b><span>Kode QR dummy untuk simulasi pembayaran.</span></span></label>
+        <label>Upload Bukti Transaksi (simulasi, file tidak dikirim ke mana pun)
+          <input type="file" id="coProof" accept="image/*,.pdf"></label>
+        <p class="meta" id="proofName">Di aplikasi asli, bukti diunggah lewat file manager dan diverifikasi admin.</p>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2 style="font-size:1.35rem">TOTAL KERANJANG</h2>
+      <div style="margin-top:14px">
+        ${items.map(i=>`<div class="summary-row"><span>${esc(i.p.title)} ×${i.qty}<br><small>${esc(i.size||'Standar')}</small></span><span>${rupiah(finalPrice(i.p)*i.qty)}</span></div>`).join('')}
+      </div>
+      <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
+        <div class="summary-row"><span>Subtotal</span><span>${rupiah(sub)}</span></div>
+        <div class="summary-row"><span>Diskon kupon ${appliedCoupon?'('+esc(appliedCoupon.code)+')':''}</span><span>−${rupiah(disc)}</span></div>
+        <div class="summary-row"><span>Ongkos kirim</span><span id="coShip">${rupiah(shippingCost('Jawa Tengah','regular'))}</span></div>
+        <div class="summary-row total"><span>Total</span><span id="coTotal">${rupiah(sub-disc+shippingCost('Jawa Tengah','regular'))}</span></div>
+      </div>
+      <button class="btn solid" type="submit" style="width:100%;padding:14px;margin-top:16px">PROSES KE CHECKOUT</button>
+      <p class="meta" style="margin-top:11px">Demo statis: tidak ada pembayaran, pengiriman, atau penyimpanan data asli.</p>
+    </aside>
+  </div></form></div>`;
+}
+function successView(orderNumber){
+  const o=orders.find(x=>x.order_number===orderNumber)||orders[orders.length-1];
+  if(!o) return `<div class="page"><div class="empty"><h2>Pesanan tidak ditemukan</h2></div></div>`;
+  return `<div class="page"><div class="two-col">
+    <section class="panel">
+      <div class="success-badge">✓</div>
+      <h1 style="font-size:2.2rem">Pesanan berhasil dibuat</h1>
+      <p class="lead">Nomor pesanan <b>${esc(o.order_number)}</b>. Simpan nomor ini untuk mencoba fitur
+        <button data-action="nav" data-view="track" style="border:none;background:none;color:var(--green);font-weight:900;text-decoration:underline">Lacak Pesanan</button>.</p>
+      <div style="margin-top:20px">
+        <div class="summary-row"><span>Penerima</span><span>${esc(o.first_name)} ${esc(o.last_name)}</span></div>
+        <div class="summary-row"><span>Email</span><span>${esc(o.email)}</span></div>
+        <div class="summary-row"><span>Produk</span><span style="text-align:right">${esc(o.items)}</span></div>
+        <div class="summary-row"><span>Pembayaran</span><span>${esc(o.payment_method)} · ${esc(o.payment_status)}</span></div>
+        <div class="summary-row"><span>Status</span><span class="pill warn">${esc(o.status)}</span></div>
+        <div class="summary-row total"><span>Total</span><span>${rupiah(o.total_amount)}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px" class="no-print">
+        <button class="btn green" data-action="print">Cetak / Simpan Invoice PDF</button>
+        <button class="btn" data-action="nav" data-view="user">Lihat Pesanan Saya</button>
+        <button class="btn solid" data-action="nav" data-view="shop">Belanja Lagi</button>
+      </div>
+    </section>
+    <aside class="panel">
+      <h3>Instruksi pembayaran dummy</h3>
+      <p class="meta" style="margin-top:9px">${o.payment_method==='QRIS'
+        ?'Pindai QRIS dummy dari admin toko, lalu unggah bukti transaksi untuk diverifikasi.'
+        :'Transfer ke rekening toko yang dikirim admin, lalu unggah bukti transaksi untuk diverifikasi.'}
+        Di demo ini tidak ada instruksi pembayaran asli dan tidak ada uang yang perlu dikirim.</p>
+      <h3 style="margin-top:22px">Status pesanan</h3>
+      ${timeline(o.status)}
+    </aside>
+  </div></div>`;
+}
+function timeline(status){
+  const steps=[['new','Pesanan dibuat'],['process','Diproses penjual'],['delivered','Terkirim / selesai']];
+  const idx=Math.max(0,steps.findIndex(s=>s[0]===status));
+  return `<div class="timeline">${steps.map(([k,l],i)=>
+    `<div class="${i<=idx?'done':''}"><b>${l}</b><br><span>${i<idx?'Selesai':i===idx?'Tahap saat ini':'Menunggu tahap sebelumnya'}</span></div>`).join('')}</div>`;
+}
+function trackView(found=null){
+  return `<div class="page"><p class="crumb">Beranda / <b>Lacak Pesanan</b></p>
+  <div class="two-col">
+    <section class="panel"><h1 style="font-size:2.1rem">Lacak Pesanan</h1>
+      <p class="lead">Masukkan nomor pesanan dan email checkout. Coba data dummy
+      <b>LPK-2026-0002</b> dengan email <b>contoh@demo.id</b>, atau nomor dari checkout barusan.</p>
+      <form class="form" id="trackForm">
+        <label>Nomor pesanan<input type="text" id="trackNumber" required placeholder="LPK-2026-0002"></label>
+        <label>Email<input type="email" id="trackEmail" required placeholder="contoh@demo.id"></label>
+        <button class="btn solid" type="submit" style="justify-self:start">Lacak Sekarang</button>
+      </form>
+      <div id="trackResult">${found===false?'<p style="color:var(--red);font-weight:800;margin-top:16px">Pesanan tidak ditemukan. Periksa nomor dan emailnya.</p>':''}</div>
+    </section>
+    <aside class="panel"><h3>Cara kerja di aplikasi asli</h3>
+      <p class="meta" style="margin-top:9px">Route <code>product/track/order</code> mencari order berdasarkan nomor pesanan,
+      lalu menampilkan status <b>new → process → delivered</b> yang diperbarui admin dari dashboard.</p></aside>
+  </div></div>`;
+}
+function ongkirView(){
+  return `<div class="page"><p class="crumb">Beranda / <b>Ongkos Kirim</b></p>
+  <div class="two-col"><section class="panel">
+    <h1 style="font-size:2.1rem">Cek Ongkos Kirim</h1>
+    <p class="lead">Simulasi perhitungan RajaOngkir dari aplikasi asli: provinsi tujuan dan berat paket menentukan tarif.</p>
+    <form class="form" id="ongkirForm">
+      <label>Provinsi tujuan<select id="ongProvince">${provinces.map(p=>`<option ${p==='Jawa Tengah'?'selected':''}>${p}</option>`).join('')}</select></label>
+      <div class="two">
+        <label>Berat paket (gram)<input type="number" id="ongWeight" value="1000" min="100" step="100" required></label>
+        <label>Layanan<select id="ongService"><option value="regular">Reguler</option><option value="express">Express</option></select></label>
+      </div>
+      <button class="btn solid" type="submit" style="justify-self:start">Hitung Ongkir Dummy</button>
+      <p id="ongResult" style="font-size:1.15rem"></p>
+    </form></section>
+    <aside class="panel"><h3>Di aplikasi asli</h3><p class="meta" style="margin-top:9px">
+      Paket <code>dipantry/rajaongkir</code> dan tabel provinces/cities/subdistricts dipakai untuk mengambil
+      tarif kurir berdasarkan asal, tujuan, dan berat produk (kolom <code>berat</code>).</p></aside>
+  </div></div>`;
+}
+
+/* ---------- Blog, tentang, kontak ---------- */
+function blogView(){
+  return `<div class="page"><p class="crumb">Beranda / <b>Blog</b></p><h1>Blog Lapakemane</h1>
+  <p class="lead">Artikel dummy meniru fitur post, kategori, tag, pencarian, dan komentar di aplikasi asli.</p>
+  <form class="inline-form" id="blogSearch" style="border:1.5px solid var(--line);max-width:560px;margin:24px 0">
+    <input type="search" id="blogQuery" placeholder="Cari artikel…"><button type="submit">Cari</button></form>
+  <div class="blog-grid" id="blogGrid">${posts.map(postCard).join('')}</div></div>`;
+}
+function postCard(p){
+  return `<article class="card">
+    <div class="thumb" style="background:linear-gradient(145deg,hsl(${p.hue} 58% 44%),hsl(${(p.hue+40)%360} 55% 28%))" data-action="blog-detail" data-slug="${p.slug}">
+      <span class="badge new">${esc(p.cat)}</span><span class="mono">${esc(p.mono)}</span></div>
+    <div class="card-body"><p class="meta">#${esc(p.tag)} · ${p.comments.length} komentar</p>
+      <h3 data-action="blog-detail" data-slug="${p.slug}">${esc(p.title)}</h3>
+      <p class="summary">${esc(p.excerpt)}</p>
+      <p style="margin-top:auto;padding-top:12px"><button class="btn small" data-action="blog-detail" data-slug="${p.slug}">Baca Selengkapnya →</button></p>
+    </div></article>`;
+}
+function blogDetailView(slug){
+  const p=posts.find(x=>x.slug===slug);
+  if(!p) return `<div class="page"><div class="empty"><h2>Artikel tidak ditemukan</h2></div></div>`;
+  return `<div class="page"><p class="crumb">Beranda / Blog / <b>${esc(p.title)}</b></p>
+  <article class="panel" style="max-width:820px">
+    <span class="eyebrow">${esc(p.cat)} · #${esc(p.tag)}</span>
+    <h1 style="font-size:2.3rem">${esc(p.title)}</h1>
+    <p class="lead">${esc(p.excerpt)}</p>
+    <p style="color:var(--muted);margin-top:20px">${esc(p.body)}</p>
+    <h2 style="font-size:1.35rem;margin-top:34px">Komentar (${p.comments.length})</h2>
+    ${p.comments.map(c=>`<div class="review"><b>${esc(c.name)}</b><p style="color:var(--muted)">${esc(c.text)}</p></div>`).join('')||'<p class="meta" style="margin-top:10px">Belum ada komentar.</p>'}
+    <form class="form" id="commentForm">
+      <div class="two"><label>Nama<input type="text" id="comName" required maxlength="50" placeholder="Nama contoh"></label>
+      <label>Email<input type="email" required placeholder="contoh@demo.id"></label></div>
+      <label>Komentar<textarea id="comText" required rows="3" maxlength="300"></textarea></label>
+      <button class="btn green" type="submit" style="justify-self:start">Kirim Komentar Dummy</button>
+    </form>
+  </article></div>`;
+}
+function aboutView(){
+  return `<div class="page"><p class="crumb">Beranda / <b>Tentang Kami</b></p>
+  <div class="two-col"><section class="panel">
+    <span class="eyebrow">Tentang Lapakemane</span><h1 style="font-size:2.4rem">Marketplace UMKM Brebes</h1>
+    <p class="lead">Lapakemane dibangun untuk membantu pelaku UMKM di Brebes memasarkan produk secara online:
+      katalog berkategori dan brand, pencarian, wishlist, keranjang, kupon, checkout dengan ongkir,
+      pembayaran transfer/QRIS dan unggah bukti, pelacakan pesanan, blog, sampai dashboard admin.</p>
+    <p style="color:var(--muted);margin-top:16px">Aplikasi aslinya dibangun dengan <b>Laravel 10, Blade, dan MySQL</b>,
+      dilengkapi RajaOngkir, DomPDF untuk invoice, Socialite, newsletter, dan file manager.
+      Halaman ini adalah rekonstruksi statisnya untuk portofolio, dengan seluruh data diganti dummy.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn solid" data-action="nav" data-view="shop">Belanja Sekarang</button>
+      <button class="btn" data-action="nav" data-view="contact">Hubungi Kami</button></div>
+  </section>
+  <aside class="panel"><h3>Fitur aplikasi asli</h3>
+    <div class="order-list" style="display:grid;gap:11px;margin-top:15px">
+    ${['Katalog: kategori, subkategori, brand, banner, produk unggulan, diskon, stok, berat, ukuran',
+       'Transaksi: wishlist, keranjang, kupon, checkout, ongkir, transfer/QRIS, bukti bayar, invoice PDF',
+       'Pengguna: daftar/masuk, dashboard, riwayat pesanan, review, komentar, ubah kata sandi',
+       'Admin: CRUD produk/kategori/brand/banner/kupon/shipping/post, pesan, notifikasi, grafik pendapatan',
+       'Konten: blog berkategori & tag, komentar, newsletter, halaman kontak']
+      .map(t=>`<div style="border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:var(--muted)">${t}</div>`).join('')}
+    </div></aside></div></div>`;
+}
+function contactView(){
+  return `<div class="page"><p class="crumb">Beranda / <b>Hubungi Kami</b></p>
+  <div class="two-col"><section class="panel">
+    <h1 style="font-size:2.2rem">Hubungi Kami</h1>
+    <p class="lead">Pesan dari formulir ini, di aplikasi asli, masuk ke menu Message di dashboard admin.
+      Di demo, pesanmu bisa dilihat di tab Pesan pada Admin Demo.</p>
+    <form class="form" id="contactForm">
+      <div class="two"><label>Nama *<input type="text" id="ctName" required maxlength="60"></label>
+      <label>Email *<input type="email" id="ctEmail" required placeholder="contoh@demo.id"></label></div>
+      <label>Subjek *<input type="text" id="ctSubject" required maxlength="90" placeholder="Tanya produk / kemitraan UMKM"></label>
+      <label>Pesan *<textarea id="ctMessage" required rows="5" maxlength="600"></textarea></label>
+      <button class="btn solid" type="submit" style="justify-self:start">Kirim Pesan Dummy</button>
+    </form></section>
+    <aside class="panel"><h3>Info toko dummy</h3>
+      <p class="meta" style="margin-top:10px">Lapakemane · Brebes, Jawa Tengah<br>
+      Email: halo@lapakemane.demo<br>Jam layanan: Senin–Sabtu, 08.00–17.00 WIB</p>
+      <h3 style="margin-top:24px">Butuh bantuan pesanan?</h3>
+      <p class="meta" style="margin-top:8px">Gunakan halaman lacak pesanan dengan nomor order dan email checkout.</p>
+      <button class="btn" data-action="nav" data-view="track" style="margin-top:14px">Lacak Pesanan</button></aside>
+  </div></div>`;
+}
+
+/* ---------- Dashboard pengguna ---------- */
+function statusPill(s){
+  return `<span class="pill ${s==='delivered'?'':s==='process'?'warn':'info'}">${esc(s)}</span>`;
+}
+function userView(){
+  const myOrders=user?orders.filter(o=>o.email===user.email):orders;
+  const myReviews=Object.entries(reviews).flatMap(([pid,rs])=>rs.map(r=>({...r,product:products.find(p=>p.id==pid)})));
+  return `<div class="page"><p class="crumb">Beranda / <b>Dashboard Pengguna</b></p>
+  <h1 style="font-size:2.3rem">Dashboard ${user?esc(user.name):'Pengguna Demo'}</h1>
+  <p class="lead">${user?'Akun demo aktif.':'Kamu belum masuk; data di bawah adalah contoh. Klik Masuk/Daftar di atas untuk simulasi akun.'}
+    Meniru dashboard user aplikasi asli: pesanan, review, komentar, dan profil.</p>
+  <div class="stats">
+    <div class="stat"><span>Pesanan</span><b>${myOrders.length}</b></div>
+    <div class="stat"><span>Wishlist</span><b>${wishlist.size}</b></div>
+    <div class="stat"><span>Review</span><b>${myReviews.length}</b></div>
+    <div class="stat"><span>Total belanja dummy</span><b style="font-size:1.25rem">${rupiah(myOrders.reduce((s,o)=>s+o.total_amount,0))}</b></div>
+  </div>
+  <section class="panel"><h2 style="font-size:1.35rem;margin-bottom:15px">Pesanan Saya</h2>
+    ${myOrders.length?`<div class="table-wrap"><table><thead><tr><th>No. Pesanan</th><th>Produk</th><th>Jumlah</th><th>Total Tagihan</th><th>Status</th><th></th></tr></thead>
+    <tbody>${myOrders.map(o=>`<tr><td><b>${esc(o.order_number)}</b></td><td>${esc(o.items)}</td><td>${o.quantity}</td>
+      <td>${rupiah(o.total_amount)}</td><td>${statusPill(o.status)}</td>
+      <td><button class="btn small" data-action="invoice" data-order="${esc(o.order_number)}">Invoice</button></td></tr>`).join('')}</tbody></table></div>`
+    :'<p class="meta">Belum ada pesanan untuk akun demo ini. Checkout dulu dari katalog.</p>'}
+  </section>
+  <div class="two-col" style="margin-top:20px">
+    <section class="panel"><h3>Review Saya (contoh)</h3>
+      ${myReviews.slice(0,4).map(r=>`<div class="review"><p class="rating">${stars(r.rate)}</p>
+        <b>${esc(r.product?.title||'Produk')}</b><p style="color:var(--muted)">${esc(r.text)}</p></div>`).join('')||'<p class="meta">Belum ada review.</p>'}
+    </section>
+    <section class="panel"><h3>Profil Demo</h3>
+      <form class="form" id="profileForm">
+        <label>Nama<input type="text" id="pfName" value="${user?esc(user.name):'Pengguna Demo'}" required></label>
+        <label>Email<input type="email" id="pfEmail" value="${user?esc(user.email):'contoh@demo.id'}" required></label>
+        <label>Kata sandi baru (simulasi)<input type="password" placeholder="Kosongkan bila tidak diganti"></label>
+        <button class="btn green" type="submit" style="justify-self:start">Simpan Profil Dummy</button>
+      </form></section>
+  </div></div>`;
+}
+
+/* ---------- Dashboard admin ---------- */
+function adminView(){
+  const revenue=orders.reduce((s,o)=>s+o.total_amount,0);
+  const tabs=[['ringkasan','Ringkasan'],['produk','Produk'],['pesanan','Pesanan'],['kupon','Kupon & Shipping'],['pesan','Pesan'],['konten','Banner & Blog']];
+  let body='';
+  if(adminTab==='ringkasan'){
+    const months=[42,58,51,73,66,88,79];
+    body=`<div class="two-col">
+      <section class="panel"><h3>Pendapatan 7 bulan terakhir (dummy)</h3>
+        <div class="chart">${months.map((m,i)=>`<div class="bar" style="height:${m*1.8}px"><span>${['Jan','Feb','Mar','Apr','Mei','Jun','Jul'][i]}</span></div>`).join('')}</div>
+        <p class="meta" style="margin-top:38px">Grafik meniru income chart admin yang mengambil data dari route <code>/income</code>.</p></section>
+      <section class="panel"><h3>Pengguna terdaftar 7 hari terakhir (dummy)</h3>
+        <div class="chart">${[18,26,22,34,29,41,37].map((m,i)=>`<div class="bar" style="height:${m*3.4}px;background:linear-gradient(180deg,#7db4e8,#3b82c4)"><span>H-${6-i}</span></div>`).join('')}</div>
+        <p class="meta" style="margin-top:38px">Total pendapatan tercatat di demo: <b>${rupiah(revenue)}</b>.</p></section>
+    </div>`;
   }
-  const rem=e.target.closest('[data-remove]');
-  if(rem){cart.delete(+rem.dataset.remove);renderCart();}
-});
-$('searchForm').addEventListener('submit',e=>{
-  e.preventDefault(); query=$('searchInput').value.trim().toLowerCase();
-  showSeller(false); renderProducts();
-  document.querySelector('.toolbar').scrollIntoView({behavior:'smooth'});
-});
-$('searchInput').addEventListener('input',e=>{
-  query=e.target.value.trim().toLowerCase(); renderProducts();
-});
-$('sortSelect').addEventListener('change',e=>{sortBy=e.target.value;renderProducts();});
-$('openCart').addEventListener('click',openDrawer);
-$('closeCart').addEventListener('click',closeDrawer);
-$('overlay').addEventListener('click',()=>{closeDrawer();closeModal();});
-$('closeModal').addEventListener('click',closeModal);
-$('checkoutBtn').addEventListener('click',showCheckout);
-$('toggleSeller').addEventListener('click',()=>
-  showSeller(!$('sellerView').classList.contains('show')));
-$('brandHome').addEventListener('click',e=>{e.preventDefault();showSeller(false);});
-$('resetDemo').addEventListener('click',()=>{
-  products=structuredClone(seedProducts); cart.clear();
-  orders=orders.slice(0,2); revenue=orders.reduce((s,o)=>s+o.total,0); orderSeq=3;
-  activeCat='Semua'; query=''; $('searchInput').value='';
-  renderChips(); renderProducts(); renderCart(); renderOrders();
-  toast('Demo direset ke data awal.');
-});
-$('addProductForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=$('newName').value.trim();
-  const initials=name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'UM';
-  products.unshift({
-    id:Date.now(),name,cat:$('newCategory').value,
-    price:+$('newPrice').value,stock:+$('newStock').value,
-    rating:5.0,sold:0,seller:'Toko Berkah Brebes',area:'Brebes Kota',
-    mono:initials,hue:Math.floor(Math.random()*360),
-    desc:'Produk baru yang ditambahkan lewat dashboard penjual pada demo interaktif ini.'
-  });
-  e.target.reset(); activeCat='Semua'; query=''; $('searchInput').value='';
-  renderChips(); renderProducts(); renderOrders();
-  toast('Produk tampil di katalog demo.');
-  showSeller(false);
-  document.querySelector('.toolbar').scrollIntoView({behavior:'smooth'});
-});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();}});
+  if(adminTab==='produk'){
+    const e=editingId?products.find(p=>p.id===editingId):null;
+    body=`<div class="two-col">
+    <section class="panel"><h3>${e?'Edit Produk':'Tambah Produk'}</h3>
+      <p class="meta" style="margin:7px 0 4px">Field mengikuti model Product aplikasi asli.</p>
+      <form class="form" id="productForm">
+        <label>Judul produk *<input type="text" id="apTitle" required maxlength="90" value="${e?esc(e.title):''}" placeholder="Nama produk UMKM"></label>
+        <label>Ringkasan *<input type="text" id="apSummary" required maxlength="160" value="${e?esc(e.summary):''}"></label>
+        <label>Deskripsi<textarea id="apDesc" rows="3" maxlength="500">${e?esc(e.description):''}</textarea></label>
+        <div class="two">
+          <label>Kategori<select id="apCat">${categories.map(c=>`<option value="${c.id}" ${e&&e.cat_id===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select></label>
+          <label>Subkategori<select id="apSub">${categories.flatMap(c=>c.subs).map(s=>`<option value="${s.id}" ${e&&e.child_cat_id===s.id?'selected':''}>${esc(s.title)}</option>`).join('')}</select></label>
+        </div>
+        <div class="two">
+          <label>Brand<select id="apBrand">${brands.map(b=>`<option value="${b.id}" ${e&&e.brand_id===b.id?'selected':''}>${esc(b.title)}</option>`).join('')}</select></label>
+          <label>Kondisi<select id="apCondition">${['default','hot','new'].map(c=>`<option ${e&&e.condition===c?'selected':''}>${c}</option>`).join('')}</select></label>
+        </div>
+        <div class="two">
+          <label>Harga dasar (Rp) *<input type="number" id="apPrice" required min="1000" step="500" value="${e?e.price:''}"></label>
+          <label>Diskon (%)<input type="number" id="apDiscount" min="0" max="90" value="${e?e.discount:0}"></label>
+        </div>
+        <div class="two">
+          <label>Stok *<input type="number" id="apStock" required min="0" value="${e?e.stock:10}"></label>
+          <label>Berat (gram) *<input type="number" id="apBerat" required min="50" step="50" value="${e?e.berat:500}"></label>
+        </div>
+        <label>Ukuran / varian (pisahkan koma)<input type="text" id="apSize" value="${e?esc(e.size):''}" placeholder="Kecil,Sedang,Besar"></label>
+        <label style="display:flex;gap:9px;align-items:center"><input type="checkbox" id="apFeatured" ${e&&e.is_featured?'checked':''} style="width:auto"> Produk unggulan (is_featured)</label>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <button class="btn solid" type="submit">${e?'Simpan Perubahan':'Tambah Produk'}</button>
+          ${e?'<button class="btn" type="button" data-action="cancel-edit">Batal Edit</button>':''}
+        </div>
+      </form></section>
+    <section class="panel"><h3>Daftar Produk (${products.length})</h3>
+      <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Produk</th><th>Harga</th><th>Stok</th><th></th></tr></thead>
+      <tbody>${products.map(p=>`<tr><td><b>${esc(p.title)}</b><br><span class="meta">${esc(catById(p.cat_id)?.title||'')} · ${esc(brandById(p.brand_id)?.title||'')}</span></td>
+        <td>${rupiah(finalPrice(p))}${p.discount?`<br><span class="meta">-${p.discount}%</span>`:''}</td><td>${p.stock}</td>
+        <td style="white-space:nowrap"><button class="btn small" data-action="edit-product" data-id="${p.id}">Edit</button>
+        <button class="btn small danger" data-action="delete-product" data-id="${p.id}">Hapus</button></td></tr>`).join('')}</tbody></table></div>
+    </section></div>`;
+  }
+  if(adminTab==='pesanan'){
+    body=`<section class="panel"><h3>Kelola Pesanan</h3><p class="meta" style="margin:7px 0 14px">Ubah status seperti admin: new → process → delivered. Status baru langsung terlihat di lacak pesanan dan dashboard pengguna.</p>
+    <div class="table-wrap"><table><thead><tr><th>No. Pesanan</th><th>Pembeli</th><th>Produk</th><th>Total</th><th>Pembayaran</th><th>Status</th></tr></thead>
+    <tbody>${orders.map(o=>`<tr><td><b>${esc(o.order_number)}</b></td><td>${esc(o.first_name)} ${esc(o.last_name)}<br><span class="meta">${esc(o.email)}</span></td>
+      <td>${esc(o.items)}</td><td>${rupiah(o.total_amount)}</td><td>${esc(o.payment_method)}<br>${statusPill(o.payment_status)}</td>
+      <td><select data-order-status="${o.id}" style="width:auto">${['new','process','delivered','cancel'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></section>`;
+  }
+  if(adminTab==='kupon'){
+    body=`<div class="two-col">
+    <section class="panel"><h3>Kupon Promo</h3>
+      <div class="table-wrap" style="margin:14px 0"><table><thead><tr><th>Kode</th><th>Tipe</th><th>Nilai</th><th>Status</th></tr></thead>
+      <tbody>${coupons.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.type)}</td><td>${c.type==='percent'?c.value+'%':rupiah(c.value)}</td><td>${statusPill(c.status)}</td></tr>`).join('')}</tbody></table></div>
+      <form class="form" id="couponAdminForm"><div class="two">
+        <label>Kode baru<input type="text" id="cpCode" required maxlength="20" placeholder="PROMO15"></label>
+        <label>Tipe<select id="cpType"><option value="percent">Persen</option><option value="fixed">Nominal tetap</option></select></label></div>
+        <label>Nilai<input type="number" id="cpValue" required min="1" placeholder="15 atau 15000"></label>
+        <button class="btn solid" type="submit" style="justify-self:start">Tambah Kupon Dummy</button></form></section>
+    <section class="panel"><h3>Shipping / Ongkir</h3>
+      <p class="meta" style="margin-top:9px">Tarif simulasi berdasarkan provinsi dan berat:</p>
+      <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Wilayah</th><th>Reguler / kg</th><th>Express / kg</th></tr></thead>
+      <tbody>${[['Jawa Tengah',10000],['Jawa lainnya',16000],['Luar Jawa',28000]].map(([r,v])=>
+        `<tr><td>${r}</td><td>${rupiah(v)}</td><td>${rupiah(Math.round(v*1.8))}</td></tr>`).join('')}</tbody></table></div>
+      <button class="btn" data-action="nav" data-view="ongkir" style="margin-top:16px">Coba Kalkulator Ongkir</button></section>
+    </div>`;
+  }
+  if(adminTab==='pesan'){
+    body=`<section class="panel"><h3>Pesan Masuk (${messages.length})</h3>
+      <p class="meta" style="margin:7px 0 14px">Pesan dari formulir Hubungi Kami muncul di sini, seperti menu Message admin.</p>
+      ${messages.slice().reverse().map(m=>`<div class="review"><b>${esc(m.subject)}</b>
+        <p class="meta">${esc(m.name)} · ${esc(m.email)}</p><p style="color:var(--muted)">${esc(m.message)}</p></div>`).join('')}
+    </section>`;
+  }
+  if(adminTab==='konten'){
+    body=`<div class="two-col">
+    <section class="panel"><h3>Banner Beranda</h3>
+      ${banners.map((b,i)=>`<div class="review"><b>Banner ${i+1}</b><p style="color:var(--muted)">${esc(b.title)}</p></div>`).join('')}
+      <p class="meta">Di aplikasi asli banner dikelola lewat CRUD Banner beserta foto.</p></section>
+    <section class="panel"><h3>Blog / Post (${posts.length})</h3>
+      ${posts.map(p=>`<div class="review"><b>${esc(p.title)}</b><p class="meta">${esc(p.cat)} · #${esc(p.tag)} · ${p.comments.length} komentar</p></div>`).join('')}
+      <button class="btn" data-action="nav" data-view="blog">Lihat Blog</button></section>
+    </div>`;
+  }
+  return `<div class="page"><p class="crumb">Beranda / <b>Dashboard Admin</b></p>
+  <h1 style="font-size:2.3rem">Dashboard Admin Lapakemane</h1>
+  <p class="lead">Rekonstruksi panel admin aplikasi asli: ringkasan kategori, produk, pesanan, post,
+    grafik pendapatan dan pengguna, serta CRUD utama — semuanya data dummy di browser.</p>
+  <div class="stats">
+    <div class="stat"><span>Kategori</span><b>${categories.length+categories.flatMap(c=>c.subs).length}</b></div>
+    <div class="stat"><span>Produk</span><b>${products.length}</b></div>
+    <div class="stat"><span>Pesanan</span><b>${orders.length}</b></div>
+    <div class="stat"><span>Post</span><b>${posts.length}</b></div>
+  </div>
+  <div class="admin-tabs">${tabs.map(([k,l])=>
+    `<button class="chip ${adminTab===k?'on':''}" data-action="admin-tab" data-tab="${k}">${l}</button>`).join('')}</div>
+  ${body}</div>`;
+}
 
-renderChips(); renderProducts(); renderCart(); renderOrders();
+/* ---------- Modal auth ---------- */
+function openModal(html){$('modalContent').innerHTML=html;$('overlay').classList.add('show');}
+function closeModal(){$('overlay').classList.remove('show');}
+function authModal(mode){
+  openModal(`<span class="eyebrow">${mode==='login'?'Masuk':'Daftar'} · Demo</span>
+  <h2>${mode==='login'?'Masuk ke Lapakemane':'Buat Akun Lapakemane'}</h2>
+  <p class="meta" style="margin-top:8px">Simulasi auth pengguna. Kata sandi tidak disimpan dan tidak dikirim ke mana pun.
+    Di aplikasi asli tersedia juga login sosial (Socialite).</p>
+  <form class="form" id="authForm">
+    ${mode==='register'?'<label>Nama lengkap<input type="text" id="authName" required maxlength="60" placeholder="Nama contoh"></label>':''}
+    <label>Email<input type="email" id="authEmail" required placeholder="contoh@demo.id"></label>
+    <label>Kata sandi<input type="password" required minlength="6" placeholder="Minimal 6 karakter (dummy)"></label>
+    <button class="btn solid" type="submit" style="padding:12px">${mode==='login'?'Masuk':'Daftar'} (Demo)</button>
+  </form>
+  <p class="meta" style="margin-top:14px">${mode==='login'
+    ?'Belum punya akun? <button data-action="auth" data-mode="register" style="border:none;background:none;color:var(--green);font-weight:900">Daftar</button>'
+    :'Sudah punya akun? <button data-action="auth" data-mode="login" style="border:none;background:none;color:var(--green);font-weight:900">Masuk</button>'}</p>`);
+  $('authForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const email=$('authEmail').value.trim();
+    const name=mode==='register'?$('authName').value.trim():(email.split('@')[0].replace(/[._-]/g,' ')||'Pengguna Demo');
+    user={name:name.replace(/\b\w/g,c=>c.toUpperCase()),email};
+    closeModal(); toast('Selamat datang, '+user.name+' (akun demo).'); render();
+  });
+}
+
+/* ---------- Aksi global ---------- */
+function addToCart(id,qty=1,size=null){
+  const p=products.find(x=>x.id===id); if(!p) return;
+  size=size||(p.size?p.size.split(',')[0].trim():'Standar');
+  const key=id+'|'+size, cur=cart.get(key);
+  const next=Math.min(p.stock,(cur?cur.qty:0)+qty);
+  if(cur&&next===cur.qty){toast('Stok demo sudah mencapai batas.');return;}
+  cart.set(key,{id,size,qty:next}); syncHeader();
+  toast(p.title+' masuk keranjang.');
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]'); if(!el) return;
+  const a=el.dataset.action;
+  if(a==='nav'){e.preventDefault();navigate(el.dataset.view);}
+  else if(a==='slide'){slideIdx=+el.dataset.i;render();}
+  else if(a==='home-cat'){shop.cat=el.dataset.cat;shop.sub=null;render();}
+  else if(a==='shop-cat'){shop.cat=el.dataset.cat;shop.sub=null;navigate('shop');}
+  else if(a==='shop-sub'){shop.cat=el.dataset.cat;shop.sub=+el.dataset.sub;navigate('shop');}
+  else if(a==='shop-brand'){shop.brand=el.dataset.brand;render();}
+  else if(a==='shop-mode'){shop.mode=el.dataset.mode;render();}
+  else if(a==='reset-filter'){shop={cat:'Semua',sub:null,brand:'Semua',query:'',sort:'featured',mode:shop.mode,maxPrice:350000};$('searchInput').value='';render();}
+  else if(a==='detail'){navigate('detail',el.dataset.slug);}
+  else if(a==='gallery'){detailState.gallery=+el.dataset.i;render();}
+  else if(a==='size'){detailState.size=el.dataset.size;render();}
+  else if(a==='detail-qty'){detailState.qty=Math.max(1,detailState.qty+ +el.dataset.d);render();}
+  else if(a==='detail-tab'){detailState.tab=el.dataset.tab;render();}
+  else if(a==='add-cart'){addToCart(+el.dataset.id);}
+  else if(a==='add-cart-detail'){addToCart(+el.dataset.id,detailState.qty,detailState.size);}
+  else if(a==='wish'){
+    const id=+el.dataset.id;
+    if(wishlist.has(id)){wishlist.delete(id);toast('Dihapus dari wishlist.');}
+    else{wishlist.add(id);toast('Ditambah ke wishlist.');}
+    render();
+  }
+  else if(a==='cart-inc'||a==='cart-dec'||a==='cart-remove'){
+    const key=el.dataset.key,item=cart.get(key); if(!item) return;
+    if(a==='cart-remove') cart.delete(key);
+    else if(a==='cart-inc') item.qty=Math.min(products.find(p=>p.id===item.id)?.stock||item.qty,item.qty+1);
+    else{item.qty--; if(item.qty<1) cart.delete(key);}
+    render();
+  }
+  else if(a==='blog-detail'){navigate('blog-detail',el.dataset.slug);}
+  else if(a==='auth'){authModal(el.dataset.mode);}
+  else if(a==='logout'){user=null;toast('Sudah keluar dari akun demo.');navigate('home');}
+  else if(a==='close-modal'){closeModal();}
+  else if(a==='invoice'){navigate('success',el.dataset.order);}
+  else if(a==='print'){window.print();}
+  else if(a==='admin-tab'){adminTab=el.dataset.tab;render();}
+  else if(a==='edit-product'){editingId=+el.dataset.id;adminTab='produk';render();scrollTo({top:0,behavior:'smooth'});}
+  else if(a==='cancel-edit'){editingId=null;render();}
+  else if(a==='delete-product'){
+    const p=products.find(x=>x.id==el.dataset.id);
+    products=products.filter(x=>x.id!=el.dataset.id);
+    toast('Produk dummy "'+(p?p.title:'')+'" dihapus dari demo.'); render();
+  }
+  else if(a==='reset'){resetDemo();}
+});
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function resetDemo(){
+  products=structuredClone(seedProducts);orders=structuredClone(seedOrders);
+  coupons=structuredClone(couponsSeed);posts=structuredClone(postsSeed);
+  cart.clear();wishlist.clear();appliedCoupon=null;editingId=null;orderSeq=3;
+  toast('Data demo direset.');navigate('home');
+}
+
+/* Header search mengikuti form pencarian + pilihan kategori aplikasi asli */
+$('searchCat').innerHTML='<option>Semua Kategori</option>'+categories.map(c=>`<option>${esc(c.title)}</option>`).join('');
+$('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  shop.query=$('searchInput').value.trim().toLowerCase();
+  const c=$('searchCat').value;
+  shop.cat=c==='Semua Kategori'?'Semua':c; shop.sub=null;
+  navigate('shop');
+});
+setInterval(()=>{
+  if(current.view==='home'&&document.querySelector('.banner')){
+    slideIdx=(slideIdx+1)%banners.length;
+    document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===slideIdx));
+    document.querySelectorAll('.dots button').forEach((d,i)=>d.classList.toggle('on',i===slideIdx));
+  }
+},5200);
+
+/* ---------- Binding form per halaman ---------- */
+function bindView(){
+  const sort=$('sortSelect');
+  if(sort) sort.addEventListener('change',()=>{shop.sort=sort.value;render();});
+  const range=$('priceRange');
+  if(range) range.addEventListener('input',()=>{
+    shop.maxPrice=+range.value; $('priceLabel').textContent=rupiah(shop.maxPrice);
+    clearTimeout(range._h); range._h=setTimeout(render,350);
+  });
+  const nl=$('newsletterForm');
+  if(nl) nl.addEventListener('submit',e=>{e.preventDefault();toast('Berhasil berlangganan newsletter dummy.');nl.reset();});
+
+  const coupon=$('couponForm');
+  if(coupon) coupon.addEventListener('submit',e=>{
+    e.preventDefault();
+    const code=$('couponCode').value.trim().toUpperCase();
+    const found=coupons.find(c=>c.code===code&&c.status==='active');
+    if(found){appliedCoupon=found;toast('Kupon '+code+' dipakai.');}
+    else{appliedCoupon=null;toast('Kupon tidak ditemukan. Coba LAPAK10 atau BREBES20.');}
+    render();
+  });
+
+  const review=$('reviewForm');
+  if(review) review.addEventListener('submit',e=>{
+    e.preventDefault();
+    const p=productBySlug(current.param);
+    (reviews[p.id]=reviews[p.id]||[]).unshift({
+      name:$('revName').value.trim(),rate:+$('revRate').value,text:$('revText').value.trim()});
+    p.rating=Math.round((reviews[p.id].reduce((s,r)=>s+r.rate,0)/reviews[p.id].length)*10)/10;
+    toast('Review dummy terkirim.'); render();
+  });
+
+  const co=$('checkoutForm');
+  if(co){
+    const update=()=>{
+      const ship=shippingCost($('coProvince').value,$('coService').value);
+      $('coShip').textContent=rupiah(ship);
+      $('coTotal').textContent=rupiah(cartSubtotal()-couponDiscount(cartSubtotal())+ship);
+    };
+    $('coProvince').addEventListener('change',update);
+    $('coService').addEventListener('change',update);
+    $('coProof').addEventListener('change',()=>{
+      const f=$('coProof').files[0];
+      $('proofName').textContent=f?('Bukti dipilih: '+f.name+' (hanya nama file, tidak diunggah).')
+        :'Di aplikasi asli, bukti diunggah lewat file manager dan diverifikasi admin.';
+    });
+    co.addEventListener('submit',e=>{
+      e.preventDefault();
+      const items=cartItems(), sub=cartSubtotal(), disc=couponDiscount(sub);
+      const ship=shippingCost($('coProvince').value,$('coService').value);
+      const order={
+        id:Date.now(),order_number:'LPK-2026-'+String(orderSeq++).padStart(4,'0'),
+        first_name:$('coFirst').value.trim(),last_name:$('coLast').value.trim(),
+        email:$('coEmail').value.trim(),quantity:items.reduce((s,i)=>s+i.qty,0),
+        sub_total:sub,delivery_charge:ship,total_amount:sub-disc+ship,
+        status:'new',payment_method:document.querySelector('input[name=pay]:checked').value,
+        payment_status:'unpaid',
+        items:items.map(i=>`${i.p.title} (${i.size}) ×${i.qty}`).join(', ')};
+      items.forEach(i=>{i.p.stock=Math.max(0,i.p.stock-i.qty);i.p.sold+=i.qty;});
+      orders.push(order); cart.clear(); appliedCoupon=null;
+      toast('Pesanan dummy '+order.order_number+' dibuat.');
+      navigate('success',order.order_number);
+    });
+  }
+
+  const track=$('trackForm');
+  if(track) track.addEventListener('submit',e=>{
+    e.preventDefault();
+    const num=$('trackNumber').value.trim().toUpperCase(), email=$('trackEmail').value.trim().toLowerCase();
+    const o=orders.find(x=>x.order_number.toUpperCase()===num&&x.email.toLowerCase()===email);
+    $('trackResult').innerHTML=o
+      ?`<div style="margin-top:20px"><p><b>${esc(o.order_number)}</b> · ${esc(o.items)}</p>
+         <p class="meta">Total ${rupiah(o.total_amount)} · ${esc(o.payment_method)} · ${statusPill(o.status)}</p>
+         ${timeline(o.status)}</div>`
+      :'<p style="color:var(--red);font-weight:800;margin-top:16px">Pesanan tidak ditemukan. Periksa nomor dan emailnya.</p>';
+  });
+
+  const ong=$('ongkirForm');
+  if(ong) ong.addEventListener('submit',e=>{
+    e.preventDefault();
+    const kg=Math.max(1,Math.ceil(+$('ongWeight').value/1000));
+    const saved=cart; // hitung manual tanpa mengubah keranjang
+    const base=$('ongProvince').value==='Jawa Tengah'?10000:
+      ['Jawa Barat','Jawa Timur','DI Yogyakarta','DKI Jakarta','Banten'].includes($('ongProvince').value)?16000:28000;
+    const cost=Math.round(base*kg*($('ongService').value==='express'?1.8:1));
+    $('ongResult').innerHTML=`Estimasi ongkir dummy ke <b>${esc($('ongProvince').value)}</b> (${kg} kg): <b>${rupiah(cost)}</b>`;
+  });
+
+  const blogSearch=$('blogSearch');
+  if(blogSearch) blogSearch.addEventListener('submit',e=>{
+    e.preventDefault();
+    const q=$('blogQuery').value.trim().toLowerCase();
+    const list=posts.filter(p=>(p.title+' '+p.cat+' '+p.tag+' '+p.excerpt).toLowerCase().includes(q));
+    $('blogGrid').innerHTML=list.length?list.map(postCard).join('')
+      :'<div class="empty"><h3>Artikel tidak ditemukan</h3></div>';
+  });
+  const comment=$('commentForm');
+  if(comment) comment.addEventListener('submit',e=>{
+    e.preventDefault();
+    const p=posts.find(x=>x.slug===current.param);
+    p.comments.push({name:$('comName').value.trim(),text:$('comText').value.trim()});
+    toast('Komentar dummy terkirim.'); render();
+  });
+  const contact=$('contactForm');
+  if(contact) contact.addEventListener('submit',e=>{
+    e.preventDefault();
+    messages.push({id:Date.now(),name:$('ctName').value.trim(),email:$('ctEmail').value.trim(),
+      subject:$('ctSubject').value.trim(),message:$('ctMessage').value.trim()});
+    toast('Pesan dummy terkirim, lihat di Admin Demo → Pesan.'); contact.reset();
+  });
+  const profile=$('profileForm');
+  if(profile) profile.addEventListener('submit',e=>{
+    e.preventDefault();
+    user={name:$('pfName').value.trim(),email:$('pfEmail').value.trim()};
+    toast('Profil demo disimpan.'); render();
+  });
+
+  const pf=$('productForm');
+  if(pf) pf.addEventListener('submit',e=>{
+    e.preventDefault();
+    const title=$('apTitle').value.trim();
+    const data={
+      title,slug:slugify(title),summary:$('apSummary').value.trim(),
+      description:$('apDesc').value.trim()||$('apSummary').value.trim(),
+      cat_id:+$('apCat').value,child_cat_id:+$('apSub').value,brand_id:+$('apBrand').value,
+      condition:$('apCondition').value,price:+$('apPrice').value,discount:+$('apDiscount').value||0,
+      stock:+$('apStock').value,berat:+$('apBerat').value,size:$('apSize').value.trim(),
+      is_featured:$('apFeatured').checked?1:0,status:'active'};
+    if(editingId){
+      Object.assign(products.find(p=>p.id===editingId),data);
+      toast('Produk dummy diperbarui.'); editingId=null;
+    }else{
+      products.unshift({id:Date.now(),rating:5.0,sold:0,hue:Math.floor(Math.random()*360),
+        mono:title.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'UM',...data});
+      toast('Produk dummy ditambahkan, tampil di katalog.');
+    }
+    render();
+  });
+  document.querySelectorAll('[data-order-status]').forEach(sel=>
+    sel.addEventListener('change',()=>{
+      const o=orders.find(x=>x.id==sel.dataset.orderStatus);
+      if(o){o.status=sel.value;if(sel.value==='delivered')o.payment_status='paid';
+        toast('Status '+o.order_number+' menjadi '+sel.value+'.');}
+    }));
+  const cpAdmin=$('couponAdminForm');
+  if(cpAdmin) cpAdmin.addEventListener('submit',e=>{
+    e.preventDefault();
+    coupons.push({id:Date.now(),code:$('cpCode').value.trim().toUpperCase(),
+      type:$('cpType').value,value:+$('cpValue').value,status:'active'});
+    toast('Kupon dummy ditambahkan, bisa dipakai di keranjang.'); render();
+  });
+}
+render();
 </script>
 </body>
 </html>
