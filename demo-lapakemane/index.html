@@ -194,6 +194,12 @@ main{min-height:60vh}
 .filter-link.sub{padding-left:18px;font-size:13px;color:#666}
 .filter-link.sub:hover{padding-left:25px}
 .filters input[type=range]{width:100%;accent-color:var(--red)}
+.recent-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #ddd;cursor:pointer;align-items:center}
+.recent-item:last-child{border-bottom:none;padding-bottom:2px}
+.recent-item .mini-thumb{width:72px;height:72px;font-size:17px}
+.recent-item h5{font-size:14px;font-weight:500;color:#2c2d3f;line-height:19px;margin-bottom:5px}
+.recent-item:hover h5{color:var(--red)}
+.recent-item p{font-size:13px}.recent-item del{color:#999}.recent-item b{color:#333;font-weight:500}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
  border:1px solid #eee;padding:12px 18px;margin-bottom:6px}
 .toolbar select{height:40px;border:1px solid #eee;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:#333;outline:none}
@@ -697,7 +703,14 @@ function shopView(){
       <h3>Berdasarkan harga</h3>
       <input type="range" id="priceRange" min="20000" max="350000" step="5000" value="${shop.maxPrice}" style="width:100%">
       <p class="meta" style="margin-top:12px">Range: <b id="priceLabel">Rp 0 - ${rupiah(shop.maxPrice)}</b></p>
-      <button class="btn small" data-action="reset-filter" style="margin-top:16px">Reset Filter</button>
+      <button class="btn small" data-action="reset-filter" style="margin-top:16px">Filter</button>
+      <h3>Produk terbaru</h3>
+      ${[...products].filter(x=>x.status==='active').sort((a,b)=>b.id-a.id).slice(0,3).map(x=>`
+        <div class="recent-item" data-action="detail" data-slug="${x.slug}">
+          <div class="mini-thumb" style="${thumb(x)}">${esc(x.mono)}</div>
+          <div><h5>${esc(x.title)}</h5>
+          <p>${x.discount?`<del>${rupiah(x.price)}</del><br>`:''}<b>${rupiah(finalPrice(x))}</b></p></div>
+        </div>`).join('')}
     </aside>
     <section>
       <div class="toolbar">
@@ -707,10 +720,11 @@ function shopView(){
             <button data-action="shop-mode" data-mode="grid" class="${shop.mode==='grid'?'on':''}" title="Grid">▦</button>
             <button data-action="shop-mode" data-mode="list" class="${shop.mode==='list'?'on':''}" title="List">☰</button>
           </div>
+          <label style="display:flex;align-items:center;gap:9px;color:#333">Urutkan :
           <select id="sortSelect" aria-label="Urutkan">
-            ${[['featured','Paling relevan'],['latest','Terbaru'],['price-asc','Harga terendah'],['price-desc','Harga tertinggi'],['rating','Rating tertinggi']]
+            ${[['featured','Default'],['latest','Terbaru'],['price-asc','Harga terendah'],['price-desc','Harga tertinggi'],['rating','Rating']]
               .map(([v,l])=>`<option value="${v}" ${shop.sort===v?'selected':''}>${l}</option>`).join('')}
-          </select>
+          </select></label>
         </div>
       </div>
       ${productGrid(list,shop.mode)}
@@ -795,14 +809,14 @@ function cartView(){
   <p class="crumb">Beranda / <b>Keranjang</b></p><h1>Keranjang Belanja</h1>
   <div class="two-col" style="margin-top:24px">
     <div>${items.length?`<div class="table-wrap"><table>
-      <thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead>
+      <thead><tr><th>PRODUK</th><th>NAMA</th><th>HARGA SATUAN</th><th>JUMLAH</th><th>TOTAL</th><th>🗑</th></tr></thead>
       <tbody>${items.map(i=>`<tr>
-        <td><div class="row-flex"><div class="mini-thumb" style="${thumb(i.p)}">${esc(i.p.mono)}</div>
-          <div><b>${esc(i.p.title)}</b><br><span class="meta">${esc(i.size||'Standar')} · ${esc(brandById(i.p.brand_id)?.title||'')}</span></div></div></td>
+        <td><div class="mini-thumb" style="${thumb(i.p)}">${esc(i.p.mono)}</div></td>
+        <td><b>${esc(i.p.title)}</b><br><span class="meta">${esc(i.size||'Standar')} · ${esc(brandById(i.p.brand_id)?.title||'')}</span></td>
         <td>${rupiah(finalPrice(i.p))}</td>
         <td><span class="qty"><button data-action="cart-dec" data-key="${i.id}|${esc(i.size||'')}">−</button><b>${i.qty}</b><button data-action="cart-inc" data-key="${i.id}|${esc(i.size||'')}">+</button></span></td>
         <td><b>${rupiah(finalPrice(i.p)*i.qty)}</b></td>
-        <td><button class="btn small danger" data-action="cart-remove" data-key="${i.id}|${esc(i.size||'')}">Hapus</button></td>
+        <td><button data-action="cart-remove" data-key="${i.id}|${esc(i.size||'')}" title="Hapus" aria-label="Hapus" style="font-size:17px;color:#333">🗑</button></td>
       </tr>`).join('')}</tbody></table></div>`
       :`<div class="empty"><h3>Keranjang kosong</h3><p>Tambahkan produk dari katalog dulu.</p><p style="margin-top:15px"><button class="btn solid" data-action="nav" data-view="shop">Belanja Sekarang</button></p></div>`}
     </div>
@@ -813,13 +827,13 @@ function cartView(){
         <input type="text" id="couponCode" placeholder="Kode kupon" value="${appliedCoupon?esc(appliedCoupon.code):''}">
         <button type="submit">Pakai</button></form>
       <div style="margin-top:18px">
-        <div class="summary-row"><span>Subtotal</span><span>${rupiah(sub)}</span></div>
-        <div class="summary-row"><span>Diskon kupon</span><span>−${rupiah(disc)}</span></div>
+        <div class="summary-row"><span>Subtotal Keranjang</span><span>${rupiah(sub)}</span></div>
+        <div class="summary-row"><span>Lebih hemat</span><span>−${rupiah(disc)}</span></div>
         <div class="summary-row"><span>Ongkir</span><span>Dihitung saat checkout</span></div>
-        <div class="summary-row total"><span>Total sementara</span><span>${rupiah(sub-disc)}</span></div>
+        <div class="summary-row total"><span>Harus Bayar</span><span>${rupiah(sub-disc)}</span></div>
       </div>
-      <button class="btn solid" data-action="nav" data-view="checkout" ${items.length?'':'disabled'} style="width:100%;padding:13px;margin-top:14px">Lanjut Checkout</button>
-      <button class="btn" data-action="nav" data-view="shop" style="width:100%;margin-top:9px">Lanjut Belanja</button>
+      <button class="btn solid" data-action="nav" data-view="checkout" ${items.length?'':'disabled'} style="width:100%;padding:13px;margin-top:14px">Checkout</button>
+      <button class="btn" data-action="nav" data-view="shop" style="width:100%;margin-top:9px">Lanjutkan belanja</button>
     </aside>
   </div></div>`;
 }
@@ -1324,12 +1338,12 @@ function resetDemo(){
 }
 
 /* Header search mengikuti form pencarian + pilihan kategori aplikasi asli */
-$('searchCat').innerHTML='<option>Semua Kategori</option>'+categories.map(c=>`<option>${esc(c.title)}</option>`).join('');
+$('searchCat').innerHTML='<option>All Kategori</option>'+categories.map(c=>`<option>${esc(c.title)}</option>`).join('');
 $('searchForm').addEventListener('submit',e=>{
   e.preventDefault();
   shop.query=$('searchInput').value.trim().toLowerCase();
   const c=$('searchCat').value;
-  shop.cat=c==='Semua Kategori'?'Semua':c; shop.sub=null;
+  shop.cat=c==='All Kategori'?'Semua':c; shop.sub=null;
   navigate('shop');
 });
 setInterval(()=>{
@@ -1346,7 +1360,7 @@ function bindView(){
   if(sort) sort.addEventListener('change',()=>{shop.sort=sort.value;render();});
   const range=$('priceRange');
   if(range) range.addEventListener('input',()=>{
-    shop.maxPrice=+range.value; $('priceLabel').textContent=rupiah(shop.maxPrice);
+    shop.maxPrice=+range.value; $('priceLabel').textContent='Rp 0 - '+rupiah(shop.maxPrice);
     clearTimeout(range._h); range._h=setTimeout(render,350);
   });
   const nl=$('newsletterForm');
