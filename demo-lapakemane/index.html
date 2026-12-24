@@ -143,9 +143,9 @@ main{min-height:60vh}
 .slide-photo{position:absolute;right:0;top:0;width:40%;height:100%;object-fit:cover}
 .slide .photo-note{left:auto;width:40%}
 .slide .cap{position:relative;z-index:2}
-.cat-photo{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover}
-.cat-banner .photo-note{left:auto;width:46%;font-size:9px;padding:3px 5px}
-.cat-banner .content{max-width:60%}
+.cat-photo{position:absolute;right:0;top:0;width:40%;height:100%;object-fit:cover}
+.cat-banner .photo-note{left:auto;width:40%;font-size:9px;padding:3px 5px}
+.cat-banner .content{max-width:58%}
 .blog-hero{position:relative;height:340px;overflow:hidden;margin:22px 0;background:#eee}
 @media(max-width:800px){.slide-photo{width:34%;opacity:.45}.slide .photo-note{width:34%}}
 .thumb .mono{color:rgba(255,255,255,.92);font-size:52px;font-weight:800;letter-spacing:4px;z-index:1;
@@ -797,9 +797,9 @@ function detailView(slug){
   <p class="crumb">Beranda &nbsp;›&nbsp; <b>Detail Produk</b></p>
   <div class="detail">
     <div>
-      <div class="gallery-main" style="background:linear-gradient(145deg,hsl(${hues[detailState.gallery]} 62% 46%),hsl(${(hues[detailState.gallery]+38)%360} 58% 30%))">${p.photo&&detailState.gallery===0?`<img class="prod-photo" src="${p.photo}" alt="Foto sample ilustrasi ${esc(p.title)}">${photoNote}`:esc(p.mono)}</div>
+      <div class="gallery-main" style="background:linear-gradient(145deg,hsl(${hues[detailState.gallery]} 62% 46%),hsl(${(hues[detailState.gallery]+38)%360} 58% 30%))">${p.photo?`<img class="prod-photo" style="object-position:${['50% 50%','30% 30%','70% 70%'][detailState.gallery]}" src="${p.photo}" alt="Foto sample ilustrasi ${esc(p.title)}">${photoNote}`:esc(p.mono)}</div>
       <div class="gallery-thumbs">${hues.map((h,i)=>
-        `<button data-action="gallery" data-i="${i}" class="${detailState.gallery===i?'on':''}" style="${p.photo&&i===0?`background-image:url('${p.photo}');background-size:cover;background-position:center`:`background:linear-gradient(145deg,hsl(${h} 62% 46%),hsl(${(h+38)%360} 58% 30%))`}">${p.photo&&i===0?'':esc(p.mono)}</button>`).join('')}</div>
+        `<button data-action="gallery" data-i="${i}" class="${detailState.gallery===i?'on':''}" style="${p.photo?`background-image:url('${p.photo}');background-size:cover;background-position:${['center','30% 30%','70% 70%'][i]}`:`background:linear-gradient(145deg,hsl(${h} 62% 46%),hsl(${(h+38)%360} 58% 30%))`}">${p.photo?'':esc(p.mono)}</button>`).join('')}</div>
       <p class="meta" style="margin-top:10px">${p.photo?'Foto hanyalah sample ilustrasi produk.':'Foto produk asli tersimpan sebagai kolom <code>photo</code> di database; demo statis memakai panel visual pengganti.'}</p>
     </div>
     <div class="detail-box">
