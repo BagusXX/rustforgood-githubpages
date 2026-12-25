@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DapoerMBG — Demo Statis</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#007bff;--info:#17a2b8;--success:#28a745;--warning:#ffc107;--danger:#dc3545;--secondary:#6c757d;--dark:#343a40;--muted:#6c757d;--border:#dee2e6}
+body{font-family:"Source Sans Pro",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f4f6f9;color:#212529;font-size:15px}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px}
+/* strip demo */
+.demo-strip{position:fixed;top:0;left:0;right:0;height:30px;background:#111827;color:#e5e7eb;z-index:2000;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:12.5px}
+.demo-strip b{color:#fbbf24}
+.demo-strip a{color:#93c5fd}
+.demo-strip .sp{flex:1}
+/* ===== LOGIN (meniru auth/login: gradasi biru-hijau, ikon makanan melayang, kartu putih) ===== */
+#loginView{min-height:100vh;padding-top:30px;background:linear-gradient(135deg,#007bff 0%,#00C9FF 45%,#32CD32 130%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.food-icon{position:absolute;font-size:34px;opacity:.35;animation:floaty 6s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+.login-card{background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.28);width:min(420px,92vw);padding:38px 36px 30px;position:relative;z-index:2}
+.login-card:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#007bff,#00C9FF,#32CD32)}
+.login-logo{text-align:center;font-size:30px;font-weight:800;color:#1e293b;letter-spacing:-.5px}
+.login-logo span{color:#228B22}
+.login-title{text-align:center;font-size:24px;font-weight:700;color:#1e293b;margin-top:14px}
+.login-subtitle{text-align:center;color:#64748b;font-size:14px;margin:6px 0 24px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-weight:600;font-size:14px;color:#334155;margin-bottom:6px}
+.required{color:var(--danger)}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:10px;outline:none;transition:.15s;background:#fff}
+.form-input:focus{border-color:#007bff;box-shadow:0 0 0 3px rgba(0,123,255,.15)}
+.btn-login{width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(90deg,#007bff,#00a8e8);color:#fff;font-size:16px;font-weight:700;box-shadow:0 8px 20px rgba(0,123,255,.35)}
+.btn-login:hover{filter:brightness(1.07)}
+.login-foot{text-align:center;margin-top:18px;font-size:14px;color:#64748b}
+/* ===== ADMINLTE SHELL ===== */
+#appView{display:none;padding-top:30px}
+.sidebar{position:fixed;top:30px;left:0;bottom:0;width:250px;background:var(--dark);color:#c2c7d0;z-index:1000;overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #4b545c;color:#fff;font-size:19px;font-weight:700}
+.brand .logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00C9FF,#32CD32);display:grid;place-items:center;font-size:17px}
+.brand small{display:block;font-size:10.5px;font-weight:400;color:#adb5bd;letter-spacing:.4px}
+.user-panel{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #4b545c}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--info);color:#fff;display:grid;place-items:center;font-weight:700}
+.user-panel .nm{color:#fff;font-size:14px;line-height:1.2}
+.user-panel .rl{font-size:11.5px;color:#adb5bd}
+.nav{padding:8px}
+.nav-header{padding:14px 12px 5px;font-size:11px;letter-spacing:.8px;color:#8d949c;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:2px;border-radius:6px;color:#c2c7d0;font-size:14.5px;cursor:pointer}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a.active{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,123,255,.4)}
+.nav a .ic{width:20px;text-align:center;font-size:15px;flex:none}
+.nav a .chev{margin-left:auto;font-size:11px;transition:.2s}
+.nav .sub{display:none;padding-left:14px}
+.nav .sub.open{display:block}
+.main{margin-left:250px;min-height:calc(100vh - 30px);display:flex;flex-direction:column}
+.topbar{height:57px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 18px;position:sticky;top:30px;z-index:900}
+.topbar .burger{background:none;border:0;font-size:19px;color:#6c757d}
+.topbar .crumb{color:#6c757d;font-size:14px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:16px;color:#6c757d}
+.topbar .bell{position:relative;font-size:17px;background:none;border:0;color:#6c757d}
+.topbar .bell i{position:absolute;top:-6px;right:-9px;background:var(--warning);color:#212529;font-size:10px;font-style:normal;font-weight:700;border-radius:8px;padding:0 5px}
+.content{padding:18px;flex:1}
+.content h1{font-size:27px;font-weight:500;color:#343a40}
+.content .subtitle{color:var(--muted);margin:2px 0 16px}
+.footer{padding:13px 18px;background:#fff;border-top:1px solid var(--border);color:#869099;font-size:13.5px;display:flex;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;margin:0 -8px}
+.col{padding:0 8px}
+.c3{width:25%}.c4{width:33.333%}.c6{width:50%}.c8{width:66.666%}.c12{width:100%}
+@media(max-width:1100px){.c3{width:50%}.c4,.c8{width:100%}}
+@media(max-width:820px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}.main{margin-left:0}.c3,.c6{width:100%}}
+/* small-box dashboard asli: putih, radius 12, angka berwarna, ikon kanan opacity rendah */
+.small-box{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:18px;position:relative;overflow:hidden;margin-bottom:16px;min-height:104px}
+.small-box h3{font-size:34px;font-weight:700;line-height:1}
+.small-box p{color:var(--muted);font-weight:700;margin-top:6px}
+.small-box .icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:52px;opacity:.3}
+.t-info{color:var(--info)}.t-warning{color:#e0a800}.t-primary{color:var(--blue)}.t-success{color:var(--success)}.t-danger{color:var(--danger)}
+.card{background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px;border-top:3px solid transparent}
+.card.outline-primary{border-top-color:var(--blue);border-radius:12px}
+.card.outline-info{border-top-color:var(--info);border-radius:12px}
+.card-header{padding:13px 18px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-title{font-size:16px;font-weight:700;color:#6c757d}
+.card-body{padding:16px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+.table-bordered th,.table-bordered td{border:1px solid var(--border);padding:9px 11px;vertical-align:middle}
+.table-striped tbody tr:nth-child(odd){background:rgba(0,0,0,.028)}
+thead th{background:#fff;text-align:left;font-weight:700;color:#343a40;white-space:nowrap}
+.dash-table thead th{text-transform:uppercase;font-size:.75rem;letter-spacing:.05em}
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.badge-warning{background:var(--warning);color:#212529}.badge-info{background:var(--info)}.badge-success{background:var(--success)}
+.badge-danger{background:var(--danger)}.badge-secondary{background:var(--secondary)}.badge-primary{background:var(--blue)}.badge-light{background:#f8f9fa;color:#212529;border:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:5px;padding:7px 14px;font-size:14.5px;color:#fff;background:var(--secondary);transition:.15s}
+.btn:hover{filter:brightness(.93)}
+.btn-success{background:var(--success)}.btn-primary{background:var(--blue)}.btn-warning{background:var(--warning);color:#212529}
+.btn-danger{background:var(--danger)}.btn-info{background:var(--info)}.btn-secondary{background:var(--secondary)}
+.btn-outline{background:#fff;border-color:#ced4da;color:#495057}
+.btn-sm{padding:4px 10px;font-size:13px;border-radius:4px}
+.btn-xs{padding:1px 7px;font-size:.78rem;line-height:1.6;border-radius:3px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.toolbar .grow{flex:1}
+.input-group{display:flex;max-width:430px;margin-left:auto}
+.input-group input{flex:1;padding:8px 12px;border:1px solid #ced4da;border-radius:5px 0 0 5px;outline:none}
+.input-group input:focus{border-color:#80bdff;box-shadow:0 0 0 3px rgba(0,123,255,.15)}
+.input-group .btn{border-radius:0 5px 5px 0}
+.filterbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.filterbar label{font-size:13px;font-weight:600;color:#495057;display:block;margin-bottom:4px}
+.filterbar input,.filterbar select{padding:7px 10px;border:1px solid #ced4da;border-radius:5px;background:#fff}
+.progress{height:5px;background:#e9ecef;border-radius:10px;overflow:hidden;min-width:90px}
+.progress i{display:block;height:100%;background:var(--blue)}
+.rank-medal{font-size:17px}
+.empty{text-align:center;color:#98a2ad;padding:26px 10px}
+.text-right{text-align:right}.text-center{text-align:center}.muted{color:var(--muted)}
+/* modal Bootstrap/AdminLTE */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1500;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:34px 14px}
+.modal-back.open{display:flex}
+.modal{background:#fff;border-radius:7px;width:min(560px,96vw);box-shadow:0 12px 40px rgba(0,0,0,.3);animation:pop .18s ease}
+.modal.lg{width:min(880px,97vw)}
+@keyframes pop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--border)}
+.modal-title{font-size:18px;font-weight:600}
+.modal .close{background:none;border:0;font-size:24px;color:#6c757d;line-height:1}
+.modal-body{padding:18px 20px;max-height:68vh;overflow-y:auto}
+.modal-footer{display:flex;justify-content:flex-end;gap:9px;padding:14px 20px;border-top:1px solid var(--border)}
+.frow{margin-bottom:14px}
+.frow label{display:block;font-weight:600;font-size:14px;margin-bottom:5px;color:#343a40}
+.frow input,.frow select,.frow textarea{width:100%;padding:8px 11px;border:1px solid #ced4da;border-radius:5px;outline:none;background:#fff}
+.frow input:focus,.frow select:focus,.frow textarea:focus{border-color:#80bdff;box-shadow:0 0 0 3px rgba(0,123,255,.15)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:190px 1fr;gap:7px 14px;font-size:14.5px;margin-bottom:14px}
+.kv dt{font-weight:700;color:#495057}
+.item-row{display:grid;grid-template-columns:1fr 90px 110px 34px;gap:8px;margin-bottom:8px}
+.item-row input,.item-row select{padding:7px 9px;border:1px solid #ced4da;border-radius:5px;width:100%}
+#toast{position:fixed;top:44px;right:18px;z-index:3000;display:flex;flex-direction:column;gap:9px}
+.toast{background:#28a745;color:#fff;border-radius:6px;padding:12px 17px;box-shadow:0 8px 24px rgba(0,0,0,.22);font-weight:600;animation:pop .2s ease;max-width:340px}
+.toast.err{background:var(--danger)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#495057;margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+@media print{.demo-strip,.sidebar,.topbar,.footer,.toolbar,.no-print{display:none!important}.main{margin:0}#appView{padding:0}.content{padding:0}}
+</style>
+</head>
+<body>
+<div class="demo-strip"><span><b>Demo statis</b> — data dummy, tanpa backend</span><span class="sp"></span><a href="../">← Portofolio</a><a href="../demo-lapakemane/">Demo Lapakemane</a></div>
+
+<!-- LOGIN -->
+<section id="loginView"></section>
+
+<!-- APP -->
+<div id="appView">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="burger" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menu">☰</button>
+      <span class="crumb" id="crumb">Home / Dashboard</span>
+      <div class="right">
+        <button class="bell" onclick="toast('3 pengajuan menunggu persetujuan (dummy).')" aria-label="Notifikasi">🔔<i>3</i></button>
+        <span style="font-size:14px">Admin Contoh ▾</span>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+    <div class="footer"><span>Copyright © 2026 <a href="#" onclick="return false">DapoerMBG</a>.</span><span><b>Version</b> 1.0.2-demo</span></div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalBack"><div class="modal" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const num=n=>Number(n||0).toLocaleString('id-ID');
+let seq=100;
+function toast(msg,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=msg;$('#toast').appendChild(t);setTimeout(()=>t.remove(),3400);}
+
+/* ================= DATA DUMMY ================= */
+const DB={
+ regions:[
+  {id:1,kode:'RG-01',nama:'Region Contoh Utara',pj:'Penanggung Jawab Contoh'},
+  {id:2,kode:'RG-02',nama:'Region Contoh Selatan',pj:'Penanggung Jawab Contoh 2'}],
+ kitchens:[
+  {id:1,kode:'DPR-001',nama:'Dapur Contoh 1',region:'Region Contoh Utara',kota:'Kota Contoh',alamat:'Jl. Contoh Raya No. 1',kepala:'Kepala Dapur Contoh',nomor:'0800-0000-0001'},
+  {id:2,kode:'DPR-002',nama:'Dapur Contoh 2',region:'Region Contoh Utara',kota:'Kota Contoh',alamat:'Jl. Contoh Raya No. 2',kepala:'Kepala Dapur Contoh 2',nomor:'0800-0000-0002'},
+  {id:3,kode:'DPR-003',nama:'Dapur Contoh 3',region:'Region Contoh Selatan',kota:'Kabupaten Contoh',alamat:'Jl. Contoh Sejahtera No. 3',kepala:'Kepala Dapur Contoh 3',nomor:'0800-0000-0003'},
+  {id:4,kode:'DPR-004',nama:'Dapur Contoh 4',region:'Region Contoh Selatan',kota:'Kabupaten Contoh',alamat:'Jl. Contoh Sejahtera No. 4',kepala:'Kepala Dapur Contoh 4',nomor:'0800-0000-0004'}],
+ units:[
+  {id:1,satuan:'Kg',keterangan:'Kilogram'},{id:2,satuan:'Liter',keterangan:'Volume cairan'},
+  {id:3,satuan:'Pcs',keterangan:'Per buah / potong'},{id:4,satuan:'Ikat',keterangan:'Sayuran per ikat'},
+  {id:5,satuan:'Dus',keterangan:'Kemasan dus'},{id:6,satuan:'Pack',keterangan:'Kemasan pack'}],
+ materials:[
+  {id:1,kode:'BB-001',nama:'Beras Premium',satuan:'Kg',harga:13500,dapur:'Dapur Contoh 1'},
+  {id:2,kode:'BB-002',nama:'Daging Ayam',satuan:'Kg',harga:34000,dapur:'Dapur Contoh 1'},
+  {id:3,kode:'BB-003',nama:'Telur Ayam',satuan:'Kg',harga:27000,dapur:'Dapur Contoh 1'},
+  {id:4,kode:'BB-004',nama:'Bayam Segar',satuan:'Ikat',harga:3500,dapur:'Dapur Contoh 2'},
+  {id:5,kode:'BB-005',nama:'Wortel',satuan:'Kg',harga:12000,dapur:'Dapur Contoh 2'},
+  {id:6,kode:'BB-006',nama:'Minyak Goreng',satuan:'Liter',harga:17500,dapur:'Dapur Contoh 3'},
+  {id:7,kode:'BB-007',nama:'Bawang Merah',satuan:'Kg',harga:38000,dapur:'Dapur Contoh 3'},
+  {id:8,kode:'BB-008',nama:'Tempe',satuan:'Pcs',harga:6000,dapur:'Dapur Contoh 4'},
+  {id:9,kode:'BB-009',nama:'Susu UHT 125ml',satuan:'Dus',harga:92000,dapur:'Dapur Contoh 4'},
+  {id:10,kode:'BB-010',nama:'Buah Pisang',satuan:'Kg',harga:15000,dapur:'Dapur Contoh 1'}],
+ menus:[
+  {id:1,kode:'MN-001',nama:'Nasi Ayam Sayur',dapur:'Dapur Contoh 1'},
+  {id:2,kode:'MN-002',nama:'Nasi Telur Balado',dapur:'Dapur Contoh 1'},
+  {id:3,kode:'MN-003',nama:'Nasi Tempe Orek + Sayur',dapur:'Dapur Contoh 2'},
+  {id:4,kode:'MN-004',nama:'Nasi Ayam Kecap + Buah',dapur:'Dapur Contoh 3'}],
+ recipes:[
+  {id:1,dapur:'Dapur Contoh 1',menu:'Nasi Ayam Sayur',items:[{bahan:'Beras Premium',qty:0.12,satuan:'Kg'},{bahan:'Daging Ayam',qty:0.08,satuan:'Kg'},{bahan:'Bayam Segar',qty:0.25,satuan:'Ikat'},{bahan:'Minyak Goreng',qty:0.02,satuan:'Liter'}]},
+  {id:2,dapur:'Dapur Contoh 1',menu:'Nasi Telur Balado',items:[{bahan:'Beras Premium',qty:0.12,satuan:'Kg'},{bahan:'Telur Ayam',qty:0.06,satuan:'Kg'},{bahan:'Bawang Merah',qty:0.02,satuan:'Kg'}]},
+  {id:3,dapur:'Dapur Contoh 2',menu:'Nasi Tempe Orek + Sayur',items:[{bahan:'Beras Premium',qty:0.12,satuan:'Kg'},{bahan:'Tempe',qty:1,satuan:'Pcs'},{bahan:'Wortel',qty:0.05,satuan:'Kg'}]}],
+ suppliers:[
+  {id:1,kode:'SUP-001',nama:'Supplier Contoh Sejahtera',alamat:'Jl. Niaga Contoh No. 10',dapur:'Dapur Contoh 1',kontak:'Kontak Person Contoh',nomor:'0800-1111-0001'},
+  {id:2,kode:'SUP-002',nama:'CV Contoh Pangan',alamat:'Jl. Niaga Contoh No. 22',dapur:'Dapur Contoh 2',kontak:'Kontak Person Contoh 2',nomor:'0800-1111-0002'},
+  {id:3,kode:'SUP-003',nama:'UD Contoh Makmur',alamat:'Jl. Pasar Contoh No. 5',dapur:'Dapur Contoh 3',kontak:'Kontak Person Contoh 3',nomor:'0800-1111-0003'}],
+ banks:[
+  {id:1,supplier:'Supplier Contoh Sejahtera',bank:'Bank Contoh',holder:'Supplier Contoh Sejahtera',rekening:'0000-0000-0001'},
+  {id:2,supplier:'CV Contoh Pangan',bank:'Bank Contoh Syariah',holder:'CV Contoh Pangan',rekening:'0000-0000-0002'}],
+ operationalMaster:[
+  {id:1,kode:'OPR-001',dapur:'Dapur Contoh 1',nama:'Gas LPG 12 Kg',harga:185000,tanggal:'2026-12-20'},
+  {id:2,kode:'OPR-002',dapur:'Dapur Contoh 1',nama:'Bensin Distribusi',harga:150000,tanggal:'2026-12-21'},
+  {id:3,kode:'OPR-003',dapur:'Dapur Contoh 2',nama:'Plastik Kemasan Makanan',harga:95000,tanggal:'2026-12-22'}],
+ submissions:[
+  {id:1,kode:'PGJ-2026-0001',tglAjuan:'2026-12-22',tglPakai:'2026-12-24',dapur:'Dapur Contoh 1',menu:'Nasi Ayam Sayur',pmBesar:820,pmKecil:410,status:'selesai',supplier:'Supplier Contoh Sejahtera',
+   items:[{bahan:'Beras Premium',qty:147.6,satuan:'Kg',hargaDapur:13500,hargaMitra:12800},{bahan:'Daging Ayam',qty:98.4,satuan:'Kg',hargaDapur:34000,hargaMitra:32500},{bahan:'Bayam Segar',qty:307,satuan:'Ikat',hargaDapur:3500,hargaMitra:3200}]},
+  {id:2,kode:'PGJ-2026-0002',tglAjuan:'2026-12-23',tglPakai:'2026-12-26',dapur:'Dapur Contoh 2',menu:'Nasi Tempe Orek + Sayur',pmBesar:640,pmKecil:320,status:'diproses',supplier:'CV Contoh Pangan',
+   items:[{bahan:'Beras Premium',qty:115.2,satuan:'Kg',hargaDapur:13500,hargaMitra:12800},{bahan:'Tempe',qty:960,satuan:'Pcs',hargaDapur:6000,hargaMitra:5500},{bahan:'Wortel',qty:48,satuan:'Kg',hargaDapur:12000,hargaMitra:11000}]},
+  {id:3,kode:'PGJ-2026-0003',tglAjuan:'2026-12-24',tglPakai:'2026-12-27',dapur:'Dapur Contoh 1',menu:'Nasi Telur Balado',pmBesar:780,pmKecil:390,status:'diajukan',supplier:'-',
+   items:[{bahan:'Beras Premium',qty:140.4,satuan:'Kg',hargaDapur:13500,hargaMitra:12800},{bahan:'Telur Ayam',qty:70.2,satuan:'Kg',hargaDapur:27000,hargaMitra:25800}]},
+  {id:4,kode:'PGJ-2026-0004',tglAjuan:'2026-12-24',tglPakai:'2026-12-28',dapur:'Dapur Contoh 3',menu:'Nasi Ayam Kecap + Buah',pmBesar:540,pmKecil:270,status:'diajukan',supplier:'-',
+   items:[{bahan:'Beras Premium',qty:97.2,satuan:'Kg',hargaDapur:13500,hargaMitra:12800},{bahan:'Daging Ayam',qty:64.8,satuan:'Kg',hargaDapur:34000,hargaMitra:32500},{bahan:'Buah Pisang',qty:81,satuan:'Kg',hargaDapur:15000,hargaMitra:14000}]},
+  {id:5,kode:'PGJ-2026-0005',tglAjuan:'2026-12-20',tglPakai:'2026-12-22',dapur:'Dapur Contoh 4',menu:'Nasi Telur Balado',pmBesar:430,pmKecil:215,status:'ditolak',supplier:'-',
+   items:[{bahan:'Telur Ayam',qty:38.7,satuan:'Kg',hargaDapur:27000,hargaMitra:25800}]}],
+ opSubmissions:[
+  {id:1,kode:'OPJ-2026-0001',tanggal:'2026-12-22',dapur:'Dapur Contoh 1',status:'selesai',supplier:'Supplier Contoh Sejahtera',
+   items:[{barang:'Gas LPG 12 Kg',qty:4,harga:185000,ket:'Kebutuhan dapur mingguan'},{barang:'Bensin Distribusi',qty:2,harga:150000,ket:'Distribusi ke sekolah contoh'}]},
+  {id:2,kode:'OPJ-2026-0002',tanggal:'2026-12-24',dapur:'Dapur Contoh 2',status:'diajukan',supplier:'-',
+   items:[{barang:'Plastik Kemasan Makanan',qty:10,harga:95000,ket:'Kemasan ompreng cadangan'}]},
+  {id:3,kode:'OPJ-2026-0003',tanggal:'2026-12-24',dapur:'Dapur Contoh 3',status:'diproses',supplier:'UD Contoh Makmur',
+   items:[{barang:'Sarung Tangan Dapur',qty:5,harga:45000,ket:'APD petugas contoh'},{barang:'Sabun Cuci Peralatan',qty:6,harga:28000,ket:'Stok gudang'}]}],
+ purchases:[
+  {id:1,kode:'BLI-2026-0001',tanggal:'2026-12-21',supplier:'Supplier Contoh Sejahtera',
+   items:[{bahan:'Beras Premium',qty:500,satuan:'Kg',harga:12800},{bahan:'Daging Ayam',qty:120,satuan:'Kg',harga:32500}]},
+  {id:2,kode:'BLI-2026-0002',tanggal:'2026-12-23',supplier:'CV Contoh Pangan',
+   items:[{bahan:'Tempe',qty:1000,satuan:'Pcs',harga:5500},{bahan:'Wortel',qty:80,satuan:'Kg',harga:11000}]}],
+ users:[
+  {id:1,nama:'Admin Contoh',email:'admin@contoh.id',dapur:'Semua Dapur',region:'Region Contoh Utara',role:'Super Admin',status:'Aktif'},
+  {id:2,nama:'Operator Contoh',email:'operator@contoh.id',dapur:'Dapur Contoh 1',region:'Region Contoh Utara',role:'Operator Dapur',status:'Aktif'},
+  {id:3,nama:'Pengguna Contoh Baru',email:'baru@contoh.id',dapur:'Dapur Contoh 2',region:'Region Contoh Selatan',role:'Operator Dapur',status:'Menunggu Persetujuan'}],
+ roles:[
+  {id:1,nama:'Super Admin',permissions:'Semua permission'},
+  {id:2,nama:'Admin Koperasi',permissions:'master.*, transaction.*, report.*'},
+  {id:3,nama:'Operator Dapur',permissions:'transaction.submission.*, dashboard'}]
+};
+const statusBadge=s=>({diajukan:'<span class="badge badge-warning">Diajukan</span>',diproses:'<span class="badge badge-info">Diproses</span>',selesai:'<span class="badge badge-success">Selesai</span>',ditolak:'<span class="badge badge-danger">Ditolak</span>'}[s]||`<span class="badge badge-secondary">${esc(s)}</span>`);
+const subTotal=(s,key)=>s.items.reduce((a,i)=>a+i.qty*(key==='mitra'?i.hargaMitra:i.hargaDapur),0);
+const opTotal=s=>s.items.reduce((a,i)=>a+i.qty*i.harga,0);
+/* ================= LOGIN ================= */
+function renderLogin(){
+ const foods=['🍚','🍗','🥚','🥦','🥕','🍌','🥛','🍳','🥬','🍅','🧅','🍠'];
+ const pos=[[6,12],[14,72],[86,16],[78,78],[24,8],[68,6],[92,52],[4,46],[34,86],[58,90],[90,34],[12,32]];
+ $('#loginView').innerHTML=foods.map((f,i)=>`<span class="food-icon" style="left:${pos[i][0]}%;top:${pos[i][1]}%;animation-delay:${i*0.45}s">${f}</span>`).join('')+`
+ <form class="login-card" id="loginForm">
+   <div class="login-logo">🍽️ Dapoer<span>MBG</span></div>
+   <div class="login-title">Selamat Datang</div>
+   <p class="login-subtitle">Masukkan email dan password untuk masuk ke akun Anda</p>
+   <div class="form-group"><label class="form-label">Email <span class="required">*</span></label>
+     <input class="form-input" type="email" required placeholder="nama@example.com" value="admin@contoh.id"></div>
+   <div class="form-group"><label class="form-label">Password <span class="required">*</span></label>
+     <input class="form-input" type="password" required placeholder="••••••••" value="demo1234"></div>
+   <button class="btn-login" type="submit">Masuk ke Akun</button>
+   <p class="login-foot">Belum punya akun? <a href="#" onclick="toast('Registrasi dinonaktifkan di demo statis.');return false">Daftar disini</a></p>
+   <p class="login-foot" style="font-size:12px">Demo: klik Masuk langsung — password tidak disimpan/dikirim.</p>
+ </form>`;
+ $('#loginForm').onsubmit=e=>{e.preventDefault();$('#loginView').style.display='none';$('#appView').style.display='block';renderSidebar();go('dashboard');toast('Selamat datang, Admin Contoh (demo).');};
+}
+
+/* ================= SIDEBAR / NAVIGASI ================= */
+const NAV=[
+ {group:'MENU UTAMA',items:[['dashboard','🏠','Dashboard']]},
+ {group:'MASTER DATA',items:[
+   ['bahan','📦','Bahan Baku'],['satuan','⚖️','Satuan'],['nama-menu','🍽️','Nama Menu'],
+   ['dapur','🔥','Data Dapur'],['region','🗺️','Region'],['operational','🧾','Operational'],
+   ['supplier','🚚','Supplier'],['bank','🏦','Akun Bank']]},
+ {group:'SETUP',items:[['racik','👨‍🍳','Racik Menu'],['user','👥','User'],['role','🔐','Role & Permission']]},
+ {group:'TRANSAKSI',items:[
+   ['pengajuan','📨','Pengajuan Menu'],['persetujuan','✅','Persetujuan Menu'],
+   ['pengajuan-op','🛒','Pengajuan Operasional'],['approval-op','📋','Daftar Biaya Operasional'],
+   ['beli','💰','Beli Bahan Baku'],['invoice-dapur','🧾','Laporan Invoice Dapur'],['invoice-mitra','🤝','Laporan Invoice Mitra']]},
+ {group:'LAPORAN',items:[
+   ['lap-dapur','📊','Penjualan Dapur'],['lap-mitra','📈','Penjualan Mitra'],
+   ['lap-selisih','⚖️','Total Penjualan & Selisih'],['lap-profit','💹','Laporan Selisih'],
+   ['lap-op','🧮','Pembelian Operasional']]}
+];
+let current='dashboard';
+function renderSidebar(){
+ $('#sidebar').innerHTML=`
+  <div class="brand"><span class="logo">🍽️</span><span>DapoerMBG<small>MAKAN BERGIZI GRATIS</small></span></div>
+  <div class="user-panel"><div class="avatar">A</div><div><div class="nm">Admin Contoh</div><div class="rl">● Super Admin</div></div></div>
+  <nav class="nav">${NAV.map(g=>`<div class="nav-header">${g.group}</div>`+g.items.map(([k,ic,label])=>
+    `<a data-nav="${k}" class="${current===k?'active':''}" onclick="go('${k}')"><span class="ic">${ic}</span>${label}</a>`).join('')).join('')}
+    <div class="nav-header">AKUN</div>
+    <a onclick="logout()"><span class="ic">🚪</span>Log Out</a>
+  </nav>`;
+}
+function logout(){$('#appView').style.display='none';$('#loginView').style.display='flex';renderLogin();}
+const TITLES={dashboard:'Dashboard',bahan:'Bahan Baku',satuan:'Satuan','nama-menu':'Nama Menu',dapur:'Data Dapur',region:'Region',operational:'Operational',supplier:'Supplier',bank:'Akun Bank',racik:'Racik Menu',user:'User',role:'Role & Permission',pengajuan:'Pengajuan Menu',persetujuan:'Persetujuan Menu','pengajuan-op':'Pengajuan Operasional','approval-op':'Daftar Biaya Operasional',beli:'Beli Bahan Baku','invoice-dapur':'Laporan Invoice Dapur','invoice-mitra':'Laporan Invoice Mitra','lap-dapur':'Laporan Penjualan Dapur','lap-mitra':'Laporan Penjualan Mitra','lap-selisih':'Total Penjualan & Selisih','lap-profit':'Laporan Selisih','lap-op':'Laporan Pembelian Operasional'};
+function go(page){current=page;renderSidebar();$('#sidebar').classList.remove('open');
+ $('#crumb').textContent='Home / '+TITLES[page];window.scrollTo(0,0);
+ const fn=PAGES[page]||PAGES.dashboard;$('#content').innerHTML=fn();}
+
+/* ================= MODAL & FORM GENERIK ================= */
+function openModal(title,body,footer,lg){
+ const box=$('#modalBox');box.className='modal'+(lg?' lg':'');
+ box.innerHTML=`<div class="modal-header"><h5 class="modal-title">${title}</h5><button class="close" onclick="closeModal()">&times;</button></div>
+ <div class="modal-body">${body}</div>${footer?`<div class="modal-footer">${footer}</div>`:''}`;
+ $('#modalBack').classList.add('open');
+}
+function closeModal(){$('#modalBack').classList.remove('open');}
+$('#modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal();});
+function fieldHtml(f,val){
+ const v=val??f.def??'';
+ if(f.type==='select')return `<div class="frow"><label>${f.label}</label><select id="f_${f.key}">${f.options.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+ if(f.type==='textarea')return `<div class="frow"><label>${f.label}</label><textarea id="f_${f.key}" rows="2">${esc(v)}</textarea></div>`;
+ return `<div class="frow"><label>${f.label}</label><input id="f_${f.key}" type="${f.type||'text'}" value="${esc(v)}" ${f.ph?`placeholder="${f.ph}"`:''}></div>`;
+}
+/* konfigurasi CRUD generik meniru pola master data AdminLTE: tombol Tambah hijau, cari, tabel bordered striped, modal Tambah/Edit, hapus konfirmasi */
+const CRUD={
+ bahan:{title:'Bahan Baku',store:'materials',add:'Tambah Bahan Baku',searchPh:'Cari nama bahan atau kode...',
+  cols:[['Kode','kode'],['Nama Bahan','nama'],['Satuan','satuan'],['Harga Satuan',r=>rp(r.harga)],['Dapur','dapur']],
+  fields:[{key:'kode',label:'Kode'},{key:'nama',label:'Nama Bahan'},{key:'satuan',label:'Satuan',type:'select',options:()=>DB.units.map(u=>u.satuan)},{key:'harga',label:'Harga Satuan (Rp)',type:'number'},{key:'dapur',label:'Dapur',type:'select',options:()=>DB.kitchens.map(k=>k.nama)}]},
+ satuan:{title:'Satuan',store:'units',add:'Tambah Satuan',searchPh:'Cari satuan...',
+  cols:[['Satuan','satuan'],['Keterangan','keterangan']],
+  fields:[{key:'satuan',label:'Satuan'},{key:'keterangan',label:'Keterangan (Opsional)'}]},
+ 'nama-menu':{title:'Nama Menu',store:'menus',add:'Tambah Menu',searchPh:'Cari nama menu atau kode...',
+  cols:[['Kode Menu','kode'],['Dapur','dapur'],['Nama Menu','nama']],
+  fields:[{key:'kode',label:'Kode'},{key:'nama',label:'Nama Menu'},{key:'dapur',label:'Pilih Dapur',type:'select',options:()=>DB.kitchens.map(k=>k.nama)}]},
+ dapur:{title:'Data Dapur',store:'kitchens',add:'Tambah Dapur',searchPh:'Cari nama dapur atau kode...',
+  cols:[['Kode','kode'],['Nama Dapur','nama'],['Region','region'],['Kota','kota'],['Alamat','alamat'],['Kepala Dapur','kepala'],['Nomor Kepala Dapur','nomor']],
+  fields:[{key:'kode',label:'Kode'},{key:'nama',label:'Nama Dapur'},{key:'region',label:'Region',type:'select',options:()=>DB.regions.map(r=>r.nama)},{key:'kota',label:'Kota'},{key:'alamat',label:'Alamat',type:'textarea'},{key:'kepala',label:'Nama Kepala Dapur'},{key:'nomor',label:'Nomor Kepala Dapur'}]},
+ region:{title:'Region',store:'regions',add:'Tambah Region',searchPh:'Cari region...',
+  cols:[['Kode','kode'],['Nama Region','nama'],['Penanggung Jawab','pj']],
+  fields:[{key:'kode',label:'Kode'},{key:'nama',label:'Nama Region'},{key:'pj',label:'Penanggung Jawab'}]},
+ operational:{title:'Operational',store:'operationalMaster',add:'Tambah Operational',searchPh:'Cari nama biaya atau kode...',
+  cols:[['Kode','kode'],['Dapur','dapur'],['Nama Biaya','nama'],['Harga Satuan',r=>rp(r.harga)],['Tanggal','tanggal']],
+  fields:[{key:'kode',label:'Kode Transaksi'},{key:'dapur',label:'Dapur',type:'select',options:()=>DB.kitchens.map(k=>k.nama)},{key:'nama',label:'Nama Biaya'},{key:'harga',label:'Harga Satuan (Rp)',type:'number'},{key:'tanggal',label:'Tanggal',type:'date'}]},
+ supplier:{title:'Supplier',store:'suppliers',add:'Tambah Supplier',searchPh:'Cari supplier atau kode...',
+  cols:[['Kode','kode'],['Supplier','nama'],['Alamat','alamat'],['Dapur','dapur'],['Kontak Person','kontak'],['Nomor','nomor'],['Scan TTD',()=>'<span class="badge badge-light">dummy</span>'],['Logo Supplier',()=>'<span class="badge badge-light">dummy</span>']],
+  fields:[{key:'kode',label:'Kode'},{key:'nama',label:'Nama'},{key:'alamat',label:'Alamat',type:'textarea'},{key:'dapur',label:'Pilih Dapur (Kitchen)',type:'select',options:()=>DB.kitchens.map(k=>k.nama)},{key:'kontak',label:'Kontak Person'},{key:'nomor',label:'Nomor'}]},
+ bank:{title:'Akun Bank',store:'banks',add:'Tambah Akun Bank',searchPh:'Cari supplier / bank...',
+  cols:[['Supplier','supplier'],['Nama Bank','bank'],['Nasabah (Holder)','holder'],['No. Rekening','rekening']],
+  fields:[{key:'supplier',label:'Pilih Supplier',type:'select',options:()=>DB.suppliers.map(s=>s.nama)},{key:'bank',label:'Nama Bank'},{key:'holder',label:'Nama Pemilik Rekening (Nasabah)'},{key:'rekening',label:'No. Rekening'}]},
+ user:{title:'User',store:'users',add:'Tambah User',searchPh:'Cari nama / email...',noNo:false,
+  cols:[['Nama','nama'],['Email','email'],['Dapur','dapur'],['Region','region'],['Role','role'],['Status',r=>r.status==='Aktif'?'<span class="badge badge-success">Aktif</span>':'<span class="badge badge-warning">Menunggu Persetujuan</span>']],
+  fields:[{key:'nama',label:'Nama'},{key:'email',label:'Email',type:'email'},{key:'dapur',label:'Pilih Dapur',type:'select',options:()=>['Semua Dapur',...DB.kitchens.map(k=>k.nama)]},{key:'region',label:'Region',type:'select',options:()=>DB.regions.map(r=>r.nama)},{key:'role',label:'Role',type:'select',options:()=>DB.roles.map(r=>r.nama)}],
+  extraActions:r=>r.status!=='Aktif'?`<button class="btn btn-success btn-xs" onclick="approveUser(${r.id})">Setujui</button> <button class="btn btn-danger btn-xs" onclick="rejectUser(${r.id})">Tolak</button> `:''},
+ role:{title:'Role & Permission',store:'roles',add:'Tambah Role',searchPh:'Cari role...',
+  cols:[['Role','nama'],['Permission','permissions']],
+  fields:[{key:'nama',label:'Nama Role'},{key:'permissions',label:'Permissions',type:'textarea'}]}
+};
+let searchState={};
+function crudPage(key){
+ const c=CRUD[key],q=(searchState[key]||'').toLowerCase();
+ const rows=DB[c.store].filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+ return `<h1>${c.title}</h1><div class="subtitle"></div>
+ <div class="toolbar"><button class="btn btn-success" onclick="crudForm('${key}')">＋ ${c.add}</button>
+  <div class="grow"></div>
+  <div class="input-group"><input placeholder="${c.searchPh}" value="${esc(searchState[key]||'')}" oninput="searchState['${key}']=this.value;refreshKeepFocus('${key}')">
+  <button class="btn btn-primary">🔍</button></div></div>
+ <div class="card"><div class="card-body">
+  <table class="table-bordered table-striped"><thead><tr><th>No</th>${c.cols.map(x=>`<th>${x[0]}</th>`).join('')}<th>Aksi</th></tr></thead>
+  <tbody>${rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td>${c.cols.map(x=>`<td>${typeof x[1]==='function'?x[1](r):esc(r[x[1]])}</td>`).join('')}
+   <td style="white-space:nowrap">${c.extraActions?c.extraActions(r):''}<button class="btn btn-warning btn-xs" onclick="crudForm('${key}',${r.id})">✏️ Edit</button>
+   <button class="btn btn-danger btn-xs" onclick="crudDelete('${key}',${r.id})">🗑️ Hapus</button></td></tr>`).join('')
+   :`<tr><td colspan="${c.cols.length+2}" class="empty">Belum ada data.</td></tr>`}</tbody></table>
+ </div></div>`;
+}
+function refreshKeepFocus(key){const v=searchState[key];$('#content').innerHTML=PAGES[key]();const inp=$('.input-group input');if(inp){inp.focus();inp.setSelectionRange(v.length,v.length);}}
+function crudForm(key,id){
+ const c=CRUD[key],row=id?DB[c.store].find(r=>r.id===id):{};
+ const fields=c.fields.map(f=>({...f,options:typeof f.options==='function'?f.options():f.options}));
+ openModal((id?'Edit ':'Tambah ')+c.title,
+  `<div class="fgrid">${fields.map(f=>fieldHtml(f,row[f.key])).join('')}</div>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+   <button class="btn btn-success" onclick="crudSave('${key}',${id||0})">Simpan</button>`);
+}
+function crudSave(key,id){
+ const c=CRUD[key];const data={};
+ for(const f of c.fields){let v=$('#f_'+f.key).value.trim();if(f.type==='number')v=Number(v)||0;
+  if(!v&&f.key!=='keterangan'){toast('Field "'+f.label+'" wajib diisi.',true);return;}data[f.key]=v;}
+ if(id){Object.assign(DB[c.store].find(r=>r.id===id),data);toast(c.title+' berhasil diperbarui (dummy).');}
+ else{DB[c.store].push({id:++seq,...data,...(key==='user'?{status:'Aktif'}:{})});toast(c.title+' berhasil ditambahkan (dummy).');}
+ closeModal();go(key);
+}
+function crudDelete(key,id){
+ const c=CRUD[key],row=DB[c.store].find(r=>r.id===id);
+ openModal('Hapus Data',`<p>Yakin ingin menghapus <b>${esc(row.nama||row.satuan||row.kode||'data ini')}</b>? Tindakan ini hanya berlaku di demo (in-memory).</p>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+   <button class="btn btn-danger" onclick="DB['${c.store}']=DB['${c.store}'].filter(r=>r.id!==${id});closeModal();go('${key}');toast('Data berhasil dihapus (dummy).')">Ya, Hapus</button>`);
+}
+function approveUser(id){DB.users.find(u=>u.id===id).status='Aktif';go('user');toast('User berhasil disetujui (dummy).');}
+function rejectUser(id){DB.users=DB.users.filter(u=>u.id!==id);go('user');toast('Pendaftaran user ditolak (dummy).');}
+/* ================= DASHBOARD ANALITIK ================= */
+function lineChart(){
+ const data=[3,5,4,7,6,9,8,11,10,13,12,15],W=640,H=270,P=36;
+ const max=16,x=i=>P+i*(W-P-14)/(data.length-1),y=v=>H-30-(v/max)*(H-60);
+ const pts=data.map((v,i)=>x(i)+','+y(v)).join(' ');
+ const area=`${P},${H-30} ${pts} ${x(data.length-1)},${H-30}`;
+ const months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Grafik pengajuan per bulan">
+  ${[0,4,8,12,16].map(v=>`<line x1="${P}" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="#e9ecef"/><text x="${P-7}" y="${y(v)+4}" font-size="11" fill="#98a2ad" text-anchor="end">${v}</text>`).join('')}
+  <polygon points="${area}" fill="rgba(0,123,255,.14)"/>
+  <polyline points="${pts}" fill="none" stroke="#007bff" stroke-width="2.5"/>
+  ${data.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.6" fill="#007bff"><title>${months[i]}: ${v} pengajuan</title></circle><text x="${x(i)}" y="${H-9}" font-size="11" fill="#98a2ad" text-anchor="middle">${months[i]}</text>`).join('')}
+ </svg>`;
+}
+function donut(){
+ const counts=['diajukan','diproses','selesai','ditolak'].map(s=>DB.submissions.filter(x=>x.status===s).length);
+ const colors=['#ffc107','#17a2b8','#28a745','#dc3545'],labels=['Diajukan','Diproses','Selesai','Ditolak'];
+ const total=counts.reduce((a,b)=>a+b,0)||1;let acc=0;const R=78,C=2*Math.PI*R;
+ const segs=counts.map((v,i)=>{const frac=v/total;const s=`<circle cx="110" cy="110" r="${R}" fill="none" stroke="${colors[i]}" stroke-width="30" stroke-dasharray="${frac*C} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 110 110)"><title>${labels[i]}: ${v}</title></circle>`;acc+=frac;return s;}).join('');
+ return `<div style="display:flex;flex-direction:column;align-items:center">
+  <svg viewBox="0 0 220 220" style="width:220px;max-width:100%">${segs}
+   <text x="110" y="106" text-anchor="middle" font-size="30" font-weight="700" fill="#343a40">${total}</text>
+   <text x="110" y="128" text-anchor="middle" font-size="12" fill="#98a2ad">Total Pengajuan</text></svg>
+  <div class="legend">${labels.map((l,i)=>`<span><i style="background:${colors[i]}"></i>${l} (${counts[i]})</span>`).join('')}</div></div>`;
+}
+function dashboardPage(){
+ const cnt=s=>DB.submissions.filter(x=>x.status===s).length;
+ const ranking=[...DB.kitchens].map(k=>({nama:k.nama,jml:DB.submissions.filter(s=>s.dapur===k.nama).length,
+   nominal:DB.submissions.filter(s=>s.dapur===k.nama).reduce((a,s)=>a+subTotal(s,'dapur'),0)}))
+   .sort((a,b)=>b.nominal-a.nominal);
+ const maxNom=Math.max(...ranking.map(r=>r.nominal),1);
+ const bahanAgg={};DB.submissions.forEach(s=>s.items.forEach(i=>{bahanAgg[i.bahan]=(bahanAgg[i.bahan]||0)+i.qty;}));
+ const topBahan=Object.entries(bahanAgg).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const maxB=Math.max(...topBahan.map(x=>x[1]),1);
+ const medals=['🥇','🥈','🥉'];
+ return `<h1>Dashboard Analitik</h1><p class="subtitle">Ringkasan data operasional dapur dan pengajuan.</p>
+ <div class="row">
+  ${[['t-info',DB.kitchens.length,'Total Dapur','🔥'],['t-warning',cnt('diajukan'),'Pengajuan Diajukan','✈️'],
+     ['t-primary',cnt('diproses'),'Pengajuan Diproses','🕐'],['t-success',cnt('selesai'),'Pengajuan Selesai','✅']]
+    .map(([c,v,l,ic])=>`<div class="col c3"><div class="small-box"><h3 class="${c}">${v}</h3><p>${l}</p><div class="icon">${ic}</div></div></div>`).join('')}
+ </div>
+ <div class="row">
+  <div class="col c8"><div class="card outline-primary"><div class="card-header"><span class="card-title">📈 Pengajuan Per Bulan (2026)</span></div>
+   <div class="card-body">${lineChart()}</div></div></div>
+  <div class="col c4"><div class="card outline-info"><div class="card-header"><span class="card-title">🥧 Distribusi Status</span></div>
+   <div class="card-body">${donut()}</div></div></div>
+ </div>
+ <div class="row">
+  <div class="col c6"><div class="card outline-primary"><div class="card-header"><span class="card-title">🏆 Laporan Pengajuan Dapur (Nominal Terbesar)</span>
+   <span style="margin-left:auto" class="muted">📅 Semua Bulan</span></div><div class="card-body">
+   <table class="table-bordered table-striped dash-table"><thead><tr><th>Ranking</th><th>Nama Dapur</th><th>Total Pengajuan</th><th>Total Nominal &amp; Alokasi</th></tr></thead>
+   <tbody>${ranking.map((r,i)=>`<tr><td class="rank-medal">${medals[i]||(i+1)}</td><td>${esc(r.nama)}</td><td>${r.jml}</td>
+    <td>${rp(r.nominal)}<div class="progress" style="margin-top:5px"><i style="width:${Math.round(r.nominal/maxNom*100)}%"></i></div>
+    <small class="muted">${(r.nominal/ranking.reduce((a,x)=>a+x.nominal,0)*100||0).toFixed(1)}%</small></td></tr>`).join('')}</tbody></table>
+  </div></div></div>
+  <div class="col c6"><div class="card outline-info"><div class="card-header"><span class="card-title">📦 Top 10 Bahan Baku</span>
+   <span style="margin-left:auto" class="muted">Semua Bulan · Semua Dapur</span></div><div class="card-body">
+   ${topBahan.map(([n,v])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between"><span>${esc(n)}</span><b>${num(Math.round(v*10)/10)}</b></div>
+    <div class="progress" style="height:8px;margin-top:5px"><i style="width:${Math.round(v/maxB*100)}%;background:var(--info)"></i></div></div>`).join('')}
+  </div></div></div>
+ </div>
+ <div class="card outline-primary"><div class="card-header"><span class="card-title">⚡ Pengajuan Terbaru</span></div><div class="card-body">
+  <table class="table-bordered table-striped dash-table"><thead><tr><th>Kode</th><th>Dapur</th><th>Status</th><th>Total Harga</th><th>Waktu</th></tr></thead>
+  <tbody>${[...DB.submissions].reverse().slice(0,5).map(s=>`<tr><td>${s.kode}</td><td>${esc(s.dapur)}</td><td>${statusBadge(s.status)}</td><td>${rp(subTotal(s,'dapur'))}</td><td>${s.tglAjuan}</td></tr>`).join('')}</tbody></table>
+ </div></div>`;
+}
+
+/* ================= RACIK MENU ================= */
+function racikPage(){
+ return `<h1>Racik Menu</h1><div class="subtitle">Komposisi bahan baku per menu untuk setiap dapur.</div>
+ <div class="toolbar"><button class="btn btn-success" onclick="racikForm()">＋ Tambah Racikan</button></div>
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>No</th><th>Dapur</th><th>Nama Menu</th><th>Komposisi Bahan</th><th>Aksi</th></tr></thead>
+ <tbody>${DB.recipes.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.dapur)}</td><td>${esc(r.menu)}</td>
+  <td>${r.items.map(x=>`${esc(x.bahan)} (${x.qty} ${esc(x.satuan)})`).join(', ')}</td>
+  <td style="white-space:nowrap"><button class="btn btn-info btn-xs" onclick="racikDetail(${r.id})">Detail</button>
+  <button class="btn btn-warning btn-xs" onclick="racikForm(${r.id})">Edit</button>
+  <button class="btn btn-secondary btn-xs" onclick="racikCopy(${r.id})">Copy</button>
+  <button class="btn btn-danger btn-xs" onclick="DB.recipes=DB.recipes.filter(x=>x.id!==${r.id});go('racik');toast('Racikan dihapus (dummy).')">Hapus</button></td></tr>`).join('')}</tbody></table>
+ </div></div>`;
+}
+function racikDetail(id){const r=DB.recipes.find(x=>x.id===id);
+ openModal('Detail Racik Menu',`<dl class="kv"><dt>Dapur</dt><dd>${esc(r.dapur)}</dd><dt>Menu</dt><dd>${esc(r.menu)}</dd></dl>
+ <table class="table-bordered table-striped"><thead><tr><th>Dapur</th><th>Menu</th><th>Bahan Baku</th><th>Qty</th></tr></thead>
+ <tbody>${r.items.map(x=>`<tr><td>${esc(r.dapur)}</td><td>${esc(r.menu)}</td><td>${esc(x.bahan)}</td><td>${x.qty} ${esc(x.satuan)}</td></tr>`).join('')}</tbody></table>`,
+ `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`,true);}
+function itemRows(items,kind){
+ return `<div id="itemRows">${items.map((x,i)=>itemRow(x,kind)).join('')}</div>
+ <button type="button" class="btn btn-outline btn-sm" onclick="addItemRow('${kind}')">＋ ${kind==='racik'?'Tambah Bahan Lain':'Tambah Item'}</button>`;
+}
+function itemRow(x,kind){
+ const opts=DB.materials.map(m=>`<option ${m.nama===x.bahan?'selected':''}>${esc(m.nama)}</option>`).join('');
+ return `<div class="item-row"><select class="it-bahan">${opts}</select>
+ <input class="it-qty" type="number" step="any" min="0" value="${x.qty}" placeholder="Qty">
+ ${kind==='racik'?`<select class="it-satuan">${DB.units.map(u=>`<option ${u.satuan===x.satuan?'selected':''}>${u.satuan}</option>`).join('')}</select>`
+  :`<input class="it-harga" type="number" min="0" value="${x.hargaDapur??x.harga??0}" placeholder="Harga">`}
+ <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button></div>`;
+}
+function addItemRow(kind){$('#itemRows').insertAdjacentHTML('beforeend',itemRow({bahan:DB.materials[0].nama,qty:1,satuan:'Kg',hargaDapur:10000},kind));}
+function readItems(kind){
+ return [...document.querySelectorAll('#itemRows .item-row')].map(r=>{
+  const bahan=r.querySelector('.it-bahan').value,qty=Number(r.querySelector('.it-qty').value)||0;
+  if(kind==='racik')return{bahan,qty,satuan:r.querySelector('.it-satuan').value};
+  const harga=Number(r.querySelector('.it-harga').value)||0;
+  const mat=DB.materials.find(m=>m.nama===bahan);
+  return{bahan,qty,satuan:mat?mat.satuan:'Kg',hargaDapur:harga,hargaMitra:Math.round(harga*0.95),harga};
+ }).filter(x=>x.qty>0);
+}
+function racikForm(id){
+ const r=id?DB.recipes.find(x=>x.id===id):{dapur:DB.kitchens[0].nama,menu:DB.menus[0].nama,items:[{bahan:'Beras Premium',qty:0.12,satuan:'Kg'}]};
+ openModal((id?'Edit':'Tambah')+' Racik Menu',
+  `<div class="fgrid">${fieldHtml({key:'dapur',label:'Nama Dapur',type:'select',options:DB.kitchens.map(k=>k.nama)},r.dapur)}
+   ${fieldHtml({key:'menu',label:'Nama Menu',type:'select',options:DB.menus.map(m=>m.nama)},r.menu)}</div>
+   <div class="frow"><label>Komposisi Bahan</label>
+   <div class="item-row" style="font-weight:700;font-size:13px;color:#495057"><span>Bahan Baku</span><span>Qty</span><span>Satuan</span><span></span></div>
+   ${itemRows(r.items,'racik')}</div>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Batal</button><button class="btn btn-success" onclick="racikSave(${id||0})">Simpan</button>`,true);
+}
+function racikSave(id){
+ const items=readItems('racik');if(!items.length){toast('Komposisi bahan minimal 1 item.',true);return;}
+ const data={dapur:$('#f_dapur').value,menu:$('#f_menu').value,items};
+ if(id)Object.assign(DB.recipes.find(x=>x.id===id),data);else DB.recipes.push({id:++seq,...data});
+ closeModal();go('racik');toast('Racik menu berhasil disimpan (dummy).');
+}
+function racikCopy(id){const r=DB.recipes.find(x=>x.id===id);
+ DB.recipes.push({id:++seq,dapur:r.dapur,menu:r.menu+' (Copy)',items:JSON.parse(JSON.stringify(r.items))});
+ go('racik');toast('Racikan berhasil diduplikat (dummy).');}
+
+/* ================= PENGAJUAN MENU & PERSETUJUAN ================= */
+let subFilter={dapur:'Semua',status:'Semua'};
+function subFilterBar(page){
+ return `<div class="card"><div class="card-body"><div class="filterbar">
+  <div><label>Dapur</label><select onchange="subFilter.dapur=this.value;go('${page}')">
+   ${['Semua',...DB.kitchens.map(k=>k.nama)].map(d=>`<option ${subFilter.dapur===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
+  <div><label>Status</label><select onchange="subFilter.status=this.value;go('${page}')">
+   ${['Semua','diajukan','diproses','selesai','ditolak'].map(s=>`<option value="${s}" ${subFilter.status===s?'selected':''}>${s==='Semua'?'Semua':s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div>
+  <div><label>Tanggal</label><input type="date" onchange="toast('Filter tanggal dummy: menampilkan semua data contoh.')"></div>
+ </div></div></div>`;
+}
+const filteredSubs=()=>DB.submissions.filter(s=>(subFilter.dapur==='Semua'||s.dapur===subFilter.dapur)&&(subFilter.status==='Semua'||s.status===subFilter.status));
+function pengajuanPage(){
+ const rows=filteredSubs();
+ return `<h1>Pengajuan Menu</h1><div class="subtitle"></div>${subFilterBar('pengajuan')}
+ <div class="toolbar"><button class="btn btn-success" onclick="subForm()">＋ Buat Pengajuan</button></div>
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>Kode</th><th>Tanggal Pengajuan</th><th>Tanggal Digunakan</th><th>Dapur</th><th>Menu</th><th>PM Besar</th><th>PM Kecil</th><th>Status</th><th>Aksi</th></tr></thead>
+ <tbody>${rows.length?rows.map(s=>`<tr><td>${s.kode}</td><td>${s.tglAjuan}</td><td>${s.tglPakai}</td><td>${esc(s.dapur)}</td><td>${esc(s.menu)}</td>
+  <td>${num(s.pmBesar)}</td><td>${num(s.pmKecil)}</td><td>${statusBadge(s.status)}</td>
+  <td style="white-space:nowrap"><button class="btn btn-info btn-xs" onclick="subDetail(${s.id})">Detail</button>
+  ${s.status==='diajukan'?`<button class="btn btn-warning btn-xs" onclick="subForm(${s.id})">Edit</button>
+  <button class="btn btn-danger btn-xs" onclick="DB.submissions=DB.submissions.filter(x=>x.id!==${s.id});go('pengajuan');toast('Pengajuan dihapus (dummy).')">Hapus</button>`:''}</td></tr>`).join('')
+  :'<tr><td colspan="9" class="empty">Belum ada pengajuan tercatat.</td></tr>'}</tbody></table>
+ </div></div>`;
+}
+function subDetail(id,approval){
+ const s=DB.submissions.find(x=>x.id===id);
+ openModal('Detail Pengajuan '+s.kode,`
+  <dl class="kv"><dt>Kode Pengajuan</dt><dd>${s.kode}</dd><dt>Tanggal Pengajuan</dt><dd>${s.tglAjuan}</dd>
+  <dt>Tanggal Digunakan</dt><dd>${s.tglPakai}</dd><dt>Dapur</dt><dd>${esc(s.dapur)}</dd><dt>Menu</dt><dd>${esc(s.menu)}</dd>
+  <dt>PM Besar / PM Kecil</dt><dd>${num(s.pmBesar)} / ${num(s.pmKecil)} penerima manfaat</dd>
+  <dt>Supplier</dt><dd>${esc(s.supplier)}</dd><dt>Status</dt><dd>${statusBadge(s.status)}</dd></dl>
+  <table class="table-bordered table-striped"><thead><tr><th>Bahan Baku</th><th>Qty</th><th>Satuan</th><th>Harga Satuan Dapur</th><th>Harga Satuan Mitra</th><th>Subtotal Dapur</th><th>Subtotal Mitra</th></tr></thead>
+  <tbody>${s.items.map(i=>`<tr><td>${esc(i.bahan)}</td><td>${num(i.qty)}</td><td>${esc(i.satuan)}</td><td>${rp(i.hargaDapur)}</td><td>${rp(i.hargaMitra)}</td><td>${rp(i.qty*i.hargaDapur)}</td><td>${rp(i.qty*i.hargaMitra)}</td></tr>`).join('')}
+  <tr><th colspan="5" class="text-right">Total</th><th>${rp(subTotal(s,'dapur'))}</th><th>${rp(subTotal(s,'mitra'))}</th></tr></tbody></table>
+  ${approval&&s.status==='diajukan'?`<div class="frow" style="margin-top:16px"><label>Pilih Supplier untuk Barang Tercentang:</label>
+   <select id="apprSupplier">${DB.suppliers.map(x=>`<option>${esc(x.nama)}</option>`).join('')}</select></div>`:''}`,
+  approval&&s.status==='diajukan'
+   ?`<button class="btn btn-danger" onclick="subSetStatus(${s.id},'ditolak')">Tolak</button>
+     <button class="btn btn-info" onclick="subApprove(${s.id})">Proses Split Order</button>
+     <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`
+   :approval&&s.status==='diproses'
+   ?`<button class="btn btn-success" onclick="subSetStatus(${s.id},'selesai')">Selesaikan Pengajuan</button>
+     <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`
+   :`<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`,true);
+}
+function subApprove(id){const s=DB.submissions.find(x=>x.id===id);s.supplier=$('#apprSupplier').value;s.status='diproses';
+ closeModal();go('persetujuan');toast('Pengajuan diproses ke supplier '+s.supplier+' (dummy).');}
+function subSetStatus(id,st){DB.submissions.find(x=>x.id===id).status=st;closeModal();go(current);
+ toast(st==='selesai'?'Pengajuan selesai (dummy).':'Pengajuan ditolak (dummy).',st==='ditolak');}
+function subForm(id){
+ const s=id?DB.submissions.find(x=>x.id===id):{kode:'PGJ-2026-'+String(DB.submissions.length+1).padStart(4,'0'),
+  tglAjuan:'2026-12-25',tglPakai:'2026-12-28',dapur:DB.kitchens[0].nama,menu:DB.menus[0].nama,pmBesar:500,pmKecil:250,
+  items:[{bahan:'Beras Premium',qty:90,satuan:'Kg',hargaDapur:13500,hargaMitra:12800}]};
+ openModal((id?'Edit':'Buat')+' Pengajuan Menu',
+  `<div class="fgrid">
+   ${fieldHtml({key:'kode',label:'Kode Pengajuan'},s.kode)}
+   ${fieldHtml({key:'tglAjuan',label:'Tanggal Pengajuan',type:'date'},s.tglAjuan)}
+   ${fieldHtml({key:'tglPakai',label:'Tanggal Digunakan',type:'date'},s.tglPakai)}
+   ${fieldHtml({key:'dapur',label:'Dapur *',type:'select',options:DB.kitchens.map(k=>k.nama)},s.dapur)}
+   ${fieldHtml({key:'menu',label:'Pilih Menu (Existing)',type:'select',options:DB.menus.map(m=>m.nama)},s.menu)}
+   ${fieldHtml({key:'menuBaru',label:'Atau Ketik Menu Baru',ph:'Kosongkan bila pakai menu existing'},'')}
+   ${fieldHtml({key:'pmBesar',label:'PM Besar',type:'number'},s.pmBesar)}
+   ${fieldHtml({key:'pmKecil',label:'PM Kecil',type:'number'},s.pmKecil)}
+  </div>
+  <div class="frow"><label>Rincian Bahan Baku (Input Manual)</label>
+  <div class="item-row" style="font-weight:700;font-size:13px;color:#495057"><span>Bahan Baku</span><span>Qty</span><span>Harga Satuan Dapur</span><span></span></div>
+  ${itemRows(s.items,'sub')}</div>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+   <button class="btn btn-success" onclick="subSave(${id||0})">Simpan Pengajuan</button>`,true);
+}
+function subSave(id){
+ const items=readItems('sub');if(!items.length){toast('Rincian bahan minimal 1 item.',true);return;}
+ const data={kode:$('#f_kode').value,tglAjuan:$('#f_tglAjuan').value,tglPakai:$('#f_tglPakai').value,
+  dapur:$('#f_dapur').value,menu:$('#f_menuBaru').value.trim()||$('#f_menu').value,
+  pmBesar:Number($('#f_pmBesar').value)||0,pmKecil:Number($('#f_pmKecil').value)||0,items};
+ if(id)Object.assign(DB.submissions.find(x=>x.id===id),data);
+ else DB.submissions.push({id:++seq,status:'diajukan',supplier:'-',...data});
+ closeModal();go('pengajuan');toast('Pengajuan menu berhasil disimpan (dummy).');
+}
+function persetujuanPage(){
+ const rows=filteredSubs();
+ return `<h1>Persetujuan Menu</h1><div class="subtitle">Review pengajuan, tentukan supplier (split order), lalu selesaikan.</div>${subFilterBar('persetujuan')}
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>Kode</th><th>Tanggal Pengajuan</th><th>Tanggal Digunakan</th><th>Dapur</th><th>Menu</th><th>PM Besar</th><th>PM Kecil</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+ <tbody>${rows.length?rows.map(s=>`<tr><td>${s.kode}</td><td>${s.tglAjuan}</td><td>${s.tglPakai}</td><td>${esc(s.dapur)}</td><td>${esc(s.menu)}</td>
+  <td>${num(s.pmBesar)}</td><td>${num(s.pmKecil)}</td><td>${rp(subTotal(s,'dapur'))}</td><td>${statusBadge(s.status)}</td>
+  <td><button class="btn btn-info btn-xs" onclick="subDetail(${s.id},true)">Detail / Review</button></td></tr>`).join('')
+  :'<tr><td colspan="10" class="empty">Belum ada pengajuan.</td></tr>'}</tbody></table>
+ </div></div>`;
+}
+/* ================= PENGAJUAN OPERASIONAL & APPROVAL ================= */
+function opPage(approval){
+ const rows=DB.opSubmissions.filter(s=>(subFilter.dapur==='Semua'||s.dapur===subFilter.dapur)&&(subFilter.status==='Semua'||s.status===subFilter.status));
+ const page=approval?'approval-op':'pengajuan-op';
+ return `<h1>${approval?'Daftar Biaya Operasional':'Pengajuan Operasional'}</h1><div class="subtitle"></div>${subFilterBar(page)}
+ ${approval?'':'<div class="toolbar"><button class="btn btn-success" onclick="opForm()">＋ Buat Pengajuan Operasional</button></div>'}
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>Kode</th><th>Tanggal</th><th>Dapur</th>${approval?'':'<th>Jml Item</th>'}<th>Total ${approval?'':'Biaya'}</th><th>Status</th><th>Aksi</th></tr></thead>
+ <tbody>${rows.length?rows.map(s=>`<tr><td>${s.kode}</td><td>${s.tanggal}</td><td>${esc(s.dapur)}</td>${approval?'':`<td>${s.items.length}</td>`}
+  <td>${rp(opTotal(s))}</td><td>${statusBadge(s.status)}</td>
+  <td style="white-space:nowrap"><button class="btn btn-info btn-xs" onclick="opDetail(${s.id},${approval})">Detail</button>
+  ${!approval&&s.status==='diajukan'?`<button class="btn btn-warning btn-xs" onclick="opForm(${s.id})">Edit</button>
+  <button class="btn btn-danger btn-xs" onclick="DB.opSubmissions=DB.opSubmissions.filter(x=>x.id!==${s.id});go('pengajuan-op');toast('Pengajuan operasional dihapus (dummy).')">Hapus</button>`:''}</td></tr>`).join('')
+  :`<tr><td colspan="7" class="empty">Belum ada data.</td></tr>`}</tbody></table>
+ </div></div>`;
+}
+function opDetail(id,approval){
+ const s=DB.opSubmissions.find(x=>x.id===id);
+ openModal('Detail Pengajuan Operasional '+s.kode,`
+  <dl class="kv"><dt>Kode</dt><dd>${s.kode}</dd><dt>Tanggal</dt><dd>${s.tanggal}</dd><dt>Dapur</dt><dd>${esc(s.dapur)}</dd>
+  <dt>Status${approval?' Utama':''}</dt><dd>${statusBadge(s.status)}</dd><dt>Supplier</dt><dd>${esc(s.supplier)}</dd>
+  <dt>Total Biaya</dt><dd><b>${rp(opTotal(s))}</b></dd></dl>
+  <table class="table-bordered table-striped"><thead><tr><th>Barang${approval?' Operasional':''}</th><th>${approval?'Qty':'Jumlah'}</th><th>Harga</th>${approval?'<th>Harga Mitra</th>':''}<th>Keterangan</th><th>Subtotal</th></tr></thead>
+  <tbody>${s.items.map(i=>`<tr><td>${esc(i.barang)}</td><td>${num(i.qty)}</td><td>${rp(i.harga)}</td>${approval?`<td>${rp(Math.round(i.harga*0.95))}</td>`:''}<td>${esc(i.ket)}</td><td>${rp(i.qty*i.harga)}</td></tr>`).join('')}
+  <tr><th colspan="${approval?5:4}" class="text-right">Total Keseluruhan</th><th>${rp(opTotal(s))}</th></tr></tbody></table>
+  ${approval&&s.status==='diajukan'?`<div class="frow" style="margin-top:16px"><label>Pilih Supplier untuk Barang Tercentang:</label>
+   <select id="opSupplier">${DB.suppliers.map(x=>`<option>${esc(x.nama)}</option>`).join('')}</select></div>`:''}`,
+  approval&&s.status==='diajukan'
+   ?`<button class="btn btn-danger" onclick="opSetStatus(${s.id},'ditolak')">Tolak Pengajuan</button>
+     <button class="btn btn-info" onclick="opApprove(${s.id})">Proses Approval</button>
+     <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`
+   :approval&&s.status==='diproses'
+   ?`<button class="btn btn-success" onclick="opSetStatus(${s.id},'selesai')">Selesaikan Pengajuan</button>
+     <button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`
+   :`<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`,true);
+}
+function opApprove(id){const s=DB.opSubmissions.find(x=>x.id===id);s.supplier=$('#opSupplier').value;s.status='diproses';
+ closeModal();go('approval-op');toast('Biaya operasional diproses ke supplier (dummy).');}
+function opSetStatus(id,st){DB.opSubmissions.find(x=>x.id===id).status=st;closeModal();go(current);
+ toast(st==='selesai'?'Pengajuan operasional selesai (dummy).':'Pengajuan operasional ditolak (dummy).',st==='ditolak');}
+function opForm(id){
+ const s=id?DB.opSubmissions.find(x=>x.id===id):{kode:'OPJ-2026-'+String(DB.opSubmissions.length+1).padStart(4,'0'),
+  tanggal:'2026-12-25',dapur:DB.kitchens[0].nama,items:[{barang:'Gas LPG 12 Kg',qty:2,harga:185000,ket:''}]};
+ openModal((id?'Edit':'Buat')+' Pengajuan Operasional',
+  `<div class="fgrid">${fieldHtml({key:'kode',label:'Kode'},s.kode)}
+   ${fieldHtml({key:'tanggal',label:'Tanggal',type:'date'},s.tanggal)}
+   ${fieldHtml({key:'dapur',label:'Dapur',type:'select',options:DB.kitchens.map(k=>k.nama)},s.dapur)}</div>
+   <div class="frow"><label>Barang Operasional</label><div id="opItems">
+   ${s.items.map(i=>opItemRow(i)).join('')}</div>
+   <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('opItems').insertAdjacentHTML('beforeend',opItemRow({barang:'',qty:1,harga:0,ket:''}))">＋ Tambah Barang Operasional</button></div>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+   <button class="btn btn-success" onclick="opSave(${id||0})">Simpan Pengajuan</button>`,true);
+}
+function opItemRow(i){
+ return `<div class="item-row" style="grid-template-columns:1.4fr 80px 120px 1fr 34px">
+ <input class="op-barang" value="${esc(i.barang)}" placeholder="Nama barang">
+ <input class="op-qty" type="number" min="0" value="${i.qty}" placeholder="Jml">
+ <input class="op-harga" type="number" min="0" value="${i.harga}" placeholder="Harga">
+ <input class="op-ket" value="${esc(i.ket)}" placeholder="Keterangan" style="padding:7px 9px;border:1px solid #ced4da;border-radius:5px">
+ <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button></div>`;
+}
+function opSave(id){
+ const items=[...document.querySelectorAll('#opItems .item-row')].map(r=>({
+  barang:r.querySelector('.op-barang').value.trim(),qty:Number(r.querySelector('.op-qty').value)||0,
+  harga:Number(r.querySelector('.op-harga').value)||0,ket:r.querySelector('.op-ket').value.trim()})).filter(x=>x.barang&&x.qty>0);
+ if(!items.length){toast('Barang operasional minimal 1 item.',true);return;}
+ const data={kode:$('#f_kode').value,tanggal:$('#f_tanggal').value,dapur:$('#f_dapur').value,items};
+ if(id)Object.assign(DB.opSubmissions.find(x=>x.id===id),data);
+ else DB.opSubmissions.push({id:++seq,status:'diajukan',supplier:'-',...data});
+ closeModal();go('pengajuan-op');toast('Pengajuan operasional berhasil disimpan (dummy).');
+}
+
+/* ================= BELI BAHAN BAKU ================= */
+const purchaseTotal=p=>p.items.reduce((a,i)=>a+i.qty*i.harga,0);
+function beliPage(){
+ return `<h1>Beli Bahan Baku</h1><div class="subtitle">Pembelian bahan baku dari supplier/mitra.</div>
+ <div class="toolbar"><button class="btn btn-success" onclick="beliForm()">＋ Tambah Pembelian</button></div>
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>No</th><th>Kode</th><th>Tanggal Beli</th><th>Supplier</th><th>Total Harga</th><th>Aksi</th></tr></thead>
+ <tbody>${DB.purchases.map((p,i)=>`<tr><td>${i+1}</td><td>${p.kode}</td><td>${p.tanggal}</td><td>${esc(p.supplier)}</td><td>${rp(purchaseTotal(p))}</td>
+  <td style="white-space:nowrap"><button class="btn btn-info btn-xs" onclick="beliDetail(${p.id})">Detail</button>
+  <button class="btn btn-warning btn-xs" onclick="beliForm(${p.id})">Edit</button>
+  <button class="btn btn-danger btn-xs" onclick="DB.purchases=DB.purchases.filter(x=>x.id!==${p.id});go('beli');toast('Pembelian dihapus (dummy).')">Hapus</button></td></tr>`).join('')}</tbody></table>
+ </div></div>`;
+}
+function beliDetail(id){const p=DB.purchases.find(x=>x.id===id);
+ openModal('Detail Pembelian '+p.kode,`<dl class="kv"><dt>Kode</dt><dd>${p.kode}</dd><dt>Tanggal Beli</dt><dd>${p.tanggal}</dd>
+ <dt>Supplier</dt><dd>${esc(p.supplier)}</dd><dt>Total Harga</dt><dd><b>${rp(purchaseTotal(p))}</b></dd></dl>
+ <table class="table-bordered table-striped"><thead><tr><th>Bahan Baku</th><th>Jumlah</th><th>Satuan</th><th>Harga</th><th>Subtotal</th></tr></thead>
+ <tbody>${p.items.map(i=>`<tr><td>${esc(i.bahan)}</td><td>${num(i.qty)}</td><td>${esc(i.satuan)}</td><td>${rp(i.harga)}</td><td>${rp(i.qty*i.harga)}</td></tr>`).join('')}</tbody></table>`,
+ `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>`,true);}
+function beliForm(id){
+ const p=id?DB.purchases.find(x=>x.id===id):{kode:'BLI-2026-'+String(DB.purchases.length+1).padStart(4,'0'),
+  tanggal:'2026-12-25',supplier:DB.suppliers[0].nama,items:[{bahan:'Beras Premium',qty:100,satuan:'Kg',harga:12800}]};
+ openModal((id?'Edit':'Tambah')+' Pembelian',
+  `<div class="fgrid">${fieldHtml({key:'kode',label:'Kode'},p.kode)}
+   ${fieldHtml({key:'tanggal',label:'Tanggal Beli',type:'date'},p.tanggal)}
+   ${fieldHtml({key:'supplier',label:'Supplier',type:'select',options:DB.suppliers.map(s=>s.nama)},p.supplier)}</div>
+   <div class="frow"><label>Rincian Bahan Baku</label>
+   <div class="item-row" style="font-weight:700;font-size:13px;color:#495057"><span>Bahan Baku</span><span>Jumlah</span><span>Harga</span><span></span></div>
+   ${itemRows(p.items.map(i=>({...i,hargaDapur:i.harga})),'sub')}</div>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+   <button class="btn btn-success" onclick="beliSave(${id||0})">Simpan Pembelian</button>`,true);
+}
+function beliSave(id){
+ const items=readItems('sub').map(i=>({bahan:i.bahan,qty:i.qty,satuan:i.satuan,harga:i.harga}));
+ if(!items.length){toast('Rincian bahan minimal 1 item.',true);return;}
+ const data={kode:$('#f_kode').value,tanggal:$('#f_tanggal').value,supplier:$('#f_supplier').value,items};
+ if(id)Object.assign(DB.purchases.find(x=>x.id===id),data);else DB.purchases.push({id:++seq,...data});
+ closeModal();go('beli');toast('Pembelian bahan baku berhasil disimpan (dummy).');
+}
+
+/* ================= INVOICE DAPUR / MITRA ================= */
+function invoicePage(kind){
+ const rows=DB.submissions.filter(s=>['diproses','selesai'].includes(s.status));
+ const title=kind==='dapur'?'Laporan Invoice Dapur':'Laporan Invoice Mitra';
+ return `<h1>${title}</h1><div class="subtitle"></div>
+ <div class="card"><div class="card-body"><div class="filterbar">
+  <div><label>Dari</label><input type="date" value="2026-12-01"></div>
+  <div><label>Sampai</label><input type="date" value="2026-12-31"></div>
+  <div><label>Dapur</label><select><option>Semua Dapur</option>${DB.kitchens.map(k=>`<option>${esc(k.nama)}</option>`).join('')}</select></div>
+  <div><label>Supplier</label><select><option>Semua Supplier</option>${DB.suppliers.map(s=>`<option>${esc(s.nama)}</option>`).join('')}</select></div>
+  <div><label>Menu</label><select><option>Semua Menu</option>${DB.menus.map(m=>`<option>${esc(m.nama)}</option>`).join('')}</select></div>
+  <button class="btn btn-primary" onclick="toast('Filter diterapkan pada data dummy.')">Filter</button>
+ </div></div></div>
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>No</th><th>Kode</th><th>Tanggal Pengajuan</th><th>Dapur</th><th>Menu</th><th>PM (besar)</th><th>PM (kecil)</th><th>Supplier</th><th>Total Invoice</th><th>Aksi</th></tr></thead>
+ <tbody>${rows.map((s,i)=>`<tr><td>${i+1}</td><td>${s.kode}</td><td>${s.tglAjuan}</td><td>${esc(s.dapur)}</td><td>${esc(s.menu)}</td>
+  <td>${num(s.pmBesar)}</td><td>${num(s.pmKecil)}</td><td>${esc(s.supplier)}</td><td><b>${rp(subTotal(s,kind))}</b></td>
+  <td style="white-space:nowrap"><button class="btn btn-info btn-xs" onclick="invoiceDetail(${s.id},'${kind}')">Detail</button>
+  <button class="btn btn-secondary btn-xs" onclick="invoiceDetail(${s.id},'${kind}',true)">🖨️ Cetak</button></td></tr>`).join('')}</tbody></table>
+ </div></div>`;
+}
+function invoiceDetail(id,kind,print){
+ const s=DB.submissions.find(x=>x.id===id);
+ openModal('Invoice '+(kind==='dapur'?'Dapur':'Mitra')+' — '+s.kode,`
+  <div style="text-align:center;margin-bottom:14px"><div style="font-size:22px;font-weight:800">🍽️ Dapoer<span style="color:#228B22">MBG</span></div>
+  <div class="muted">Invoice ${kind==='dapur'?'penjualan ke dapur':'pembelian dari mitra'} · data dummy</div></div>
+  <dl class="kv"><dt>Kode Permintaan</dt><dd>${s.kode}</dd><dt>Tanggal Pengajuan</dt><dd>${s.tglAjuan}</dd>
+  <dt>Tanggal Digunakan</dt><dd>${s.tglPakai}</dd><dt>Dapur</dt><dd>${esc(s.dapur)}</dd><dt>Menu</dt><dd>${esc(s.menu)}</dd>
+  <dt>PM (besar) / PM (kecil)</dt><dd>${num(s.pmBesar)} / ${num(s.pmKecil)}</dd>
+  <dt>Supplier</dt><dd>${esc(s.supplier)}</dd><dt>Kontak</dt><dd>0800-0000-0000 (dummy)</dd></dl>
+  <table class="table-bordered table-striped"><thead><tr><th>Bahan Baku</th><th>Qty Digunakan</th><th>Satuan</th><th>Harga Satuan</th><th>Subtotal</th></tr></thead>
+  <tbody>${s.items.map(i=>{const h=kind==='dapur'?i.hargaDapur:i.hargaMitra;return `<tr><td>${esc(i.bahan)}</td><td>${num(i.qty)}</td><td>${esc(i.satuan)}</td><td>${rp(h)}</td><td>${rp(i.qty*h)}</td></tr>`;}).join('')}
+  <tr><th colspan="4" class="text-right">TOTAL</th><th>${rp(subTotal(s,kind))}</th></tr></tbody></table>`,
+  `<button class="btn btn-secondary" onclick="closeModal()">Tutup</button>
+   <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Invoice</button>`,true);
+ if(print)toast('Pratinjau invoice dummy — gunakan tombol Cetak Invoice.');
+}
+
+/* ================= LAPORAN ================= */
+function reportFilter(extra=''){
+ return `<div class="card"><div class="card-body"><div class="filterbar">
+  <div><label>Dari</label><input type="date" value="2026-12-01"></div>
+  <div><label>Sampai</label><input type="date" value="2026-12-31"></div>
+  <div><label>Dapur</label><select><option>Semua Dapur</option>${DB.kitchens.map(k=>`<option>${esc(k.nama)}</option>`).join('')}</select></div>
+  ${extra}
+  <button class="btn btn-primary" onclick="toast('Filter diterapkan pada data dummy.')">Filter</button>
+ </div></div></div>`;
+}
+function salesReportPage(kind){
+ const rows=[];DB.submissions.filter(s=>['diproses','selesai'].includes(s.status)).forEach(s=>
+  s.items.forEach(i=>rows.push({s,i,harga:kind==='dapur'?i.hargaDapur:i.hargaMitra})));
+ const total=rows.reduce((a,r)=>a+r.i.qty*r.harga,0);
+ return `<h1>Laporan Penjualan ${kind==='dapur'?'Dapur':'Mitra'}</h1><div class="subtitle"></div>
+ ${reportFilter(`<div><label>Supplier</label><select><option>Semua Supplier</option>${DB.suppliers.map(s=>`<option>${esc(s.nama)}</option>`).join('')}</select></div>
+  <div><label>Bahan Baku</label><select><option>Semua Bahan</option>${DB.materials.map(m=>`<option>${esc(m.nama)}</option>`).join('')}</select></div>`)}
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>No</th><th>Tanggal Pengajuan</th><th>Dapur</th><th>Supplier</th><th>Bahan Baku</th><th>Qty</th><th>Satuan</th><th>PM (besar)</th><th>PM (kecil)</th><th>Harga Satuan</th><th>Subtotal</th></tr></thead>
+ <tbody>${rows.map((r,idx)=>`<tr><td>${idx+1}</td><td>${r.s.tglAjuan}</td><td>${esc(r.s.dapur)}</td><td>${esc(r.s.supplier)}</td>
+  <td>${esc(r.i.bahan)}</td><td>${num(r.i.qty)}</td><td>${esc(r.i.satuan)}</td><td>${num(r.s.pmBesar)}</td><td>${num(r.s.pmKecil)}</td>
+  <td>${rp(r.harga)}</td><td>${rp(r.i.qty*r.harga)}</td></tr>`).join('')}
+ <tr><th colspan="10" class="text-right">TOTAL</th><th>${rp(total)}</th></tr></tbody></table>
+ </div></div>`;
+}
+function selisihPage(){
+ const rows=DB.submissions.filter(s=>['diproses','selesai'].includes(s.status));
+ return `<h1>Total Penjualan &amp; Selisih</h1><div class="subtitle">Perbandingan total invoice dapur vs mitra beserta pembagian selisih 85% / 15%.</div>
+ ${reportFilter()}
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>Kode</th><th>Tanggal Pengajuan</th><th>Tanggal Digunakan</th><th>Dapur</th><th>Total Invoice Dapur</th><th>Total Invoice Mitra</th><th>Selisih</th><th>85%</th><th>15%</th><th>Aksi</th></tr></thead>
+ <tbody>${rows.map(s=>{const d=subTotal(s,'dapur'),m=subTotal(s,'mitra'),sel=d-m;return `<tr><td>${s.kode}</td><td>${s.tglAjuan}</td><td>${s.tglPakai}</td>
+  <td>${esc(s.dapur)}</td><td>${rp(d)}</td><td>${rp(m)}</td><td><b class="t-success">${rp(sel)}</b></td><td>${rp(sel*0.85)}</td><td>${rp(sel*0.15)}</td>
+  <td><button class="btn btn-info btn-xs" onclick="subDetail(${s.id})">Detail</button></td></tr>`;}).join('')}
+ <tr><th colspan="4" class="text-right">TOTAL</th><th>${rp(rows.reduce((a,s)=>a+subTotal(s,'dapur'),0))}</th>
+ <th>${rp(rows.reduce((a,s)=>a+subTotal(s,'mitra'),0))}</th>
+ <th>${rp(rows.reduce((a,s)=>a+subTotal(s,'dapur')-subTotal(s,'mitra'),0))}</th><th colspan="3"></th></tr></tbody></table>
+ </div></div>`;
+}
+function profitPage(){
+ const rows=[];DB.submissions.filter(s=>['diproses','selesai'].includes(s.status)).forEach(s=>
+  s.items.forEach(i=>rows.push({s,i})));
+ return `<h1>Laporan Selisih</h1><div class="subtitle">Selisih harga dapur vs harga mitra per bahan baku.</div>
+ ${reportFilter(`<div><label>Supplier</label><select><option>Semua Supplier</option>${DB.suppliers.map(s=>`<option>${esc(s.nama)}</option>`).join('')}</select></div>`)}
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>No</th><th>Tanggal Pengajuan</th><th>Dapur</th><th>Supplier</th><th>Bahan Baku</th><th>Satuan</th><th>PM (besar)</th><th>PM (kecil)</th><th>Harga Dapur</th><th>Harga Mitra</th><th>Selisih</th></tr></thead>
+ <tbody>${rows.map((r,idx)=>`<tr><td>${idx+1}</td><td>${r.s.tglAjuan}</td><td>${esc(r.s.dapur)}</td><td>${esc(r.s.supplier)}</td>
+  <td>${esc(r.i.bahan)}</td><td>${esc(r.i.satuan)}</td><td>${num(r.s.pmBesar)}</td><td>${num(r.s.pmKecil)}</td>
+  <td>${rp(r.i.hargaDapur)}</td><td>${rp(r.i.hargaMitra)}</td><td><b class="t-success">${rp((r.i.hargaDapur-r.i.hargaMitra)*r.i.qty)}</b></td></tr>`).join('')}</tbody></table>
+ </div></div>`;
+}
+function lapOpPage(){
+ const rows=[];DB.opSubmissions.filter(s=>['diproses','selesai'].includes(s.status)).forEach(s=>
+  s.items.forEach(i=>rows.push({s,i})));
+ const total=rows.reduce((a,r)=>a+r.i.qty*r.i.harga,0);
+ return `<h1>Laporan Pembelian Operasional</h1><div class="subtitle"></div>
+ ${reportFilter(`<div><label>Supplier</label><select><option>Semua Supplier</option>${DB.suppliers.map(s=>`<option>${esc(s.nama)}</option>`).join('')}</select></div>`)}
+ <div class="toolbar"><button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button></div>
+ <div class="card"><div class="card-body">
+ <table class="table-bordered table-striped"><thead><tr><th>No</th><th>Tanggal</th><th>Kode Pengajuan</th><th>Dapur</th><th>Supplier</th><th>Nama Barang</th><th>Keterangan</th><th>Jumlah</th><th>Harga Satuan</th><th>Subtotal</th></tr></thead>
+ <tbody>${rows.map((r,idx)=>`<tr><td>${idx+1}</td><td>${r.s.tanggal}</td><td>${r.s.kode}</td><td>${esc(r.s.dapur)}</td><td>${esc(r.s.supplier)}</td>
+  <td>${esc(r.i.barang)}</td><td>${esc(r.i.ket)}</td><td>${num(r.i.qty)}</td><td>${rp(r.i.harga)}</td><td>${rp(r.i.qty*r.i.harga)}</td></tr>`).join('')}
+ <tr><th colspan="9" class="text-right">TOTAL</th><th>${rp(total)}</th></tr></tbody></table>
+ </div></div>`;
+}
+
+/* ================= ROUTER ================= */
+const PAGES={
+ dashboard:dashboardPage,
+ bahan:()=>crudPage('bahan'),satuan:()=>crudPage('satuan'),'nama-menu':()=>crudPage('nama-menu'),
+ dapur:()=>crudPage('dapur'),region:()=>crudPage('region'),operational:()=>crudPage('operational'),
+ supplier:()=>crudPage('supplier'),bank:()=>crudPage('bank'),user:()=>crudPage('user'),role:()=>crudPage('role'),
+ racik:racikPage,pengajuan:pengajuanPage,persetujuan:persetujuanPage,
+ 'pengajuan-op':()=>opPage(false),'approval-op':()=>opPage(true),beli:beliPage,
+ 'invoice-dapur':()=>invoicePage('dapur'),'invoice-mitra':()=>invoicePage('mitra'),
+ 'lap-dapur':()=>salesReportPage('dapur'),'lap-mitra':()=>salesReportPage('mitra'),
+ 'lap-selisih':selisihPage,'lap-profit':profitPage,'lap-op':lapOpPage
+};
+renderLogin();
+</script>
+</body>
+</html>

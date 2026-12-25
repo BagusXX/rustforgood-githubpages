@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monev — Demo Statis</title>
+<style>
+:root{--p50:#fff5eb;--p100:#ffe4cc;--p500:#ff8833;--p600:#ff4f00;--p700:#e64600;--ink:#111827;--mut:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f9fafb;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+/* strip demo */
+.demo-strip{position:sticky;top:0;z-index:80;height:34px;background:#111827;color:#f9fafb;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:12.5px}
+.demo-strip b{color:#ffb380}.demo-strip a{color:#e5e7eb;text-decoration:underline;text-underline-offset:2px}
+.demo-strip .sp{flex:1}
+/* login */
+.login-wrap{min-height:calc(100vh - 34px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff5eb,#f9fafb 55%,#ffe4cc);padding:24px}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--p500),var(--p600));color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(255,79,0,.35)}
+.login-logo span{font-size:26px;font-weight:800}
+.login-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(17,24,39,.10);padding:30px}
+.login-card h1{font-size:20px;margin-bottom:4px}.login-card .sub{font-size:13px;color:var(--mut);margin-bottom:20px}
+.field{margin-bottom:16px}.field label{display:block;font-size:14px;font-weight:500;color:#374151;margin-bottom:6px}
+.input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:14px}
+.input:focus{outline:none;border-color:var(--p500);box-shadow:0 0 0 3px rgba(255,136,51,.25)}
+textarea.input{resize:vertical;min-height:76px}
+.remember{display:flex;align-items:center;gap:8px;font-size:14px;color:#4b5563;margin:4px 0 18px}
+.remember input{accent-color:var(--p600);width:16px;height:16px}
+.login-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.link{font-size:14px;color:#4b5563;text-decoration:underline;text-underline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--p500),var(--p600));box-shadow:0 4px 12px rgba(255,79,0,.3);transition:.15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.green{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 12px rgba(22,163,74,.3)}
+.btn.amber{background:linear-gradient(90deg,#ca8a04,#d97706);box-shadow:0 4px 12px rgba(217,119,6,.3)}
+.btn.blue{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.btn.ghost{background:#fff;color:#374151;border:1px solid #d1d5db;box-shadow:none}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:7px}
+.demo-note{margin-top:16px;font-size:12px;color:var(--mut);text-align:center;max-width:420px}
+/* layout */
+.shell{display:none}.shell.on{display:flex}
+.sidebar{position:sticky;top:34px;height:calc(100vh - 34px);width:256px;flex:none;background:linear-gradient(180deg,#fff,#f9fafb);border-right:1px solid var(--line);box-shadow:0 10px 30px rgba(17,24,39,.08);display:flex;flex-direction:column;z-index:50;transition:width .3s,transform .3s}
+.sidebar.collapsed{width:80px}
+.sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sb-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;white-space:nowrap}
+.sb-brand .logo-mark{width:36px;height:36px;font-size:20px;border-radius:10px}
+.sidebar.collapsed .sb-brand span,.sidebar.collapsed .nav-label,.sidebar.collapsed .sb-section h3,.sidebar.collapsed .sb-user .who{display:none}
+.icon-btn{padding:8px;border-radius:8px;color:#6b7280}.icon-btn:hover{background:#f3f4f6;color:#111827}
+.sb-nav{flex:1;overflow-y:auto;padding:4px 12px 12px;scrollbar-width:none}.sb-nav::-webkit-scrollbar{display:none}
+.nav-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;font-size:14px;font-weight:500;color:#374151;border-radius:8px;margin-bottom:4px;transition:.15s;white-space:nowrap}
+.nav-link svg{width:20px;height:20px;flex:none}
+.nav-link:hover{color:var(--p700);background:var(--p50)}
+.nav-link.active{font-weight:600;color:#fff;background:linear-gradient(90deg,var(--p600),var(--p700));box-shadow:0 4px 12px rgba(255,79,0,.35)}
+.sb-section{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+.sb-section h3{padding:0 16px;margin-bottom:12px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap}
+.sb-user{border-top:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;flex:none;border-radius:999px;background:linear-gradient(135deg,var(--p500),var(--p600));color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(255,79,0,.35)}
+.sb-user .who{min-width:0}.sb-user .who small{display:block;color:var(--mut);font-size:11px}
+.sb-user .who b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overlay{display:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(17,24,39,.05);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:relative;z-index:40}
+.burger{display:none}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px}
+.user-chip:hover{background:#f9fafb}.user-chip b{font-size:14px;font-weight:500}
+.dropdown{position:absolute;right:24px;top:60px;width:200px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 36px rgba(17,24,39,.14);padding:6px;display:none;z-index:60}
+.dropdown.on{display:block}
+.dropdown button{display:block;width:100%;text-align:left;padding:9px 12px;font-size:14px;color:#374151;border-radius:7px}
+.dropdown button:hover{background:#f3f4f6}
+.page-head{background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.06);border-bottom:1px solid var(--line)}
+.page-head .inner{max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head h2{font-size:24px;font-weight:800;line-height:1.2}
+.page-head h2.grad{font-size:30px;background:linear-gradient(90deg,var(--p600),var(--p600));-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-head p{font-size:14px;color:var(--mut);margin-top:4px}
+.head-badge{padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.head-badge.yellow{background:#fef9c3;color:#a16207}.head-badge.blue{background:#dbeafe;color:#1d4ed8}
+.content{flex:1;background:linear-gradient(135deg,#f9fafb,#f3f4f6);padding:32px 0 48px}
+.content.home-bg{background:linear-gradient(135deg,var(--p50),var(--p50),var(--p100))}
+.wrap{max-width:1152px;margin:0 auto;padding:0 32px}
+.wrap.wide{max-width:1280px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 8px 22px rgba(17,24,39,.07);padding:24px;margin-bottom:24px}
+.card h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.card .desc{font-size:14px;color:var(--mut)}
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
+.stat{border-radius:14px;border:2px solid;color:#fff;padding:24px;box-shadow:0 12px 26px rgba(17,24,39,.16);transition:.2s}
+.stat:hover{transform:scale(1.04);box-shadow:0 20px 40px rgba(17,24,39,.22)}
+.stat .lbl{font-size:14px;font-weight:500;opacity:.92}
+.stat .num{font-size:32px;font-weight:800;margin-top:8px}
+.stat .sub{font-size:12px;opacity:.9;margin-top:8px}
+.stat.green{background:linear-gradient(135deg,#22c55e,#059669);border-color:#4ade80}
+.stat.purple{background:linear-gradient(135deg,#a855f7,#7c3aed);border-color:#c084fc}
+.stat.orange{background:linear-gradient(135deg,#f97316,#dc2626);border-color:#fb923c}
+/* map */
+.map-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 22px 44px rgba(17,24,39,.16);border:2px solid #e9d5ff;margin-bottom:24px}
+.map-head{padding:28px;background:linear-gradient(90deg,#0f172a,#581c87,#0f172a);border-bottom:4px solid #a855f7}
+.map-head h3{font-size:24px;font-weight:800;background:linear-gradient(90deg,#d8b4fe,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.map-head p{font-size:14px;color:#e9d5ff;margin-top:8px;font-weight:600}
+.map-body{padding:28px;background:linear-gradient(135deg,#f9fafb,var(--p50))}
+.map-frame{border-radius:14px;overflow:hidden;border:4px solid #d8b4fe;box-shadow:0 18px 36px rgba(17,24,39,.18);background:#eef6ee}
+.map-frame svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+/* forms & tables */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.toolbar .field{margin:0;min-width:180px}
+.search{max-width:320px;width:100%}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{background:#f9fafb;text-align:left;font-size:12.5px;font-weight:700;color:#374151;padding:12px 14px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+tr:hover td{background:#fffaf4}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.blue{background:#dbeafe;color:#1d4ed8}.badge.amber{background:#fef3c7;color:#b45309}
+.badge.green{background:#dcfce7;color:#15803d}.badge.red{background:#fee2e2;color:#b91c1c}
+.badge.purple{background:#f3e8ff;color:#7e22ce}.badge.gray{background:#f3f4f6;color:#4b5563}
+.badge.orange{background:var(--p100);color:var(--p700)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;padding:44px 20px;color:var(--mut)}
+.empty .big{font-size:44px;margin-bottom:10px}
+.empty h4{color:#374151;font-size:17px;margin-bottom:6px}
+/* rapat questions */
+.q{border:1.5px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;background:#fff}
+.q h4{font-size:15px;margin-bottom:12px}
+.radio-row{display:flex;gap:10px;margin-bottom:12px}
+.radio-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1.5px solid #d1d5db;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.radio-pill input{accent-color:#16a34a}
+.radio-pill.yes.on{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.radio-pill.no.on{background:#fee2e2;border-color:#f87171;color:#7f1d1d}
+.q textarea{display:none}.q textarea.on{display:block}
+/* kegiatan cards */
+.keg{border:2px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;background:#fff;transition:.15s}
+.keg:hover{border-color:#fdba74;box-shadow:0 10px 24px rgba(255,79,0,.10)}
+.keg-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.keg h4{font-size:17px;margin:8px 0 4px}
+.keg .meta{font-size:13.5px;color:#4b5563;line-height:1.75}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.photo{position:relative;width:104px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:999px;background:rgba(17,24,39,.75);color:#fff;font-size:13px;line-height:1}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info-card{border-radius:14px;padding:22px;border:2px solid}
+.info-card.blue{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#93c5fd}
+.info-card.amber{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d}
+.info-card h3{font-size:16px;margin-bottom:12px}
+.info-card ol,.info-card ul{padding-left:20px;font-size:14px;line-height:1.9;color:#374151}
+/* chart */
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 52px;align-items:center;gap:12px;font-size:13.5px}
+.bar-track{height:20px;background:#f3f4f6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .5s}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.mini{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 6px 16px rgba(17,24,39,.06)}
+.mini .lbl{font-size:13px;color:var(--mut);font-weight:600}.mini .num{font-size:26px;font-weight:800;margin-top:6px}
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;background:rgba(17,24,39,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:34px 16px;overflow-y:auto}
+.modal-bg.on{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:640px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.3);animation:pop .25s cubic-bezier(.34,1.56,.64,1)}
+.modal.wide{max-width:780px}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.modal-head h3{font-size:20px;font-weight:800}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;font-size:14px}
+.detail-grid .k{color:var(--mut);font-size:12.5px;font-weight:700;margin-bottom:3px}
+.toast{position:fixed;top:48px;right:18px;z-index:120;background:linear-gradient(90deg,#f0fdf4,#ecfdf5);border-left:5px solid #22c55e;color:#166534;border-radius:10px;padding:14px 18px;box-shadow:0 16px 36px rgba(17,24,39,.2);font-size:14px;font-weight:600;display:none;max-width:min(92vw,420px)}
+.toast.on{display:block;animation:pop .25s}
+.count-note{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:1023px){
+ .sidebar{position:fixed;left:0;top:34px;transform:translateX(-105%)}
+ .sidebar.open{transform:none}
+ .overlay{display:none;position:fixed;inset:34px 0 0;background:rgba(0,0,0,.5);z-index:45}
+ .overlay.on{display:block}
+ .burger{display:block}
+ .stats,.mini-stats{grid-template-columns:1fr}
+ .grid2,.grid3,.info-grid,.detail-grid{grid-template-columns:1fr}
+ .wrap,.page-head .inner{padding-left:18px;padding-right:18px}
+ .bar-row{grid-template-columns:110px 1fr 44px}
+ .user-chip b{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-strip"><span>🧪 <b>Demo statis</b> — data dummy, tanpa backend</span><span class="sp"></span><a href="../">← Portofolio</a><a href="../demo-lapakemane/">Demo Lapakemane</a></div>
+
+<!-- LOGIN -->
+<section id="loginView" class="login-wrap">
+  <div class="login-logo"><div class="logo-mark">M</div><span>Monev</span></div>
+  <form class="login-card" id="loginForm">
+    <h1>Selamat datang</h1>
+    <p class="sub">Sistem Monitoring &amp; Evaluasi Kegiatan — masuk untuk melanjutkan.</p>
+    <div class="field"><label for="loginEmail">Email</label><input class="input" id="loginEmail" type="email" value="pengguna@demo.id" required autocomplete="username"></div>
+    <div class="field"><label for="loginPass">Password</label><input class="input" id="loginPass" type="password" value="demo-saja" required autocomplete="current-password"></div>
+    <label class="remember"><input type="checkbox" checked> Remember me</label>
+    <div class="login-foot">
+      <button type="button" class="link" data-act="forgot">Forgot your password?</button>
+      <button class="btn" type="submit">Log in</button>
+    </div>
+  </form>
+  <p class="demo-note">Demo statis: tombol Log in langsung masuk ke dashboard. Password tidak disimpan dan tidak dikirim ke mana pun.</p>
+</section>
+
+<!-- APP -->
+<div id="appView" class="shell">
+  <div class="overlay" id="overlay" data-act="close-sidebar"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <a class="sb-brand" href="#" data-nav="home"><span class="logo-mark">M</span><span>Monev</span></a>
+      <button class="icon-btn" data-act="collapse" title="Ciutkan sidebar" aria-label="Ciutkan sidebar">‹</button>
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-user">
+      <div class="avatar">P</div>
+      <div class="who"><small>Logged in as:</small><b>Pengguna Demo</b></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn burger" data-act="open-sidebar" aria-label="Buka menu">☰</button>
+      <span></span>
+      <button class="user-chip" data-act="user-menu"><span class="avatar">P</span><b>Pengguna Demo</b><span style="color:#6b7280">▾</span></button>
+      <div class="dropdown" id="userDropdown">
+        <button data-nav="profile">Profile</button>
+        <button data-act="logout">Log Out</button>
+      </div>
+    </div>
+    <div id="page"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const now=new Date(), Y=now.getFullYear(), Mo=now.getMonth();
+const ym=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
+const curYM=ym(Y,Mo), prevYM=ym(Mo?Y:Y-1,Mo?Mo-1:11);
+const dstr=(base,day,h=9,min=0)=>{const d=new Date(base);d.setDate(day);d.setHours(h,min,0,0);
+  const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
+const fmtDT=v=>{if(!v)return'-';const d=new Date(v);return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.')+' WIB'};
+const fmtD=v=>{if(!v)return'-';return new Date(v+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};
+const monthLabel=v=>{const[y,m]=v.split('-');return new Date(y,m-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'})};
+let seq=100;
+const TEMA=['🎓 Kaderisasi','🏢 Strukturisasi','⭐ Citra Organisasi'];
+const temaBadge=t=>t.includes('Kaderisasi')?'purple':t.includes('Strukturisasi')?'blue':'orange';
+const RAPAT_Q=[
+ 'Apakah ada rapat pimpinan wilayah/daerah?',
+ 'Apakah ada rapat pimpinan inti?',
+ 'Apakah ada rapat pengurus harian wilayah/daerah?',
+ 'Apakah ada rapat internal bidang atau lintas bidang (cluster)?',
+ 'Apakah ada rapat dapil/cabang?',
+ 'Apakah ada rapat dengan fraksi?'];
+let daerah=[
+ {id:1,kode:'01',nama:'Provinsi Contoh'},
+ {id:2,kode:'01.01',nama:'Kota Contoh A'},
+ {id:3,kode:'01.02',nama:'Kabupaten Contoh B'},
+ {id:4,kode:'01.03',nama:'Kota Contoh C'},
+ {id:5,kode:'01.04',nama:'Kabupaten Contoh D'},
+ {id:6,kode:'01.05',nama:'Kabupaten Contoh E'}];
+const daerahNama=id=>(daerah.find(d=>d.id===+id)||{}).nama||'-';
+let users=[
+ {id:1,nama:'Pengguna Demo',email:'pengguna@demo.id',daerah_id:1,status:'disetujui'},
+ {id:2,nama:'Admin Wilayah Contoh',email:'admin.wilayah@demo.id',daerah_id:2,status:'disetujui'},
+ {id:3,nama:'Operator Contoh A',email:'operator.a@demo.id',daerah_id:3,status:'disetujui'},
+ {id:4,nama:'Operator Contoh B',email:'operator.b@demo.id',daerah_id:4,status:'menunggu'},
+ {id:5,nama:'Pengurus Contoh C',email:'pengurus.c@demo.id',daerah_id:5,status:'menunggu'},
+ {id:6,nama:'Relawan Contoh D',email:'relawan.d@demo.id',daerah_id:6,status:'disetujui'}];
+const mkKeg=(id,tema,bidang,nama,day,day2,pelaksana,peserta,anggaran,status,daerah_id,ket)=>({
+ id,tema,bidang,nama,mulai:dstr(now,day,9),selesai:dstr(now,day2,12),pelaksana,peserta,anggaran,status,daerah_id,
+ keterangan:ket||'',user:'Pengguna Demo',photos:[],bulan:curYM});
+let kegiatan=[
+ mkKeg(1,TEMA[0],'Bidang Kaderisasi','Pelatihan Dasar Kepemimpinan Angkatan Contoh',3,3,'Tim Pelaksana Contoh',85,7500000,'terealisasi',2,'Kegiatan berjalan lancar, peserta antusias.'),
+ mkKeg(2,TEMA[1],'Bidang Organisasi','Konsolidasi Struktur Cabang Contoh',6,6,'Pengurus Contoh A',42,3200000,'terealisasi',3,'Dihadiri perwakilan tiap cabang contoh.'),
+ mkKeg(3,TEMA[2],'Bidang Humas','Bakti Sosial & Layanan Kesehatan Gratis Contoh',10,10,'Tim Humas Contoh',210,12000000,'siap',4,'Menyiapkan tenda, konsumsi, dan publikasi.'),
+ mkKeg(4,TEMA[0],'Bidang Kaderisasi','Sekolah Kepemimpinan Muda Contoh',14,15,'Tim Pelaksana Contoh',60,9800000,'siap',5,'Dua hari, pemateri dari internal organisasi contoh.'),
+ mkKeg(5,TEMA[1],'Bidang Organisasi','Rapat Kerja Tahunan Wilayah Contoh',18,18,'Pengurus Contoh B',35,5000000,'rencana',1,'Menunggu konfirmasi tempat.'),
+ mkKeg(6,TEMA[2],'Bidang Media','Pelatihan Konten Media Sosial Contoh',21,21,'Tim Media Contoh',48,2750000,'rencana',6,'Peserta membawa laptop masing-masing.'),
+ mkKeg(7,TEMA[0],'Bidang Kaderisasi','Mentoring Kelompok Kecil Contoh',8,8,'Mentor Contoh',24,900000,'terealisasi',6,'Sesi mentoring rutin bulanan.'),
+ mkKeg(8,TEMA[1],'Bidang Organisasi','Pembekalan Pengurus Baru Contoh',25,25,'Pengurus Contoh A',30,1800000,'rencana',2,'')];
+const mkRapat=(id,day,daerah_id,answers)=>({id,bulan:curYM,tanggal:dstr(now,day).slice(0,10),waktu:'19.30',
+ user:'Pengguna Demo',daerah_id,answers});
+let rapat=[
+ mkRapat(1,2,2,[['iya','Rapat pimpinan membahas agenda bulan berjalan dan evaluasi program contoh.'],['iya','Koordinasi pimpinan inti terkait jadwal kegiatan contoh.'],['tidak',''],['iya','Rapat internal bidang kaderisasi membahas kurikulum pelatihan contoh.'],['tidak',''],['tidak','']]),
+ mkRapat(2,9,3,[['tidak',''],['iya','Pimpinan inti membahas kesiapan konsolidasi cabang contoh.'],['iya','Pengurus harian mengecek laporan kegiatan dan anggaran contoh.'],['tidak',''],['iya','Rapat dapil membahas pemetaan wilayah contoh.'],['tidak','']]),
+ mkRapat(3,16,4,[['iya','Rapat pimpinan wilayah menetapkan prioritas program contoh triwulan.'],['tidak',''],['iya','Pengurus harian membahas persiapan bakti sosial contoh.'],['iya','Lintas bidang menyelaraskan jadwal publikasi contoh.'],['tidak',''],['iya','Silaturahmi dan koordinasi program bersama fraksi contoh.']])];
+let view='home';
+let filters={realisasiBulan:curYM,lapKegBulan:curYM,lapKegDaerah:'',lapRapatBulan:curYM,lapRapatDaerah:'',
+ qRencana:'',temaRencana:'',qDaerah:'',qUsers:''};
+const NAV=[
+ {v:'home',label:'Home',icon:'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10'},
+ {v:'users',label:'User Management',icon:'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 015-3.87m6-1.13a4 4 0 10-4-4m4 4a4 4 0 01-4-4m4 4v.01'},
+ {v:'rapat',label:'Monitoring Rapat',icon:'M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'},
+ {section:'📋 Kegiatan'},
+ {v:'rencana',label:'📝 Rencana Kegiatan',icon:'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.4-9.4a2 2 0 112.8 2.8L12 15l-4 1 1-4 9.4-9.4z'},
+ {v:'realisasi',label:'🚀 Realisasi Kegiatan',icon:'M5 3l14 9-14 9V3z'},
+ {section:'📍 Daerah'},
+ {v:'daerah',label:'Manajemen Daerah',icon:'M9 20l-6-3V4l6 3m0 13l6-3m-6 3V7m6 10l6 3V7l-6-3m0 13V4M9 7L3 4m6 3l6-3'},
+ {section:'📊 Laporan'},
+ {v:'lap-rapat',label:'Laporan Rapat',icon:'M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z'},
+ {v:'lap-kegiatan',label:'Laporan Kegiatan',icon:'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6a1 1 0 01.7.3l5.4 5.4a1 1 0 01.3.7V19a2 2 0 01-2 2z'}];
+function renderNav(){
+ $('#sbNav').innerHTML=NAV.map(n=>n.section
+  ?`<div class="sb-section"><h3>${n.section}</h3></div>`
+  :`<button class="nav-link ${view===n.v?'active':''}" data-nav="${n.v}" title="${esc(n.label)}">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${n.icon}"/></svg>
+      <span class="nav-label">${esc(n.label)}</span></button>`).join('');
+}
+function head(title,sub,badge,grad){
+ return `<header class="page-head"><div class="inner"><div>
+   <h2 class="${grad?'grad':''}">${title}</h2><p>${sub}</p></div>${badge||''}</div></header>`;
+}
+function toast(msg){
+ const t=$('#toast');t.innerHTML='✅ '+esc(msg);t.classList.add('on');
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3400);
+}
+function openModal(html,wide){
+ const b=$('#modalBox');b.className='modal'+(wide?' wide':'');b.innerHTML=html;
+ $('#modalBg').classList.add('on');
+}
+function closeModal(){$('#modalBg').classList.remove('on');$('#modalBox').innerHTML=''}
+function confirmModal(title,body,okLabel,onOk,danger){
+ openModal(`<div class="modal-head"><h3>${title}</h3><button class="icon-btn" data-act="close-modal">✕</button></div>
+  <p style="font-size:14.5px;color:#374151;line-height:1.7">${body}</p>
+  <div class="modal-foot"><button class="btn ghost" data-act="close-modal">Batal</button>
+  <button class="btn ${danger?'danger':'green'}" id="confirmOk">${okLabel}</button></div>`);
+ $('#confirmOk').onclick=()=>{closeModal();onOk()};
+}
+const statusBadge=s=>s==='terealisasi'?'<span class="badge green">✓ Terealisasi</span>'
+ :s==='siap'?'<span class="badge amber">🚀 Siap Direalisasi</span>':'<span class="badge blue">📝 Rencana</span>';
+function bars(rows){
+ const max=Math.max(1,...rows.map(r=>r[1]));
+ const colors=['#ff4f00','#a855f7','#22c55e','#3b82f6','#eab308','#ec4899'];
+ return `<div class="bars">${rows.map((r,i)=>`<div class="bar-row"><span>${esc(r[0])}</span>
+  <div class="bar-track"><div class="bar-fill" style="width:${Math.round(r[1]/max*100)}%;background:${colors[i%6]}"></div></div>
+  <b>${r[2]??r[1]}</b></div>`).join('')}</div>`;
+}
+/* ============ HOME ============ */
+function mapSVG(){
+ const regions=[
+  {n:'Kota Contoh A',x:120,y:120,c:'#bbf7d0',d:'M40 70 L190 55 L215 130 L150 185 L55 170 Z'},
+  {n:'Kab. Contoh B',x:300,y:95,c:'#ddd6fe',d:'M190 55 L360 40 L395 120 L300 165 L215 130 Z'},
+  {n:'Kota Contoh C',x:500,y:110,c:'#fed7aa',d:'M360 40 L545 55 L575 140 L460 175 L395 120 Z'},
+  {n:'Kab. Contoh D',x:210,y:240,c:'#bfdbfe',d:'M55 170 L150 185 L300 165 L320 255 L190 300 L70 265 Z'},
+  {n:'Kab. Contoh E',x:440,y:245,c:'#fbcfe8',d:'M300 165 L460 175 L575 140 L600 240 L470 305 L320 255 Z'},
+  {n:'Provinsi Contoh',x:330,y:330,c:'#fef08a',d:'M70 265 L190 300 L320 255 L470 305 L600 240 L615 330 L420 375 L180 370 L60 330 Z'}];
+ return `<svg viewBox="0 0 660 400" role="img" aria-label="Peta ilustrasi wilayah contoh">
+  <rect width="660" height="400" fill="#eef6ee"/>
+  ${Array.from({length:13},(_,i)=>`<line x1="${i*55}" y1="0" x2="${i*55}" y2="400" stroke="#d7e8d7"/>`).join('')}
+  ${Array.from({length:8},(_,i)=>`<line x1="0" y1="${i*55}" x2="660" y2="${i*55}" stroke="#d7e8d7"/>`).join('')}
+  ${regions.map(r=>`<path d="${r.d}" fill="${r.c}" stroke="#fff" stroke-width="3" opacity=".92"><title>${r.n} (ilustrasi dummy)</title></path>
+   <circle cx="${r.x}" cy="${r.y}" r="7" fill="#ff4f00" stroke="#fff" stroke-width="2.5"/>
+   <text x="${r.x}" y="${r.y-14}" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">${r.n}</text>`).join('')}
+  <text x="646" y="388" text-anchor="end" font-size="11" fill="#6b7280">Ilustrasi peta dummy — bukan peta asli</text></svg>`;
+}
+function homeView(){
+ const kegBulan=kegiatan.filter(k=>k.bulan===curYM).length;
+ const perTema=TEMA.map(t=>[t.replace(/^\S+ /,''),kegiatan.filter(k=>k.tema===t).length]);
+ return head('📊 Dashboard Sistem','Selamat datang di sistem manajemen wilayah Provinsi Contoh','',true)+`
+ <div class="content home-bg"><div class="wrap wide">
+  <div class="stats">
+   <div class="stat green"><p class="lbl">🏘️ Total Kecamatan</p><p class="num">128</p><p class="sub">Jumlah kecamatan di Provinsi Contoh (dummy)</p></div>
+   <div class="stat purple"><p class="lbl">📍 Total Kelurahan</p><p class="num">1.240</p><p class="sub">Jumlah kelurahan di Provinsi Contoh (dummy)</p></div>
+   <div class="stat orange"><p class="lbl">📊 Total Kegiatan (Bulan Ini)</p><p class="num">${kegBulan}</p><p class="sub">Data kegiatan untuk bulan berjalan (${monthLabel(curYM)})</p></div>
+  </div>
+  <section class="map-card">
+   <div class="map-head"><h3>🗺️ Peta Provinsi Contoh</h3><p>Visualisasi wilayah administrasi seluruh Provinsi Contoh</p></div>
+   <div class="map-body"><div class="map-frame">${mapSVG()}</div>
+    <div class="legend">${daerah.map(d=>`<span>📍 ${esc(d.nama)}</span>`).join('')}</div></div>
+  </section>
+  <section class="card"><h3>📈 Kegiatan per Tema Utama</h3><p class="desc">Ringkasan dummy dari data rencana &amp; realisasi bulan ini.</p>${bars(perTema)}</section>
+ </div></div>`;
+}
+/* ============ MONITORING RAPAT ============ */
+function rapatView(){
+ const rows=[...rapat].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+ return head('📊 Monitoring Aktivitas Rapat','Formulir pemantauan dan pencatatan rapat',
+  '<span class="head-badge yellow">📋 Formulir Rapat</span>')+`
+ <div class="content"><div class="wrap">
+  <form id="rapatForm">
+   <section class="card"><h3>⏰ Informasi Waktu Rapat</h3><p class="desc" style="margin-bottom:18px">Isi bulan, tanggal, dan waktu pelaksanaan rapat.</p>
+    <div class="grid3">
+     <div class="field"><label>📅 Bulan *</label><input class="input" type="month" id="rBulan" value="${curYM}" required></div>
+     <div class="field"><label>📆 Tanggal *</label><input class="input" type="date" id="rTanggal" value="${dstr(now,now.getDate()).slice(0,10)}" required></div>
+     <div class="field"><label>🕐 Waktu *</label><input class="input" type="time" id="rWaktu" value="19.30" required></div>
+    </div>
+    <div class="field" style="max-width:340px"><label>🏷️ Daerah</label>
+     <select class="input" id="rDaerah">${daerah.map(d=>`<option value="${d.id}">${esc(d.nama)}</option>`).join('')}</select></div>
+   </section>
+   <section class="card"><h3>📝 Rangkuman Agenda Rapat</h3><p class="desc" style="margin-bottom:18px">Jawab tiap pertanyaan; uraian muncul bila jawaban “Iya”.</p>
+    ${RAPAT_Q.map((q,i)=>`<div class="q"><h4>${i+1}. ${['🏢','👔','👥','🏛️','🏛️','🏛️'][i]} ${q}</h4>
+      <div class="radio-row">
+       <label class="radio-pill yes"><input type="radio" name="rq${i}" value="iya"> ✅ Iya</label>
+       <label class="radio-pill no"><input type="radio" name="rq${i}" value="tidak" checked> ❌ Tidak</label>
+      </div>
+      <label style="font-size:13.5px;font-weight:600;color:#374151">💬 Jelaskan detail rapat:</label>
+      <textarea class="input" id="ru${i}" placeholder="Uraian rapat..." style="margin-top:6px"></textarea></div>`).join('')}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+     <button class="btn green" type="submit">✅ Simpan</button>
+     <button class="btn ghost" type="button" data-nav="lap-rapat">📊 Lihat Laporan</button>
+    </div>
+   </section>
+  </form>
+  <section class="card"><h3>🗂️ Rapat Tercatat (Dummy)</h3><p class="desc" style="margin-bottom:16px">${rows.length} catatan rapat contoh.</p>
+   <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Waktu</th><th>Daerah</th><th>Pengisi</th><th>Rapat “Iya”</th><th>Aksi</th></tr></thead>
+   <tbody>${rows.map(r=>`<tr><td>${fmtD(r.tanggal)}</td><td>${esc(r.waktu)} WIB</td><td>${esc(daerahNama(r.daerah_id))}</td>
+    <td>${esc(r.user)}</td><td><span class="badge green">${r.answers.filter(a=>a[0]==='iya').length} dari 6</span></td>
+    <td><div class="actions"><button class="btn blue sm" data-act="rapat-detail" data-id="${r.id}">📄 Detail</button>
+    <button class="btn danger sm" data-act="rapat-del" data-id="${r.id}">🗑️ Hapus</button></div></td></tr>`).join('')
+    ||'<tr><td colspan="6"><div class="empty"><div class="big">📭</div><h4>Belum ada catatan rapat</h4></div></td></tr>'}
+   </tbody></table></div>
+  </section>
+ </div></div>`;
+}
+function rapatDetail(id){
+ const r=rapat.find(x=>x.id===id);if(!r)return;
+ openModal(`<div class="modal-head"><h3>📄 Detail Uraian Rapat</h3><button class="icon-btn" data-act="close-modal">✕</button></div>
+  <div class="detail-grid" style="margin-bottom:18px">
+   <div><div class="k">Nama User</div>${esc(r.user)}</div>
+   <div><div class="k">Daerah</div>${esc(daerahNama(r.daerah_id))}</div>
+   <div><div class="k">Tanggal</div>${fmtD(r.tanggal)}</div>
+   <div><div class="k">Waktu</div>${esc(r.waktu)} WIB</div></div>
+  ${RAPAT_Q.map((q,i)=>{const[a,u]=r.answers[i];return `<div class="q" style="margin-bottom:10px">
+    <h4 style="margin-bottom:6px">❓ ${i+1}. ${q}</h4>
+    <span class="badge ${a==='iya'?'green':'gray'}">${a==='iya'?'✅ Iya':'❌ Tidak'}</span>
+    ${a==='iya'&&u?`<p style="font-size:14px;color:#374151;margin-top:10px;line-height:1.7">${esc(u)}</p>`:''}</div>`}).join('')}
+  <div class="modal-foot"><button class="btn ghost" data-act="close-modal">Tutup</button></div>`,true);
+}
+/* ============ RENCANA KEGIATAN ============ */
+function kegFormFields(k={}){
+ return `<div class="grid2">
+  <div class="field"><label>📌 Tema Utama *</label><select class="input" name="tema" required>
+   <option value="">-- Pilih tema --</option>${TEMA.map(t=>`<option ${k.tema===t?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="field"><label>🏛️ Bidang *</label><input class="input" name="bidang" required value="${esc(k.bidang||'')}" placeholder="Contoh: Bidang Organisasi (bisa lebih dari 1 bidang)"></div>
+  <div class="field"><label>📆 Tanggal &amp; Waktu Mulai *</label><input class="input" type="datetime-local" name="mulai" required value="${esc(k.mulai||dstr(now,now.getDate(),9))}"></div>
+  <div class="field"><label>⌛ Tanggal &amp; Waktu Selesai *</label><input class="input" type="datetime-local" name="selesai" required value="${esc(k.selesai||dstr(now,now.getDate(),12))}"></div>
+  <div class="field"><label>🎯 Nama Kegiatan *</label><input class="input" name="nama" required value="${esc(k.nama||'')}" placeholder="Contoh: Pelatihan Kepemimpinan Contoh"></div>
+  <div class="field"><label>👤 Pelaksana *</label><input class="input" name="pelaksana" required value="${esc(k.pelaksana||'')}" placeholder="Nama pelaksana"></div>
+  <div class="field"><label>👥 Peserta *</label><input class="input" type="number" min="0" name="peserta" required value="${k.peserta??''}" placeholder="Jumlah peserta"></div>
+  <div class="field"><label>💰 Anggaran (Rp) *</label><input class="input" type="number" min="0" step="1000" name="anggaran" required value="${k.anggaran??''}" placeholder="Contoh: 5000000"></div>
+  <div class="field"><label>🏷️ Daerah</label><select class="input" name="daerah_id">
+   ${daerah.map(d=>`<option value="${d.id}" ${+k.daerah_id===d.id?'selected':''}>${esc(d.nama)}</option>`).join('')}</select></div>
+ </div>
+ <div class="field"><label>📌 Keterangan (Opsional)</label><textarea class="input" name="keterangan" placeholder="Catatan tambahan...">${esc(k.keterangan||'')}</textarea></div>`;
+}
+function readKegForm(form){
+ const f=new FormData(form);
+ return {tema:f.get('tema'),bidang:f.get('bidang').trim(),mulai:f.get('mulai'),selesai:f.get('selesai'),
+  nama:f.get('nama').trim(),pelaksana:f.get('pelaksana').trim(),peserta:+f.get('peserta')||0,
+  anggaran:+f.get('anggaran')||0,daerah_id:+f.get('daerah_id'),keterangan:f.get('keterangan').trim(),
+  bulan:(f.get('mulai')||curYM).slice(0,7)};
+}
+function rencanaView(){
+ let rows=kegiatan.filter(k=>(!filters.temaRencana||k.tema===filters.temaRencana)
+  &&(!filters.qRencana||(k.nama+' '+k.bidang+' '+k.pelaksana).toLowerCase().includes(filters.qRencana.toLowerCase())));
+ rows=[...rows].sort((a,b)=>a.mulai.localeCompare(b.mulai));
+ return head('📝 Buat Rencana Kegiatan','Isi form untuk membuat rencana kegiatan baru, kemudian tandai siap untuk masuk ke halaman realisasi',
+  `<span class="head-badge blue">${monthLabel(curYM)}</span>`)+`
+ <div class="content"><div class="wrap">
+  <form id="rencanaForm"><section class="card"><h3>✏️ Buat Rencana Kegiatan Baru</h3>
+   <p class="desc" style="margin-bottom:18px">Semua kolom bertanda * wajib diisi. Data tersimpan sebagai dummy di browser ini saja.</p>
+   ${kegFormFields()}
+   <button class="btn green" type="submit">✓ Simpan</button></section></form>
+  <section class="card"><h3>📋 Daftar Rencana &amp; Kegiatan (Dummy)</h3>
+   <p class="desc" style="margin-bottom:16px">Tandai “✓ Siap” agar kegiatan muncul di halaman Realisasi Kegiatan.</p>
+   <div class="toolbar">
+    <input class="input search" id="qRencana" placeholder="🔍 Cari nama kegiatan / bidang / pelaksana..." value="${esc(filters.qRencana)}">
+    <div class="field"><label>📌 Tema</label><select class="input" id="temaRencana">
+     <option value="">Semua Tema</option>${TEMA.map(t=>`<option ${filters.temaRencana===t?'selected':''}>${t}</option>`).join('')}</select></div>
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>Kegiatan</th><th>Tema</th><th>Jadwal</th><th>Peserta</th><th>Anggaran</th><th>Status</th><th>Aksi</th></tr></thead>
+   <tbody>${rows.map(k=>`<tr>
+     <td><b>${esc(k.nama)}</b><br><small style="color:#6b7280">${esc(k.bidang)} · ${esc(daerahNama(k.daerah_id))}</small></td>
+     <td><span class="badge ${temaBadge(k.tema)}">${esc(k.tema)}</span></td>
+     <td style="white-space:nowrap">${fmtDT(k.mulai)}<br><small>s.d. ${fmtDT(k.selesai)}</small></td>
+     <td>${k.peserta} orang</td><td style="white-space:nowrap">${rp(k.anggaran)}</td>
+     <td>${statusBadge(k.status)}</td>
+     <td><div class="actions">
+      ${k.status==='rencana'?`<button class="btn amber sm" data-act="keg-ready" data-id="${k.id}">✓ Siap Direalisasi</button>`:''}
+      <button class="btn blue sm" data-act="keg-edit" data-id="${k.id}">✏️ Edit</button>
+      <button class="btn danger sm" data-act="keg-del" data-id="${k.id}">🗑️ Hapus</button>
+     </div></td></tr>`).join('')
+     ||'<tr><td colspan="7"><div class="empty"><div class="big">📭</div><h4>Tidak ada kegiatan yang cocok</h4><p>Coba ubah kata kunci atau filter tema.</p></div></td></tr>'}
+   </tbody></table></div>
+   <p class="count-note">Menampilkan ${rows.length} dari ${kegiatan.length} kegiatan dummy.</p>
+  </section>
+ </div></div>`;
+}
+function kegEditModal(id){
+ const k=kegiatan.find(x=>x.id===id);if(!k)return;
+ openModal(`<div class="modal-head"><h3>✏️ Edit Kegiatan</h3><button class="icon-btn" data-act="close-modal">✕</button></div>
+  <form id="kegEditForm">${kegFormFields(k)}
+  <div class="modal-foot"><button class="btn ghost" type="button" data-act="close-modal">Batal</button>
+  <button class="btn green" type="submit">✓ Simpan Perubahan</button></div></form>`,true);
+ $('#kegEditForm').onsubmit=e=>{e.preventDefault();Object.assign(k,readKegForm(e.target));closeModal();render();toast('Kegiatan dummy berhasil diperbarui.')};
+}
+
+/* ============ REALISASI KEGIATAN ============ */
+function realisasiView(){
+ const rows=kegiatan.filter(k=>k.status==='siap'&&k.bulan===filters.realisasiBulan)
+  .sort((a,b)=>a.mulai.localeCompare(b.mulai));
+ return head('🚀 Realisasi Kegiatan','Tindaklanjuti rencana kegiatan yang sudah ditandai ✓',
+  `<span class="head-badge blue">${monthLabel(filters.realisasiBulan)}</span>`)+`
+ <div class="content"><div class="wrap">
+  <section class="card"><div class="toolbar" style="margin:0">
+   <div><h3>🔍 Filter Bulan</h3><p class="desc">Lihat kegiatan yang sudah ditandai untuk direalisasikan.</p></div>
+   <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+    <div class="field"><label>📅 Bulan</label><input class="input" type="month" id="realBulan" value="${filters.realisasiBulan}"></div>
+    <button class="btn" data-act="real-filter">🔎 Tampilkan</button>
+    <button class="btn ghost" data-nav="rencana">← Kembali ke Rencana</button>
+   </div></div></section>
+  ${rows.length?rows.map(k=>`<article class="keg">
+    <div class="keg-top"><div>
+      <span class="badge ${temaBadge(k.tema)}">📌 ${esc(k.tema)}</span> ${statusBadge(k.status)}
+      <h4>${esc(k.nama)}</h4>
+      <p class="meta">📅 Rentang Pelaksanaan: <b>${fmtDT(k.mulai)}</b> — <b>${fmtDT(k.selesai)}</b><br>
+      🏛️ Bidang: ${esc(k.bidang)} · 🗺️ ${esc(daerahNama(k.daerah_id))}<br>
+      👤 Pelaksana: ${esc(k.pelaksana)} · 👥 Peserta: <b>${k.peserta} orang</b> · 💰 Anggaran: <b>${rp(k.anggaran)}</b>
+      ${k.keterangan?`<br>📝 Isi Rencana Kegiatan: ${esc(k.keterangan)}`:''}</p>
+    </div>
+    <div class="actions">
+      <button class="btn blue sm" data-act="keg-edit" data-id="${k.id}">✏️ Edit</button>
+      <button class="btn green sm" data-act="keg-realize" data-id="${k.id}">✓ Terealisasi</button>
+    </div></div>
+    <div style="margin-top:16px;border-top:1px dashed #e5e7eb;padding-top:14px">
+      <b style="font-size:14px">📸 Foto Kegiatan</b>
+      <span style="font-size:12.5px;color:#6b7280"> (opsional, maksimal 5 foto — pratinjau lokal, tidak diunggah)</span>
+      <div class="photos">${k.photos.map((p,i)=>`<div class="photo"><img src="${p}" alt="Foto bukti dummy ${i+1}">
+        <button data-act="photo-del" data-id="${k.id}" data-i="${i}" title="Hapus foto">✕</button></div>`).join('')}
+        ${k.photos.length<5?`<label class="photo" style="display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff7ed;color:#c2410c;font-size:13px;font-weight:700;text-align:center;padding:8px">
+        ＋ Tambah Foto<input type="file" accept="image/*" multiple hidden data-photo-input="${k.id}"></label>`:''}
+      </div>
+    </div></article>`).join('')
+   :`<section class="card"><div class="empty"><div class="big">📭</div>
+      <h4>Belum Ada Kegiatan untuk Direalisasi</h4>
+      <p>Kegiatan muncul di sini setelah rencana ditandai “✓ Siap Direalisasi”.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+       <button class="btn ghost" data-nav="rencana">📋 Lihat Rencana Kegiatan</button>
+       <button class="btn" data-nav="rencana">➕ Buat Rencana Baru</button></div></div></section>`}
+  <div class="info-grid">
+   <section class="info-card blue"><h3>ℹ️ Alur Proses</h3><ol>
+    <li>Buat rencana kegiatan</li><li>Tandai dengan ✓ saat siap dilaksanakan</li>
+    <li>📍 <b>Anda di sini:</b> kegiatan muncul di halaman Realisasi</li>
+    <li>Tandai “Sudah Terealisasi”</li><li>Tambah foto bukti kegiatan (optional)</li>
+    <li>Kegiatan masuk ke Laporan</li></ol></section>
+   <section class="info-card amber"><h3>⚠️ Catatan Penting</h3><ul>
+    <li>Hanya kegiatan “Siap Direalisasi” yang ditampilkan</li>
+    <li>Foto optional — bisa ditambah setelah terealisasi</li>
+    <li>Setelah “✓ Terealisasi”, masuk Laporan Kegiatan</li>
+    <li>Maksimal <b>5 foto</b> per kegiatan</li>
+    <li>Anda bisa menambah/menghapus foto kapan saja</li></ul></section>
+  </div>
+ </div></div>`;
+}
+/* ============ MANAJEMEN DAERAH ============ */
+function daerahView(){
+ const rows=daerah.filter(d=>!filters.qDaerah||(d.kode+' '+d.nama).toLowerCase().includes(filters.qDaerah.toLowerCase()));
+ return head('🗺️ Manajemen Daerah','Kelola data provinsi/daerah di sistem',
+  '<button class="btn amber" data-act="daerah-add">➕ Tambah Daerah</button>')+`
+ <div class="content"><div class="wrap">
+  <section class="card"><h3>📋 Daftar Daerah</h3><p class="desc" style="margin-bottom:16px">Data wilayah contoh (dummy).</p>
+   <div class="toolbar"><input class="input search" id="qDaerah" placeholder="🔍 Cari kode / nama daerah..." value="${esc(filters.qDaerah)}"></div>
+   <div class="table-wrap"><table><thead><tr><th>No</th><th>Kode Daerah</th><th>Nama Daerah</th><th>Aksi</th></tr></thead>
+   <tbody>${rows.map((d,i)=>`<tr><td>${i+1}</td><td><span class="badge orange">${esc(d.kode)}</span></td>
+    <td><b>${esc(d.nama)}</b></td>
+    <td><div class="actions"><button class="btn blue sm" data-act="daerah-edit" data-id="${d.id}">✏️ Edit</button>
+    <button class="btn danger sm" data-act="daerah-del" data-id="${d.id}">🗑️ Hapus</button></div></td></tr>`).join('')
+    ||'<tr><td colspan="4"><div class="empty"><div class="big">📭</div><h4>Tidak ada daerah yang cocok</h4></div></td></tr>'}
+   </tbody></table></div>
+   <p class="count-note">Menampilkan ${rows.length} dari ${daerah.length} daerah dummy.</p>
+  </section>
+ </div></div>`;
+}
+function daerahModal(d){
+ const isNew=!d; d=d||{kode:'',nama:''};
+ openModal(`<div class="modal-head"><h3>${isNew?'➕ Tambah Daerah':'✏️ Edit Daerah'}</h3>
+  <button class="icon-btn" data-act="close-modal">✕</button></div>
+  <h4 style="margin-bottom:14px">🏛️ Informasi Daerah</h4>
+  <form id="daerahForm">
+   <div class="field"><label>📌 Kode Daerah *</label><input class="input" name="kode" required value="${esc(d.kode)}" placeholder="Contoh: 01 (provinsi), 01.01 (kota/kabupaten)"></div>
+   <div class="field"><label>🗺️ Nama Daerah *</label><input class="input" name="nama" required value="${esc(d.nama)}" placeholder="Contoh: Kota Contoh A"></div>
+   <div class="modal-foot"><button class="btn ghost" type="button" data-act="close-modal">Batal</button>
+   <button class="btn green" type="submit">✅ Simpan Daerah</button></div></form>`);
+ $('#daerahForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  if(isNew)daerah.push({id:++seq,kode:f.get('kode').trim(),nama:f.get('nama').trim()});
+  else Object.assign(d,{kode:f.get('kode').trim(),nama:f.get('nama').trim()});
+  closeModal();render();toast('Data daerah dummy berhasil disimpan.')};
+}
+/* ============ LAPORAN ============ */
+function filterCard(kind){
+ const bulan=kind==='keg'?filters.lapKegBulan:filters.lapRapatBulan;
+ const da=kind==='keg'?filters.lapKegDaerah:filters.lapRapatDaerah;
+ return `<section class="card"><div class="toolbar" style="margin:0">
+  <div><h3>🔍 Filter Bulan</h3><p class="desc">Pilih bulan dan daerah untuk melihat laporan.</p></div>
+  <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+   <div class="field"><label>📅 Bulan</label><input class="input" type="month" id="lapBulan" value="${bulan}"></div>
+   <div class="field"><label>🏷️ Daerah</label><select class="input" id="lapDaerah">
+    <option value="">Semua Daerah</option>
+    ${daerah.map(d=>`<option value="${d.id}" ${+da===d.id?'selected':''}>${esc(d.nama)}</option>`).join('')}</select></div>
+   <button class="btn" data-act="lap-filter" data-kind="${kind}">🔎 Tampilkan</button>
+  </div></div>
+  <p class="desc" style="margin-top:14px">📆 Periode: <b>${monthLabel(bulan)}</b>${da?' · '+esc(daerahNama(da)):''}</p></section>`;
+}
+function lapRapatView(){
+ const rows=rapat.filter(r=>r.bulan===filters.lapRapatBulan&&(!filters.lapRapatDaerah||r.daerah_id===+filters.lapRapatDaerah));
+ const perQ=RAPAT_Q.map((q,i)=>[q.replace('Apakah ada ','').replace('?',''),
+   rows.filter(r=>r.answers[i][0]==='iya').length,
+   rows.length?Math.round(rows.filter(r=>r.answers[i][0]==='iya').length/rows.length*100)+'%':'0%']);
+ return head('📊 Laporan Rapat','Pantau dan analisis rapat bulanan')+`
+ <div class="content"><div class="wrap">
+  ${filterCard('rapat')}
+  <div class="mini-stats">
+   <div class="mini"><p class="lbl">📋 Total Catatan Rapat</p><p class="num">${rows.length}</p></div>
+   <div class="mini"><p class="lbl">✅ Total Jawaban “Iya”</p><p class="num">${rows.reduce((s,r)=>s+r.answers.filter(a=>a[0]==='iya').length,0)}</p></div>
+   <div class="mini"><p class="lbl">🗺️ Daerah Melapor</p><p class="num">${new Set(rows.map(r=>r.daerah_id)).size}</p></div>
+  </div>
+  <section class="card"><h3>📈 Persentase Rapat per Jenis</h3><p class="desc">Dari ${rows.length} catatan pada periode terpilih (dummy).</p>${bars(perQ)}</section>
+  <section class="card"><h3>📄 Daftar Laporan Rapat</h3><p class="desc" style="margin-bottom:16px">Klik Detail untuk melihat uraian tiap pertanyaan.</p>
+   <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Pengisi</th><th>Daerah</th><th>Ringkasan Jawaban</th><th>Aksi</th></tr></thead>
+   <tbody>${rows.map(r=>`<tr><td style="white-space:nowrap">${fmtD(r.tanggal)}<br><small>${esc(r.waktu)} WIB</small></td>
+    <td>${esc(r.user)}</td><td>${esc(daerahNama(r.daerah_id))}</td>
+    <td>${r.answers.map((a,i)=>`<span class="badge ${a[0]==='iya'?'green':'gray'}" title="${esc(RAPAT_Q[i])}">${i+1} ${a[0]==='iya'?'✅':'❌'}</span>`).join(' ')}</td>
+    <td><button class="btn blue sm" data-act="rapat-detail" data-id="${r.id}">📄 Detail</button></td></tr>`).join('')
+    ||'<tr><td colspan="5"><div class="empty"><div class="big">📭</div><h4>Tidak ada laporan rapat pada periode ini</h4></div></td></tr>'}
+   </tbody></table></div></section>
+ </div></div>`;
+}
+function lapKegiatanView(){
+ const rows=kegiatan.filter(k=>k.status==='terealisasi'&&k.bulan===filters.lapKegBulan
+   &&(!filters.lapKegDaerah||k.daerah_id===+filters.lapKegDaerah))
+  .sort((a,b)=>a.mulai.localeCompare(b.mulai));
+ const perTema=TEMA.map(t=>[t.replace(/^\S+ /,''),rows.filter(k=>k.tema===t).length]);
+ return head('📊 Laporan Kegiatan','Pantau dan analisis kegiatan bulanan')+`
+ <div class="content"><div class="wrap">
+  ${filterCard('keg')}
+  <div class="mini-stats">
+   <div class="mini"><p class="lbl">🚀 Kegiatan Terealisasi</p><p class="num">${rows.length}</p></div>
+   <div class="mini"><p class="lbl">👥 Total Peserta</p><p class="num">${rows.reduce((s,k)=>s+k.peserta,0).toLocaleString('id-ID')}</p></div>
+   <div class="mini"><p class="lbl">💰 Total Anggaran</p><p class="num" style="font-size:21px">${rp(rows.reduce((s,k)=>s+k.anggaran,0))}</p></div>
+  </div>
+  <section class="card"><h3>📈 Kegiatan Terealisasi per Tema</h3><p class="desc">Periode ${monthLabel(filters.lapKegBulan)} (dummy).</p>${bars(perTema)}</section>
+  <section class="card"><h3>📄 Detail Kegiatan</h3><p class="desc" style="margin-bottom:16px">Klik Detail untuk melihat rincian dan foto dokumentasi.</p>
+   <div class="table-wrap"><table><thead><tr><th>Kegiatan</th><th>Tema</th><th>Tanggal Pelaksanaan</th><th>Daerah</th><th>Peserta</th><th>Anggaran</th><th>Foto</th><th>Aksi</th></tr></thead>
+   <tbody>${rows.map(k=>`<tr><td><b>${esc(k.nama)}</b><br><small style="color:#6b7280">${esc(k.bidang)}</small></td>
+    <td><span class="badge ${temaBadge(k.tema)}">${esc(k.tema)}</span></td>
+    <td style="white-space:nowrap">${fmtDT(k.mulai)}</td><td>${esc(daerahNama(k.daerah_id))}</td>
+    <td>${k.peserta}</td><td style="white-space:nowrap">${rp(k.anggaran)}</td>
+    <td>${k.photos.length?'📸 '+k.photos.length:'—'}</td>
+    <td><button class="btn blue sm" data-act="keg-detail" data-id="${k.id}">📄 Detail</button></td></tr>`).join('')
+    ||'<tr><td colspan="8"><div class="empty"><div class="big">📭</div><h4>Tidak ada kegiatan terealisasi pada periode ini</h4><p>Tandai kegiatan di halaman Realisasi agar masuk laporan.</p></div></td></tr>'}
+   </tbody></table></div></section>
+ </div></div>`;
+}
+function kegDetail(id){
+ const k=kegiatan.find(x=>x.id===id);if(!k)return;
+ const item=(key,val)=>`<div><div class="k">${key}</div>${val}</div>`;
+ openModal(`<div class="modal-head"><h3>📄 Detail Kegiatan</h3><button class="icon-btn" data-act="close-modal">✕</button></div>
+  <p style="font-size:22px;font-weight:800;margin-bottom:16px">${esc(k.tema)}</p>
+  <div class="detail-grid">
+   ${item('👤 Nama User',esc(k.user))}${item('🗺️ Daerah',esc(daerahNama(k.daerah_id)))}
+   ${item('🎯 Nama Kegiatan','<b>'+esc(k.nama)+'</b>')}${item('📅 Tanggal Pelaksanaan',fmtDT(k.mulai)+' — '+fmtDT(k.selesai))}
+   ${item('🏛️ Bidang',esc(k.bidang))}${item('👥 Pelaksana',esc(k.pelaksana))}
+   ${item('👫 Jumlah Peserta',k.peserta+' orang')}${item('💰 Anggaran',rp(k.anggaran))}
+   ${item('✅ Status',statusBadge(k.status))}${item('📌 Keterangan',esc(k.keterangan||'Tidak ada keterangan tambahan.'))}
+  </div>
+  <h4 style="margin:20px 0 8px">📸 Foto Dokumentasi</h4>
+  ${k.photos.length?`<div class="photos">${k.photos.map(p=>`<div class="photo"><img src="${p}" alt="Foto dokumentasi dummy"></div>`).join('')}</div>`
+   :'<p style="color:#6b7280;font-size:14px">Tidak ada foto dokumentasi.</p>'}
+  <div class="modal-foot"><button class="btn ghost" data-act="close-modal">Tutup</button></div>`,true);
+}
+/* ============ USER MANAGEMENT & PROFILE ============ */
+function usersView(){
+ const rows=users.filter(u=>!filters.qUsers||(u.nama+' '+u.email).toLowerCase().includes(filters.qUsers.toLowerCase()));
+ return head('⚙️ Setup &amp; Pengaturan','Kelola user dan pengaturan sistem',
+  '<span class="head-badge yellow">👥 User Management</span>')+`
+ <div class="content"><div class="wrap wide">
+  <section class="card">
+   <div class="toolbar"><div><h3 style="font-size:24px">👤 Manajemen User</h3>
+    <p class="desc">Kelola dan administrasi pengguna sistem (dummy).</p></div>
+    <button class="btn amber" data-act="user-add">➕ Tambah User</button></div>
+   <div class="toolbar"><input class="input search" id="qUsers" placeholder="🔍 Cari nama / email..." value="${esc(filters.qUsers)}">
+    <span class="badge amber">⏳ ${users.filter(u=>u.status==='menunggu').length} menunggu persetujuan</span></div>
+   <div class="table-wrap"><table><thead><tr><th>👤 Nama</th><th>📧 Email</th><th>🗺️ Wilayah</th><th>✅ Status</th><th>⚡ Aksi</th></tr></thead>
+   <tbody>${rows.map(u=>`<tr><td><b>${esc(u.nama)}</b></td><td>${esc(u.email)}</td><td>${esc(daerahNama(u.daerah_id))}</td>
+    <td>${u.status==='disetujui'?'<span class="badge green">✅ Disetujui</span>':'<span class="badge amber">⏳ Menunggu</span>'}</td>
+    <td><div class="actions">
+     ${u.status==='menunggu'?`<button class="btn green sm" data-act="user-approve" data-id="${u.id}">✅ Setujui</button>`:''}
+     <button class="btn blue sm" data-act="user-edit" data-id="${u.id}">✏️ Edit</button>
+     <button class="btn danger sm" data-act="user-del" data-id="${u.id}">🗑️ Hapus</button>
+    </div></td></tr>`).join('')
+    ||'<tr><td colspan="5"><div class="empty"><div class="big">📭</div><h4>Tidak ada user yang cocok</h4></div></td></tr>'}
+   </tbody></table></div>
+   <p class="count-note">Menampilkan ${rows.length} dari ${users.length} user dummy.</p>
+  </section>
+ </div></div>`;
+}
+function userModal(u){
+ const isNew=!u;u=u||{nama:'',email:'',daerah_id:'',status:'menunggu'};
+ openModal(`<div class="modal-head"><h3>${isNew?'➕ Tambah User':'✏️ Edit User'}</h3>
+  <button class="icon-btn" data-act="close-modal">✕</button></div>
+  <form id="userForm">
+   <div class="field"><label>👤 Nama *</label><input class="input" name="nama" required value="${esc(u.nama)}" placeholder="Nama pengguna contoh"></div>
+   <div class="field"><label>📧 Email *</label><input class="input" type="email" name="email" required value="${esc(u.email)}" placeholder="nama@demo.id"></div>
+   <div class="field"><label>🗺️ Wilayah / Daerah</label><select class="input" name="daerah_id" required>
+    <option value="">- Pilih Daerah -</option>
+    ${daerah.map(d=>`<option value="${d.id}" ${+u.daerah_id===d.id?'selected':''}>${esc(d.nama)}</option>`).join('')}</select></div>
+   <div class="field"><label>✅ Status</label><select class="input" name="status">
+    <option value="menunggu" ${u.status==='menunggu'?'selected':''}>⏳ Menunggu Persetujuan</option>
+    <option value="disetujui" ${u.status==='disetujui'?'selected':''}>✅ Disetujui</option></select></div>
+   <div class="modal-foot"><button class="btn ghost" type="button" data-act="close-modal">Batal</button>
+   <button class="btn green" type="submit">✅ Simpan User</button></div></form>`);
+ $('#userForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  const data={nama:f.get('nama').trim(),email:f.get('email').trim(),daerah_id:+f.get('daerah_id'),status:f.get('status')};
+  if(isNew)users.push({id:++seq,...data});else Object.assign(u,data);
+  closeModal();render();toast('Data user dummy berhasil disimpan.')};
+}
+function profileView(){
+ return head('👤 Profile','Kelola informasi akun demo Anda')+`
+ <div class="content"><div class="wrap">
+  <section class="card" style="max-width:640px"><h3>Informasi Profil</h3>
+   <p class="desc" style="margin-bottom:18px">Perubahan hanya berlaku di demo ini dan tidak dikirim ke server.</p>
+   <form id="profileForm">
+    <div class="field"><label>Nama</label><input class="input" value="Pengguna Demo" required></div>
+    <div class="field"><label>Email</label><input class="input" type="email" value="pengguna@demo.id" required></div>
+    <button class="btn" type="submit">Simpan</button>
+   </form></section>
+  <section class="card" style="max-width:640px"><h3>Ganti Password</h3>
+   <p class="desc" style="margin-bottom:18px">Form dummy — password tidak disimpan.</p>
+   <form id="passForm">
+    <div class="field"><label>Password Saat Ini</label><input class="input" type="password" autocomplete="current-password"></div>
+    <div class="field"><label>Password Baru</label><input class="input" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>Konfirmasi Password Baru</label><input class="input" type="password" autocomplete="new-password"></div>
+    <button class="btn" type="submit">Simpan Password</button>
+   </form></section>
+ </div></div>`;
+}
+/* ============ ROUTER & EVENTS ============ */
+const VIEWS={home:homeView,rapat:rapatView,rencana:rencanaView,realisasi:realisasiView,
+ daerah:daerahView,'lap-rapat':lapRapatView,'lap-kegiatan':lapKegiatanView,users:usersView,profile:profileView};
+function render(){
+ renderNav();
+ $('#page').innerHTML=(VIEWS[view]||homeView)();
+ window.scrollTo({top:0});
+ bindPage();
+}
+function go(v){view=v;$('#sidebar').classList.remove('open');$('#overlay').classList.remove('on');
+ $('#userDropdown').classList.remove('on');render()}
+function bindPage(){
+ const rf=$('#rapatForm');
+ if(rf){
+  RAPAT_Q.forEach((_,i)=>{
+   rf.querySelectorAll(`input[name=rq${i}]`).forEach(r=>r.onchange=()=>{
+    rf.querySelectorAll(`input[name=rq${i}]`).forEach(x=>x.closest('.radio-pill').classList.toggle('on',x.checked));
+    $('#ru'+i).classList.toggle('on',rf.querySelector(`input[name=rq${i}]:checked`).value==='iya');
+   });
+   rf.querySelector(`input[name=rq${i}]:checked`).closest('.radio-pill').classList.add('on');
+  });
+  rf.onsubmit=e=>{e.preventDefault();
+   rapat.push({id:++seq,bulan:$('#rBulan').value,tanggal:$('#rTanggal').value,waktu:$('#rWaktu').value,
+    user:'Pengguna Demo',daerah_id:+$('#rDaerah').value,
+    answers:RAPAT_Q.map((_,i)=>[rf.querySelector(`input[name=rq${i}]:checked`).value,$('#ru'+i).value.trim()])});
+   render();toast('Catatan rapat dummy berhasil disimpan. Lihat di Laporan Rapat.');};
+ }
+ const kf=$('#rencanaForm');
+ if(kf)kf.onsubmit=e=>{e.preventDefault();
+   kegiatan.push({id:++seq,...readKegForm(e.target),status:'rencana',user:'Pengguna Demo',photos:[]});
+   render();toast('Rencana kegiatan dummy berhasil dibuat. Tandai “✓ Siap” untuk masuk Realisasi.');};
+ const bindSearch=(id,key)=>{const el=$(id);if(el)el.oninput=()=>{filters[key]=el.value;
+   const pos=el.selectionStart;render();const n=$(id);n.focus();n.setSelectionRange(pos,pos)}};
+ bindSearch('#qRencana','qRencana');bindSearch('#qDaerah','qDaerah');bindSearch('#qUsers','qUsers');
+ const tr=$('#temaRencana');if(tr)tr.onchange=()=>{filters.temaRencana=tr.value;render()};
+ document.querySelectorAll('[data-photo-input]').forEach(inp=>{
+  inp.onchange=()=>{const k=kegiatan.find(x=>x.id===+inp.dataset.photoInput);if(!k)return;
+   [...inp.files].slice(0,5-k.photos.length).forEach(f=>{
+    const rd=new FileReader();rd.onload=()=>{k.photos.push(rd.result);render();toast('Foto bukti ditambahkan (pratinjau lokal dummy).')};
+    rd.readAsDataURL(f);});};});
+ const pf=$('#profileForm');if(pf)pf.onsubmit=e=>{e.preventDefault();toast('Profil demo berhasil diperbarui.')};
+ const pw=$('#passForm');if(pw)pw.onsubmit=e=>{e.preventDefault();e.target.reset();toast('Password demo “diganti” — tidak ada yang disimpan.')};
+}
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-nav]');
+ if(nav){e.preventDefault();go(nav.dataset.nav);return}
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const act=el.dataset.act,id=+el.dataset.id;
+ if(act==='forgot')toast('Demo statis: fitur lupa password tidak aktif. Klik Log in saja untuk masuk.');
+ else if(act==='logout'){$('#appView').classList.remove('on');$('#loginView').style.display='flex';toast('Anda telah keluar dari demo.')}
+ else if(act==='user-menu')$('#userDropdown').classList.toggle('on');
+ else if(act==='open-sidebar'){$('#sidebar').classList.add('open');$('#overlay').classList.add('on')}
+ else if(act==='close-sidebar'){$('#sidebar').classList.remove('open');$('#overlay').classList.remove('on')}
+ else if(act==='collapse'){const s=$('#sidebar');s.classList.toggle('collapsed');el.textContent=s.classList.contains('collapsed')?'›':'‹'}
+ else if(act==='close-modal')closeModal();
+ else if(act==='rapat-detail')rapatDetail(id);
+ else if(act==='rapat-del')confirmModal('🗑️ Hapus Catatan Rapat','Catatan rapat dummy ini akan dihapus dari demo. Lanjutkan?','Ya, Hapus',
+   ()=>{rapat=rapat.filter(r=>r.id!==id);render();toast('Catatan rapat dummy dihapus.')},true);
+ else if(act==='keg-ready'){const k=kegiatan.find(x=>x.id===id);k.status='siap';render();
+   toast('Kegiatan ditandai siap dan muncul di halaman Realisasi.');}
+ else if(act==='keg-edit')kegEditModal(id);
+ else if(act==='keg-del'){const k=kegiatan.find(x=>x.id===id);
+   confirmModal('🗑️ Hapus Kegiatan',`Kegiatan dummy “${esc(k.nama)}” akan dihapus. Lanjutkan?`,'Ya, Hapus',
+   ()=>{kegiatan=kegiatan.filter(x=>x.id!==id);render();toast('Kegiatan dummy dihapus.')},true);}
+ else if(act==='keg-realize'){const k=kegiatan.find(x=>x.id===id);
+   confirmModal('Tandai Terealisasi',`Kegiatan “${esc(k.nama)}” akan ditandai <b>sudah terealisasi</b> dan masuk ke Laporan Kegiatan.`,'Ya, Simpan & Terealisasi',
+   ()=>{k.status='terealisasi';render();toast('Kegiatan berhasil ditandai terealisasi dan masuk Laporan Kegiatan.');});}
+ else if(act==='photo-del'){const k=kegiatan.find(x=>x.id===id);k.photos.splice(+el.dataset.i,1);render();toast('Foto bukti dummy dihapus.')}
+ else if(act==='real-filter'){filters.realisasiBulan=$('#realBulan').value||curYM;render()}
+ else if(act==='lap-filter'){const b=$('#lapBulan').value||curYM,d=$('#lapDaerah').value;
+   if(el.dataset.kind==='keg'){filters.lapKegBulan=b;filters.lapKegDaerah=d}
+   else{filters.lapRapatBulan=b;filters.lapRapatDaerah=d}render();}
+ else if(act==='keg-detail')kegDetail(id);
+ else if(act==='daerah-add')daerahModal(null);
+ else if(act==='daerah-edit')daerahModal(daerah.find(d=>d.id===id));
+ else if(act==='daerah-del'){const d=daerah.find(x=>x.id===id);
+   confirmModal('🗑️ Hapus Daerah',`Daerah dummy “${esc(d.nama)}” akan dihapus. Lanjutkan?`,'Ya, Hapus',
+   ()=>{daerah=daerah.filter(x=>x.id!==id);render();toast('Daerah dummy dihapus.')},true);}
+ else if(act==='user-add')userModal(null);
+ else if(act==='user-edit')userModal(users.find(u=>u.id===id));
+ else if(act==='user-approve'){users.find(u=>u.id===id).status='disetujui';render();toast('User dummy berhasil disetujui.')}
+ else if(act==='user-del'){const u=users.find(x=>x.id===id);
+   confirmModal('🗑️ Hapus User',`User dummy “${esc(u.nama)}” akan dihapus. Lanjutkan?`,'Ya, Hapus',
+   ()=>{users=users.filter(x=>x.id!==id);render();toast('User dummy dihapus.')},true);}
+});
+$('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#userDropdown').classList.remove('on')}});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.user-chip')&&!e.target.closest('#userDropdown'))
+  $('#userDropdown').classList.remove('on');});
+$('#loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ $('#loginView').style.display='none';
+ $('#appView').classList.add('on');
+ view='home';render();
+ toast('Selamat datang, Pengguna Demo! Ini demo statis dengan data dummy.');
+});
+
+</script>
+</body>
+</html>
